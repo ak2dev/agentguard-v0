@@ -43,6 +43,9 @@ jobs:
           runsc --version
       - name: JavaScript, Python, Docker build and real sandbox release gate
         run: npm run release:gate -- --sandbox-isolation ${{ matrix.isolation }}
+      - name: Diagnose trusted observer startup after a failed gate
+        if: failure()
+        run: node sandbox/diagnose.mjs --run-docker --sandbox-isolation ${{ matrix.isolation }}
       - name: Retain runtime validation evidence
         if: always()
         uses: actions/upload-artifact@v7
