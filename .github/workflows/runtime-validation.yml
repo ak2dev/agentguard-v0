@@ -37,7 +37,8 @@ jobs:
           echo "deb [arch=amd64 signed-by=/usr/share/keyrings/gvisor-archive-keyring.gpg] https://storage.googleapis.com/gvisor/releases release main" | sudo tee /etc/apt/sources.list.d/gvisor.list
           sudo apt-get update
           sudo apt-get install --yes runsc
-          sudo runsc install
+          # Load Docker's OCI seccomp policy inside the gVisor sandbox.
+          sudo runsc install -- --oci-seccomp
           sudo systemctl restart docker
           runsc --version
       - name: JavaScript, Python, Docker build and real sandbox release gate

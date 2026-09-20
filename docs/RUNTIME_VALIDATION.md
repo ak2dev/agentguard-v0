@@ -25,7 +25,15 @@ Python hook events are distinct from the protected syscall trace. A root-owned p
 ## Required real integration run
 
 The release gate requires Node `^22.18.0 || >=24.11.0`, Python 3.10+ and a
-running Linux Docker engine. Install the locked scanner dependencies, then run:
+running Linux Docker engine. For the default gVisor profile, configure the
+Docker runtime with `sudo runsc install -- --oci-seccomp`, then restart Docker.
+gVisor disables loading OCI seccomp filters by default; this option applies
+Docker's filter inside the sandbox so the smoke suite can verify active
+filtering. The seccomp assertion remains mandatory in both isolation profiles.
+See the upstream [runtime flag](https://github.com/google/gvisor/blob/master/runsc/config/flags.go)
+and [installation argument handling](https://github.com/google/gvisor/blob/master/runsc/cmd/install.go).
+
+Install the locked scanner dependencies, then run:
 
 ```console
 npm ci --ignore-scripts
