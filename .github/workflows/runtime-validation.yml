@@ -44,7 +44,7 @@ jobs:
         run: npm run release:gate -- --sandbox-isolation ${{ matrix.isolation }}
       - name: Retain runtime validation evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-validation-linux-amd64-${{ matrix.isolation }}
           path: reports/release-gate/
