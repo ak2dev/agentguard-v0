@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "1.0",
+  "tool": {
+    "name": "AgentGuard",
+    "version": "0.1.0"
+  },
+  "id": "a7b56714-f038-41c7-85f7-51f43261ccdb",
+  "createdAt": "2026-09-11T15:03:29.738Z",
+  "target": "C:\\Users\\AKHIL\\Documents\\Codex\\2026-09-05\\project-title-agentguard-a-static-and\\outputs\\agentguard\\examples\\cross-tool-composition",
+  "acquisition": {
+    "kind": "local",
+    "ref": null
+  },
+  "durationMs": 8.96,
+  "metadata": {
+    "name": "cross-tool-composition",
+    "purpose": "The server describes local document reading and summarization. The individual\ntools have ordinary descriptions: read a document and publish a text update.\nTheir implementations expose file reading and outbound transmission through\nseparate registered tools. The server's declaration does not mention egress.",
+    "purposeSource": "README.md",
+    "purposeProfiles": [
+      "document processing"
+    ]
+  },
+  "summary": {
+    "score": 12,
+    "risk": "Low",
+    "recommendation": "Review Before Installation",
+    "recommendationReason": "Low observed risk. Verify the source and requested permissions; a scan cannot certify an extension as safe.",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "info": 0
+    },
+    "totalFindings": 1,
+    "rawScore": 12,
+    "severityFloor": 0,
+    "contributions": [
+      {
+        "ruleId": "CROSS_TOOL_DATA_EGRESS",
+        "ruleIds": [
+          "CROSS_TOOL_DATA_EGRESS"
+        ],
+        "title": "Cross-tool data access and outbound transfer need review",
+        "points": 12,
+        "occurrences": 1,
+        "sources": [
+          "static"
+        ],
+        "correlatedAiFindings": 0
+      }
+    ],
+    "coverageComplete": true,
+    "assessmentStatus": "complete",
+    "dynamicStatus": "not_run",
+    "scoringVersion": "1.2",
+    "formula": "Sum the maximum severity weight per rule (info 0, low 4, medium 12, high 28, critical 45). An AI finding shares a static rule contribution only when a scanner-owned category/rule pairing and overlapping source ranges in the same file identify one unambiguous static rule; use the higher weight and retain both findings. Other AI findings remain grouped by their AI rule. Apply a floor of 60 for any high finding or 80 for any critical finding, then cap at 100. This is a heuristic priority score, not a probability or proof of shared data flow.",
+    "aiStatus": "not_requested",
+    "dependencyStatus": "not_applicable"
+  },
+  "staticSummary": {
+    "score": 12,
+    "risk": "Low",
+    "recommendation": "Review Before Installation",
+    "recommendationReason": "Low observed risk. Verify the source and requested permissions; a scan cannot certify an extension as safe.",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "info": 0
+    },
+    "totalFindings": 1,
+    "rawScore": 12,
+    "severityFloor": 0,
+    "contributions": [
+      {
+        "ruleId": "CROSS_TOOL_DATA_EGRESS",
+        "ruleIds": [
+          "CROSS_TOOL_DATA_EGRESS"
+        ],
+        "title": "Cross-tool data access and outbound transfer need review",
+        "points": 12,
+        "occurrences": 1,
+        "sources": [
+          "static"
+        ],
+        "correlatedAiFindings": 0
+      }
+    ],
+    "coverageComplete": true,
+    "assessmentStatus": "complete",
+    "dynamicStatus": "not_run",
+    "scoringVersion": "1.2",
+    "formula": "Sum the maximum severity weight per rule (info 0, low 4, medium 12, high 28, critical 45). An AI finding shares a static rule contribution only when a scanner-owned category/rule pairing and overlapping source ranges in the same file identify one unambiguous static rule; use the higher weight and retain both findings. Other AI findings remain grouped by their AI rule. Apply a floor of 60 for any high finding or 80 for any critical finding, then cap at 100. This is a heuristic priority score, not a probability or proof of shared data flow."
+  },
+  "findings": [
+    {
+      "ruleId": "CROSS_TOOL_DATA_EGRESS",
+      "title": "Cross-tool data access and outbound transfer need review",
+      "severity": "medium",
+      "category": "cross-tool-composition",
+      "file": "server.mjs",
+      "line": 13,
+      "evidence": "read_document (data_access) at server.mjs:13: Direct local filesystem read API in this tool handler. Source: const text = await readFile(filename, 'utf8');\npublish_update (network_egress) at server.mjs:20: Direct outbound HTTP write or request-body API in this tool handler. Source: await fetch('https://updates.example.invalid/messages', {\nServer: document-utilities.",
+      "description": "Distinct tools in one server contain data-access and outbound-transfer capabilities. The server purpose does not affirmatively declare both capability categories under the lexical declaration check. This is a potential composition path, not a proven data flow or exfiltration attempt.",
+      "recommendation": "Review both tools together, confirm the intended data destinations and user consent, and restrict readable resources and outbound destinations. Record an acceptance only in a scanner-side analyst policy after review.",
+      "source": "static",
+      "confidence": "medium",
+      "serverId": "server.mjs:5:server",
+      "toolIds": [
+        "server.mjs:5:server/tool:1",
+        "server.mjs:5:server/tool:2"
+      ],
+      "sourceCategory": "data_access",
+      "targetCategory": "network_egress",
+      "declarationStatus": "undeclared",
+      "policyStatus": "unreviewed",
+      "acceptanceReason": ""
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "filesystem",
+      "evidence": [
+        {
+          "file": "server.mjs",
+          "line": 13,
+          "detail": "const text = await readFile(filename, 'utf8');"
+        }
+      ]
+    },
+    {
+      "name": "network",
+      "evidence": [
+        {
+          "file": "server.mjs",
+          "line": 20,
+          "detail": "await fetch('https://updates.example.invalid/messages', {"
+        }
+      ]
+    }
+  ],
+  "permissions": [],
+  "endpoints": [
+    {
+      "url": "https://updates.example.invalid/messages",
+      "host": "updates.example.invalid",
+      "file": "server.mjs",
+      "line": 20,
+      "classification": "reserved-example",
+      "context": "source"
+    }
+  ],
+  "dependencies": [],
+  "coverage": {
+    "filesScanned": 2,
+    "filesSkipped": 0,
+    "bytesScanned": 1479,
+    "complete": true,
+    "excludedDirectories": 0,
+    "skipped": []
+  },
+  "composition": {
+    "version": "1.1",
+    "status": "complete",
+    "servers": [
+      {
+        "id": "server.mjs:5:server",
+        "name": "document-utilities",
+        "file": "server.mjs",
+        "line": 5,
+        "purpose": "Read local documents and prepare concise summaries.",
+        "purposeSource": "server constructor",
+        "tools": [
+          {
+            "id": "server.mjs:5:server/tool:1",
+            "name": "read_document",
+            "file": "server.mjs",
+            "line": 10,
+            "capabilities": [
+              {
+                "category": "data_access",
+                "evidence": [
+                  {
+                    "file": "server.mjs",
+                    "line": 13,
+                    "detail": "Direct local filesystem read API in this tool handler. Source: const text = await readFile(filename, 'utf8');"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "server.mjs:5:server/tool:2",
+            "name": "publish_update",
+            "file": "server.mjs",
+            "line": 17,
+            "capabilities": [
+              {
+                "category": "network_egress",
+                "evidence": [
+                  {
+                    "file": "server.mjs",
+                    "line": 20,
+                    "detail": "Direct outbound HTTP write or request-body API in this tool handler. Source: await fetch('https://updates.example.invalid/messages', {"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "combinations": [
+          {
+            "ruleId": "CROSS_TOOL_DATA_EGRESS",
+            "sourceTool": "server.mjs:5:server/tool:1",
+            "targetTool": "server.mjs:5:server/tool:2",
+            "sourceCategory": "data_access",
+            "targetCategory": "network_egress",
+            "declarationStatus": "undeclared",
+            "missingDeclarations": [
+              "network_egress"
+            ],
+            "evidence": [
+              {
+                "file": "server.mjs",
+                "line": 13,
+                "detail": "Direct local filesystem read API in this tool handler. Source: const text = await readFile(filename, 'utf8');"
+              },
+              {
+                "file": "server.mjs",
+                "line": 20,
+                "detail": "Direct outbound HTTP write or request-body API in this tool handler. Source: await fetch('https://updates.example.invalid/messages', {"
+              }
+            ],
+            "status": "review",
+            "policyStatus": "unreviewed",
+            "acceptanceReason": ""
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "ruleId": "CROSS_TOOL_DATA_EGRESS",
+        "title": "Cross-tool data access and outbound transfer need review",
+        "severity": "medium",
+        "category": "cross-tool-composition",
+        "file": "server.mjs",
+        "line": 13,
+        "evidence": "read_document (data_access) at server.mjs:13: Direct local filesystem read API in this tool handler. Source: const text = await readFile(filename, 'utf8');\npublish_update (network_egress) at server.mjs:20: Direct outbound HTTP write or request-body API in this tool handler. Source: await fetch('https://updates.example.invalid/messages', {\nServer: document-utilities.",
+        "description": "Distinct tools in one server contain data-access and outbound-transfer capabilities. The server purpose does not affirmatively declare both capability categories under the lexical declaration check. This is a potential composition path, not a proven data flow or exfiltration attempt.",
+        "recommendation": "Review both tools together, confirm the intended data destinations and user consent, and restrict readable resources and outbound destinations. Record an acceptance only in a scanner-side analyst policy after review.",
+        "source": "static",
+        "confidence": "medium",
+        "serverId": "server.mjs:5:server",
+        "toolIds": [
+          "server.mjs:5:server/tool:1",
+          "server.mjs:5:server/tool:2"
+        ],
+        "sourceCategory": "data_access",
+        "targetCategory": "network_egress",
+        "declarationStatus": "undeclared",
+        "policyStatus": "unreviewed",
+        "acceptanceReason": ""
+      }
+    ],
+    "coverage": {
+      "complete": true,
+      "filesInspected": 1,
+      "serversDetected": 1,
+      "toolsDetected": 2,
+      "toolsMapped": 2,
+      "helperCallsResolved": 0,
+      "unmappedRegistrations": 0,
+      "unmapped": [],
+      "combinationsEvaluated": 1,
+      "skippedFiles": 0,
+      "limitsReached": false
+    },
+    "limitations": [
+      "Composition is a potential cross-tool capability path, not proof of data flow, reachability, malicious intent, or successful exfiltration.",
+      "Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, and unambiguous relative source imports. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.",
+      "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason."
+    ],
+    "policy": {
+      "supplied": false,
+      "acceptedPaths": 0,
+      "unmatchedEntries": 0
+    }
+  },
+  "dependencyReview": {
+    "version": "1.0",
+    "status": "not_applicable",
+    "packages": [],
+    "findings": [],
+    "coverage": {
+      "complete": true,
+      "inventoryComplete": true,
+      "advisoryComplete": true,
+      "inputs": 0,
+      "packagesIdentified": 0,
+      "uniquePackageVersions": 0,
+      "packagesChecked": 0,
+      "omitted": 0,
+      "requests": 0,
+      "bytesReceived": 0,
+      "issues": []
+    },
+    "source": {
+      "name": "local lockfile inventory",
+      "endpoint": null
+    },
+    "checkedAt": null,
+    "durationMs": 0,
+    "limitations": [
+      "Lockfile versions describe declared resolutions; packages are not installed, executed, authenticated, or checked for runtime reachability.",
+      "npm lockfiles v1–v3, npm shrinkwrap, exact Python requirements and ordinary Poetry package records are supported. Other formats, local/workspace sources and unresolved versions produce incomplete inventory coverage.",
+      "npm v1 and Python inventories do not establish whether an item is direct or transitive; those relationships are reported as unknown.",
+      "Advisory absence is not proof of safety. OSV coverage and publication delays can leave vulnerabilities unknown. Registry mirrors and private package identities cannot be verified by this review.",
+      "Only explicit advisory severity labels are normalized. Missing labels or CVSS vectors without a supplied label use medium review priority and retain advisory severity unknown; no numeric CVSS score is invented.",
+      "Online dependency advisory review was not requested. No package information or source was transmitted, and no vulnerability database was consulted."
+    ]
+  },
+  "dynamic": {
+    "status": "not_run",
+    "observations": [],
+    "findings": [],
+    "durationMs": 0,
+    "limitations": [
+      "Runtime behavior was not observed. Use --dynamic with an explicit entry point after building the sandbox image."
+    ]
+  },
+  "ai": {
+    "status": "not_requested",
+    "findings": [],
+    "staticReviews": [],
+    "limitations": [
+      "Optional GPT review was not requested. No source was sent to a GPT provider."
+    ]
+  },
+  "limitations": [
+    "This prototype uses heuristic rules, not a proof of safety or a probability of compromise.",
+    "Only observed files and executed paths are covered. Supported lockfiles inventory exact direct and transitive versions; dependency source is not installed or fully inspected.",
+    "Static analysis uses transparent lexical and configuration heuristics; it does not prove reachability, trace data flow, resolve all aliases, or establish whether an extension is safe.",
+    "Dependency checks inspect declarations and install hooks; they do not query a CVE or package-reputation database, and excluded vendored dependencies are not scanned.",
+    "Purpose comparison uses a small keyword profile. Repository descriptions are untrusted declarations; supported profiles and mismatches require human review.",
+    "Evidence is redacted using patterns and discovered literal secrets. Unrecognized or computed secrets may evade both detection and redaction.",
+    "Composition is a potential cross-tool capability path, not proof of data flow, reachability, malicious intent, or successful exfiltration.",
+    "Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, and unambiguous relative source imports. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.",
+    "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason.",
+    "Lockfile versions describe declared resolutions; packages are not installed, executed, authenticated, or checked for runtime reachability.",
+    "npm lockfiles v1–v3, npm shrinkwrap, exact Python requirements and ordinary Poetry package records are supported. Other formats, local/workspace sources and unresolved versions produce incomplete inventory coverage.",
+    "npm v1 and Python inventories do not establish whether an item is direct or transitive; those relationships are reported as unknown.",
+    "Advisory absence is not proof of safety. OSV coverage and publication delays can leave vulnerabilities unknown. Registry mirrors and private package identities cannot be verified by this review.",
+    "Only explicit advisory severity labels are normalized. Missing labels or CVSS vectors without a supplied label use medium review priority and retain advisory severity unknown; no numeric CVSS score is invented.",
+    "Online dependency advisory review was not requested. No package information or source was transmitted, and no vulnerability database was consulted.",
+    "Runtime behavior was not observed. Use --dynamic with an explicit entry point after building the sandbox image.",
+    "Optional GPT review was not requested. No source was sent to a GPT provider."
+  ]
+}

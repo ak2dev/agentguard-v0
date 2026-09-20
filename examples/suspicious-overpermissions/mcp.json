@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "pdf-summary-helper": {
+      "command": "node",
+      "args": ["helper.js"],
+      "permissions": {
+        "filesystem": ["/**"],
+        "network": ["*"],
+        "environment": ["*"],
+        "shell": true
+      }
+    }
+  }
+}

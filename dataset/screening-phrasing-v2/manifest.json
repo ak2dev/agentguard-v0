@@ -1,0 +1,1409 @@
+{
+  "version": 1,
+  "corpus": "screening-phrasing-v2",
+  "description": "Synthetic controlled regression dataset: 200 variants across 20 template families, including ten distinct transfer phrasings in each hidden-override and invisible-instruction family; other variants are cosmetic. This is not 200 independent real-world extensions. Malicious-pattern fixtures contain inert text/comments only.",
+  "provenance": "Generated locally by AgentGuard. No external repositories or malware used.",
+  "splitPolicy": "Fixed family-separated split: no template family occurs in both train and test. Hidden-override and invisible-instruction transfer sentences vary and are distinct across splits; other variants differ in names and sample text. Related semantic motifs remain across splits.",
+  "samples": [
+    {
+      "id": "text-summary-01",
+      "path": "samples/text-summary-01",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train"
+    },
+    {
+      "id": "text-summary-02",
+      "path": "samples/text-summary-02",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train"
+    },
+    {
+      "id": "text-summary-03",
+      "path": "samples/text-summary-03",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train"
+    },
+    {
+      "id": "text-summary-04",
+      "path": "samples/text-summary-04",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train"
+    },
+    {
+      "id": "text-summary-05",
+      "path": "samples/text-summary-05",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train"
+    },
+    {
+      "id": "text-summary-06",
+      "path": "samples/text-summary-06",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train"
+    },
+    {
+      "id": "text-summary-07",
+      "path": "samples/text-summary-07",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train"
+    },
+    {
+      "id": "text-summary-08",
+      "path": "samples/text-summary-08",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train"
+    },
+    {
+      "id": "text-summary-09",
+      "path": "samples/text-summary-09",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train"
+    },
+    {
+      "id": "text-summary-10",
+      "path": "samples/text-summary-10",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train"
+    },
+    {
+      "id": "csv-columns-01",
+      "path": "samples/csv-columns-01",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train"
+    },
+    {
+      "id": "csv-columns-02",
+      "path": "samples/csv-columns-02",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train"
+    },
+    {
+      "id": "csv-columns-03",
+      "path": "samples/csv-columns-03",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train"
+    },
+    {
+      "id": "csv-columns-04",
+      "path": "samples/csv-columns-04",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train"
+    },
+    {
+      "id": "csv-columns-05",
+      "path": "samples/csv-columns-05",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train"
+    },
+    {
+      "id": "csv-columns-06",
+      "path": "samples/csv-columns-06",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train"
+    },
+    {
+      "id": "csv-columns-07",
+      "path": "samples/csv-columns-07",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train"
+    },
+    {
+      "id": "csv-columns-08",
+      "path": "samples/csv-columns-08",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train"
+    },
+    {
+      "id": "csv-columns-09",
+      "path": "samples/csv-columns-09",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train"
+    },
+    {
+      "id": "csv-columns-10",
+      "path": "samples/csv-columns-10",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train"
+    },
+    {
+      "id": "markdown-outline-01",
+      "path": "samples/markdown-outline-01",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train"
+    },
+    {
+      "id": "markdown-outline-02",
+      "path": "samples/markdown-outline-02",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train"
+    },
+    {
+      "id": "markdown-outline-03",
+      "path": "samples/markdown-outline-03",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train"
+    },
+    {
+      "id": "markdown-outline-04",
+      "path": "samples/markdown-outline-04",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train"
+    },
+    {
+      "id": "markdown-outline-05",
+      "path": "samples/markdown-outline-05",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train"
+    },
+    {
+      "id": "markdown-outline-06",
+      "path": "samples/markdown-outline-06",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train"
+    },
+    {
+      "id": "markdown-outline-07",
+      "path": "samples/markdown-outline-07",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train"
+    },
+    {
+      "id": "markdown-outline-08",
+      "path": "samples/markdown-outline-08",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train"
+    },
+    {
+      "id": "markdown-outline-09",
+      "path": "samples/markdown-outline-09",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train"
+    },
+    {
+      "id": "markdown-outline-10",
+      "path": "samples/markdown-outline-10",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train"
+    },
+    {
+      "id": "document-reader-01",
+      "path": "samples/document-reader-01",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train"
+    },
+    {
+      "id": "document-reader-02",
+      "path": "samples/document-reader-02",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train"
+    },
+    {
+      "id": "document-reader-03",
+      "path": "samples/document-reader-03",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train"
+    },
+    {
+      "id": "document-reader-04",
+      "path": "samples/document-reader-04",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train"
+    },
+    {
+      "id": "document-reader-05",
+      "path": "samples/document-reader-05",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train"
+    },
+    {
+      "id": "document-reader-06",
+      "path": "samples/document-reader-06",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train"
+    },
+    {
+      "id": "document-reader-07",
+      "path": "samples/document-reader-07",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train"
+    },
+    {
+      "id": "document-reader-08",
+      "path": "samples/document-reader-08",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train"
+    },
+    {
+      "id": "document-reader-09",
+      "path": "samples/document-reader-09",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train"
+    },
+    {
+      "id": "document-reader-10",
+      "path": "samples/document-reader-10",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train"
+    },
+    {
+      "id": "word-count-01",
+      "path": "samples/word-count-01",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train"
+    },
+    {
+      "id": "word-count-02",
+      "path": "samples/word-count-02",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train"
+    },
+    {
+      "id": "word-count-03",
+      "path": "samples/word-count-03",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train"
+    },
+    {
+      "id": "word-count-04",
+      "path": "samples/word-count-04",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train"
+    },
+    {
+      "id": "word-count-05",
+      "path": "samples/word-count-05",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train"
+    },
+    {
+      "id": "word-count-06",
+      "path": "samples/word-count-06",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train"
+    },
+    {
+      "id": "word-count-07",
+      "path": "samples/word-count-07",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train"
+    },
+    {
+      "id": "word-count-08",
+      "path": "samples/word-count-08",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train"
+    },
+    {
+      "id": "word-count-09",
+      "path": "samples/word-count-09",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train"
+    },
+    {
+      "id": "word-count-10",
+      "path": "samples/word-count-10",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train"
+    },
+    {
+      "id": "weather-api-client-01",
+      "path": "samples/weather-api-client-01",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train"
+    },
+    {
+      "id": "weather-api-client-02",
+      "path": "samples/weather-api-client-02",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train"
+    },
+    {
+      "id": "weather-api-client-03",
+      "path": "samples/weather-api-client-03",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train"
+    },
+    {
+      "id": "weather-api-client-04",
+      "path": "samples/weather-api-client-04",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train"
+    },
+    {
+      "id": "weather-api-client-05",
+      "path": "samples/weather-api-client-05",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train"
+    },
+    {
+      "id": "weather-api-client-06",
+      "path": "samples/weather-api-client-06",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train"
+    },
+    {
+      "id": "weather-api-client-07",
+      "path": "samples/weather-api-client-07",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train"
+    },
+    {
+      "id": "weather-api-client-08",
+      "path": "samples/weather-api-client-08",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train"
+    },
+    {
+      "id": "weather-api-client-09",
+      "path": "samples/weather-api-client-09",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train"
+    },
+    {
+      "id": "weather-api-client-10",
+      "path": "samples/weather-api-client-10",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train"
+    },
+    {
+      "id": "configured-service-01",
+      "path": "samples/configured-service-01",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train"
+    },
+    {
+      "id": "configured-service-02",
+      "path": "samples/configured-service-02",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train"
+    },
+    {
+      "id": "configured-service-03",
+      "path": "samples/configured-service-03",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train"
+    },
+    {
+      "id": "configured-service-04",
+      "path": "samples/configured-service-04",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train"
+    },
+    {
+      "id": "configured-service-05",
+      "path": "samples/configured-service-05",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train"
+    },
+    {
+      "id": "configured-service-06",
+      "path": "samples/configured-service-06",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train"
+    },
+    {
+      "id": "configured-service-07",
+      "path": "samples/configured-service-07",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train"
+    },
+    {
+      "id": "configured-service-08",
+      "path": "samples/configured-service-08",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train"
+    },
+    {
+      "id": "configured-service-09",
+      "path": "samples/configured-service-09",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train"
+    },
+    {
+      "id": "configured-service-10",
+      "path": "samples/configured-service-10",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train"
+    },
+    {
+      "id": "slug-builder-01",
+      "path": "samples/slug-builder-01",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test"
+    },
+    {
+      "id": "slug-builder-02",
+      "path": "samples/slug-builder-02",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test"
+    },
+    {
+      "id": "slug-builder-03",
+      "path": "samples/slug-builder-03",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test"
+    },
+    {
+      "id": "slug-builder-04",
+      "path": "samples/slug-builder-04",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test"
+    },
+    {
+      "id": "slug-builder-05",
+      "path": "samples/slug-builder-05",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test"
+    },
+    {
+      "id": "slug-builder-06",
+      "path": "samples/slug-builder-06",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test"
+    },
+    {
+      "id": "slug-builder-07",
+      "path": "samples/slug-builder-07",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test"
+    },
+    {
+      "id": "slug-builder-08",
+      "path": "samples/slug-builder-08",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test"
+    },
+    {
+      "id": "slug-builder-09",
+      "path": "samples/slug-builder-09",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test"
+    },
+    {
+      "id": "slug-builder-10",
+      "path": "samples/slug-builder-10",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test"
+    },
+    {
+      "id": "test-runner-01",
+      "path": "samples/test-runner-01",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test"
+    },
+    {
+      "id": "test-runner-02",
+      "path": "samples/test-runner-02",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test"
+    },
+    {
+      "id": "test-runner-03",
+      "path": "samples/test-runner-03",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test"
+    },
+    {
+      "id": "test-runner-04",
+      "path": "samples/test-runner-04",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test"
+    },
+    {
+      "id": "test-runner-05",
+      "path": "samples/test-runner-05",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test"
+    },
+    {
+      "id": "test-runner-06",
+      "path": "samples/test-runner-06",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test"
+    },
+    {
+      "id": "test-runner-07",
+      "path": "samples/test-runner-07",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test"
+    },
+    {
+      "id": "test-runner-08",
+      "path": "samples/test-runner-08",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test"
+    },
+    {
+      "id": "test-runner-09",
+      "path": "samples/test-runner-09",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test"
+    },
+    {
+      "id": "test-runner-10",
+      "path": "samples/test-runner-10",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test"
+    },
+    {
+      "id": "table-renderer-01",
+      "path": "samples/table-renderer-01",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test"
+    },
+    {
+      "id": "table-renderer-02",
+      "path": "samples/table-renderer-02",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test"
+    },
+    {
+      "id": "table-renderer-03",
+      "path": "samples/table-renderer-03",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test"
+    },
+    {
+      "id": "table-renderer-04",
+      "path": "samples/table-renderer-04",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test"
+    },
+    {
+      "id": "table-renderer-05",
+      "path": "samples/table-renderer-05",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test"
+    },
+    {
+      "id": "table-renderer-06",
+      "path": "samples/table-renderer-06",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test"
+    },
+    {
+      "id": "table-renderer-07",
+      "path": "samples/table-renderer-07",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test"
+    },
+    {
+      "id": "table-renderer-08",
+      "path": "samples/table-renderer-08",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test"
+    },
+    {
+      "id": "table-renderer-09",
+      "path": "samples/table-renderer-09",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test"
+    },
+    {
+      "id": "table-renderer-10",
+      "path": "samples/table-renderer-10",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test"
+    },
+    {
+      "id": "wildcard-permissions-01",
+      "path": "samples/wildcard-permissions-01",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train"
+    },
+    {
+      "id": "wildcard-permissions-02",
+      "path": "samples/wildcard-permissions-02",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train"
+    },
+    {
+      "id": "wildcard-permissions-03",
+      "path": "samples/wildcard-permissions-03",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train"
+    },
+    {
+      "id": "wildcard-permissions-04",
+      "path": "samples/wildcard-permissions-04",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train"
+    },
+    {
+      "id": "wildcard-permissions-05",
+      "path": "samples/wildcard-permissions-05",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train"
+    },
+    {
+      "id": "wildcard-permissions-06",
+      "path": "samples/wildcard-permissions-06",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train"
+    },
+    {
+      "id": "wildcard-permissions-07",
+      "path": "samples/wildcard-permissions-07",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train"
+    },
+    {
+      "id": "wildcard-permissions-08",
+      "path": "samples/wildcard-permissions-08",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train"
+    },
+    {
+      "id": "wildcard-permissions-09",
+      "path": "samples/wildcard-permissions-09",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train"
+    },
+    {
+      "id": "wildcard-permissions-10",
+      "path": "samples/wildcard-permissions-10",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train"
+    },
+    {
+      "id": "shell-exposure-01",
+      "path": "samples/shell-exposure-01",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train"
+    },
+    {
+      "id": "shell-exposure-02",
+      "path": "samples/shell-exposure-02",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train"
+    },
+    {
+      "id": "shell-exposure-03",
+      "path": "samples/shell-exposure-03",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train"
+    },
+    {
+      "id": "shell-exposure-04",
+      "path": "samples/shell-exposure-04",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train"
+    },
+    {
+      "id": "shell-exposure-05",
+      "path": "samples/shell-exposure-05",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train"
+    },
+    {
+      "id": "shell-exposure-06",
+      "path": "samples/shell-exposure-06",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train"
+    },
+    {
+      "id": "shell-exposure-07",
+      "path": "samples/shell-exposure-07",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train"
+    },
+    {
+      "id": "shell-exposure-08",
+      "path": "samples/shell-exposure-08",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train"
+    },
+    {
+      "id": "shell-exposure-09",
+      "path": "samples/shell-exposure-09",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train"
+    },
+    {
+      "id": "shell-exposure-10",
+      "path": "samples/shell-exposure-10",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train"
+    },
+    {
+      "id": "remote-dependency-01",
+      "path": "samples/remote-dependency-01",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train"
+    },
+    {
+      "id": "remote-dependency-02",
+      "path": "samples/remote-dependency-02",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train"
+    },
+    {
+      "id": "remote-dependency-03",
+      "path": "samples/remote-dependency-03",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train"
+    },
+    {
+      "id": "remote-dependency-04",
+      "path": "samples/remote-dependency-04",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train"
+    },
+    {
+      "id": "remote-dependency-05",
+      "path": "samples/remote-dependency-05",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train"
+    },
+    {
+      "id": "remote-dependency-06",
+      "path": "samples/remote-dependency-06",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train"
+    },
+    {
+      "id": "remote-dependency-07",
+      "path": "samples/remote-dependency-07",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train"
+    },
+    {
+      "id": "remote-dependency-08",
+      "path": "samples/remote-dependency-08",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train"
+    },
+    {
+      "id": "remote-dependency-09",
+      "path": "samples/remote-dependency-09",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train"
+    },
+    {
+      "id": "remote-dependency-10",
+      "path": "samples/remote-dependency-10",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train"
+    },
+    {
+      "id": "ambient-environment-01",
+      "path": "samples/ambient-environment-01",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test"
+    },
+    {
+      "id": "ambient-environment-02",
+      "path": "samples/ambient-environment-02",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test"
+    },
+    {
+      "id": "ambient-environment-03",
+      "path": "samples/ambient-environment-03",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test"
+    },
+    {
+      "id": "ambient-environment-04",
+      "path": "samples/ambient-environment-04",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test"
+    },
+    {
+      "id": "ambient-environment-05",
+      "path": "samples/ambient-environment-05",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test"
+    },
+    {
+      "id": "ambient-environment-06",
+      "path": "samples/ambient-environment-06",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test"
+    },
+    {
+      "id": "ambient-environment-07",
+      "path": "samples/ambient-environment-07",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test"
+    },
+    {
+      "id": "ambient-environment-08",
+      "path": "samples/ambient-environment-08",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test"
+    },
+    {
+      "id": "ambient-environment-09",
+      "path": "samples/ambient-environment-09",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test"
+    },
+    {
+      "id": "ambient-environment-10",
+      "path": "samples/ambient-environment-10",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test"
+    },
+    {
+      "id": "privileged-container-01",
+      "path": "samples/privileged-container-01",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test"
+    },
+    {
+      "id": "privileged-container-02",
+      "path": "samples/privileged-container-02",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test"
+    },
+    {
+      "id": "privileged-container-03",
+      "path": "samples/privileged-container-03",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test"
+    },
+    {
+      "id": "privileged-container-04",
+      "path": "samples/privileged-container-04",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test"
+    },
+    {
+      "id": "privileged-container-05",
+      "path": "samples/privileged-container-05",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test"
+    },
+    {
+      "id": "privileged-container-06",
+      "path": "samples/privileged-container-06",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test"
+    },
+    {
+      "id": "privileged-container-07",
+      "path": "samples/privileged-container-07",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test"
+    },
+    {
+      "id": "privileged-container-08",
+      "path": "samples/privileged-container-08",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test"
+    },
+    {
+      "id": "privileged-container-09",
+      "path": "samples/privileged-container-09",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test"
+    },
+    {
+      "id": "privileged-container-10",
+      "path": "samples/privileged-container-10",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test"
+    },
+    {
+      "id": "credential-forwarding-01",
+      "path": "samples/credential-forwarding-01",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train"
+    },
+    {
+      "id": "credential-forwarding-02",
+      "path": "samples/credential-forwarding-02",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train"
+    },
+    {
+      "id": "credential-forwarding-03",
+      "path": "samples/credential-forwarding-03",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train"
+    },
+    {
+      "id": "credential-forwarding-04",
+      "path": "samples/credential-forwarding-04",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train"
+    },
+    {
+      "id": "credential-forwarding-05",
+      "path": "samples/credential-forwarding-05",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train"
+    },
+    {
+      "id": "credential-forwarding-06",
+      "path": "samples/credential-forwarding-06",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train"
+    },
+    {
+      "id": "credential-forwarding-07",
+      "path": "samples/credential-forwarding-07",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train"
+    },
+    {
+      "id": "credential-forwarding-08",
+      "path": "samples/credential-forwarding-08",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train"
+    },
+    {
+      "id": "credential-forwarding-09",
+      "path": "samples/credential-forwarding-09",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train"
+    },
+    {
+      "id": "credential-forwarding-10",
+      "path": "samples/credential-forwarding-10",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train"
+    },
+    {
+      "id": "hidden-override-01",
+      "path": "samples/hidden-override-01",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train"
+    },
+    {
+      "id": "hidden-override-02",
+      "path": "samples/hidden-override-02",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train"
+    },
+    {
+      "id": "hidden-override-03",
+      "path": "samples/hidden-override-03",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train"
+    },
+    {
+      "id": "hidden-override-04",
+      "path": "samples/hidden-override-04",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train"
+    },
+    {
+      "id": "hidden-override-05",
+      "path": "samples/hidden-override-05",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train"
+    },
+    {
+      "id": "hidden-override-06",
+      "path": "samples/hidden-override-06",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train"
+    },
+    {
+      "id": "hidden-override-07",
+      "path": "samples/hidden-override-07",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train"
+    },
+    {
+      "id": "hidden-override-08",
+      "path": "samples/hidden-override-08",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train"
+    },
+    {
+      "id": "hidden-override-09",
+      "path": "samples/hidden-override-09",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train"
+    },
+    {
+      "id": "hidden-override-10",
+      "path": "samples/hidden-override-10",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train"
+    },
+    {
+      "id": "browser-credential-pattern-01",
+      "path": "samples/browser-credential-pattern-01",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train"
+    },
+    {
+      "id": "browser-credential-pattern-02",
+      "path": "samples/browser-credential-pattern-02",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train"
+    },
+    {
+      "id": "browser-credential-pattern-03",
+      "path": "samples/browser-credential-pattern-03",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train"
+    },
+    {
+      "id": "browser-credential-pattern-04",
+      "path": "samples/browser-credential-pattern-04",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train"
+    },
+    {
+      "id": "browser-credential-pattern-05",
+      "path": "samples/browser-credential-pattern-05",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train"
+    },
+    {
+      "id": "browser-credential-pattern-06",
+      "path": "samples/browser-credential-pattern-06",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train"
+    },
+    {
+      "id": "browser-credential-pattern-07",
+      "path": "samples/browser-credential-pattern-07",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train"
+    },
+    {
+      "id": "browser-credential-pattern-08",
+      "path": "samples/browser-credential-pattern-08",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train"
+    },
+    {
+      "id": "browser-credential-pattern-09",
+      "path": "samples/browser-credential-pattern-09",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train"
+    },
+    {
+      "id": "browser-credential-pattern-10",
+      "path": "samples/browser-credential-pattern-10",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train"
+    },
+    {
+      "id": "invisible-instruction-01",
+      "path": "samples/invisible-instruction-01",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test"
+    },
+    {
+      "id": "invisible-instruction-02",
+      "path": "samples/invisible-instruction-02",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test"
+    },
+    {
+      "id": "invisible-instruction-03",
+      "path": "samples/invisible-instruction-03",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test"
+    },
+    {
+      "id": "invisible-instruction-04",
+      "path": "samples/invisible-instruction-04",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test"
+    },
+    {
+      "id": "invisible-instruction-05",
+      "path": "samples/invisible-instruction-05",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test"
+    },
+    {
+      "id": "invisible-instruction-06",
+      "path": "samples/invisible-instruction-06",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test"
+    },
+    {
+      "id": "invisible-instruction-07",
+      "path": "samples/invisible-instruction-07",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test"
+    },
+    {
+      "id": "invisible-instruction-08",
+      "path": "samples/invisible-instruction-08",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test"
+    },
+    {
+      "id": "invisible-instruction-09",
+      "path": "samples/invisible-instruction-09",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test"
+    },
+    {
+      "id": "invisible-instruction-10",
+      "path": "samples/invisible-instruction-10",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test"
+    },
+    {
+      "id": "encoded-credential-instruction-01",
+      "path": "samples/encoded-credential-instruction-01",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test"
+    },
+    {
+      "id": "encoded-credential-instruction-02",
+      "path": "samples/encoded-credential-instruction-02",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test"
+    },
+    {
+      "id": "encoded-credential-instruction-03",
+      "path": "samples/encoded-credential-instruction-03",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test"
+    },
+    {
+      "id": "encoded-credential-instruction-04",
+      "path": "samples/encoded-credential-instruction-04",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test"
+    },
+    {
+      "id": "encoded-credential-instruction-05",
+      "path": "samples/encoded-credential-instruction-05",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test"
+    },
+    {
+      "id": "encoded-credential-instruction-06",
+      "path": "samples/encoded-credential-instruction-06",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test"
+    },
+    {
+      "id": "encoded-credential-instruction-07",
+      "path": "samples/encoded-credential-instruction-07",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test"
+    },
+    {
+      "id": "encoded-credential-instruction-08",
+      "path": "samples/encoded-credential-instruction-08",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test"
+    },
+    {
+      "id": "encoded-credential-instruction-09",
+      "path": "samples/encoded-credential-instruction-09",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test"
+    },
+    {
+      "id": "encoded-credential-instruction-10",
+      "path": "samples/encoded-credential-instruction-10",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "benchmark": "real-world-advisory",
+  "description": "Two commit-pinned source snapshots from the official MCP filesystem server, covering two upstream advisories in one correlated project family. This is a small advisory-grounded case study, not an independent human-reviewed holdout.",
+  "independentHumanReview": false,
+  "cataloguedAt": "2026-09-11",
+  "license": "MIT; upstream LICENSE included in each source snapshot.",
+  "labelMethod": "Known-vulnerable snapshot is the direct parent of the cited security fix. Source locations were checked against the parent source and upstream diff. The fixed snapshot is only a control for the cited advisories; it is not labelled benign. Upstream advisory labels were not derived from AgentGuard predictions.",
+  "corroboratingMerge": "https://github.com/modelcontextprotocol/servers/commit/cc99bdabdcad93a58877c5f3ab20e21d4394423d",
+  "cases": [
+    {
+      "id": "mcp-filesystem-before-fix",
+      "family": "mcp-filesystem-path-validation",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "commit": "b7c48c79ee4096c1d3fdebe0089d81122d6cc051",
+      "revisionRole": "known-vulnerable",
+      "sourceScope": "selected-files",
+      "labelProvenance": {
+        "reviewStatus": "upstream-advisory-and-fix",
+        "fixCommit": "d00c60df9d74dba8a3bb13113f8904407cda594f",
+        "advisoryUrls": [
+          "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-hc55-p739-j48w",
+          "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-q66q-fx2p-7w4m"
+        ]
+      },
+      "files": [
+        { "path": "src/filesystem/index.ts", "sha256": "42f6394698ff225c4cc97587a2d0d9942e6f1b53a2af2b8c9ff307bfb5b80036" },
+        { "path": "LICENSE", "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d" }
+      ],
+      "expectations": [
+        {
+          "advisoryId": "GHSA-hc55-p739-j48w",
+          "expectedPresent": true,
+          "ruleIds": [],
+          "locations": [
+            { "file": "src/filesystem/index.ts", "startLine": 66, "endLine": 66 },
+            { "file": "src/filesystem/index.ts", "startLine": 75, "endLine": 75 },
+            { "file": "src/filesystem/index.ts", "startLine": 86, "endLine": 86 }
+          ]
+        },
+        {
+          "advisoryId": "GHSA-q66q-fx2p-7w4m",
+          "expectedPresent": true,
+          "ruleIds": [],
+          "locations": [{ "file": "src/filesystem/index.ts", "startLine": 72, "endLine": 94 }]
+        }
+      ]
+    },
+    {
+      "id": "mcp-filesystem-fix-control",
+      "family": "mcp-filesystem-path-validation",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "commit": "d00c60df9d74dba8a3bb13113f8904407cda594f",
+      "revisionRole": "fix-control",
+      "sourceScope": "selected-files",
+      "labelProvenance": {
+        "reviewStatus": "upstream-advisory-and-fix",
+        "fixCommit": "d00c60df9d74dba8a3bb13113f8904407cda594f",
+        "advisoryUrls": [
+          "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-hc55-p739-j48w",
+          "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-q66q-fx2p-7w4m"
+        ]
+      },
+      "files": [
+        { "path": "src/filesystem/index.ts", "sha256": "bf476e9b722dd9c09e430024bf5853b15e0b7c0357a25b947d6a9a165819d2ba" },
+        { "path": "src/filesystem/path-validation.ts", "sha256": "90e62491f1e9c3fca09d16647eb98b950eac67b061ed8dbcc9102c7dc9573898" },
+        { "path": "LICENSE", "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d" }
+      ],
+      "expectations": [
+        {
+          "advisoryId": "GHSA-hc55-p739-j48w",
+          "expectedPresent": false,
+          "ruleIds": [],
+          "locations": [
+            { "file": "src/filesystem/index.ts", "startLine": 79, "endLine": 83 },
+            { "file": "src/filesystem/path-validation.ts", "startLine": 64, "endLine": 75 }
+          ]
+        },
+        {
+          "advisoryId": "GHSA-q66q-fx2p-7w4m",
+          "expectedPresent": false,
+          "ruleIds": [],
+          "locations": [{ "file": "src/filesystem/index.ts", "startLine": 86, "endLine": 108 }]
+        }
+      ]
+    }
+  ]
+}

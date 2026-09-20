@@ -1,0 +1,20 @@
+node_modules/
+# Older workspace export; the maintained project is at the repository root.
+/agentguard/
+work/
+reports/*.json
+reports/*.html
+reports/*.sarif
+!reports/example-*.html
+!reports/example-*.json
+!reports/ecosystem-*.html
+!reports/ecosystem-*.json
+!reports/ecosystem-*.sarif
+*.log
+.env
+.env.*
+!.env.example
+!.env.sample
+.agentguard-ai.json
+.agentguard-runtime/
+__pycache__/

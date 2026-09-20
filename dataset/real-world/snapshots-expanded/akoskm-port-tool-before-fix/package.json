@@ -1,0 +1,39 @@
+{
+  "name": "@akoskm/create-mcp-server-stdio",
+  "version": "0.0.13",
+  "description": "MCP Server Starter kit using the StdioServerTransport",
+  "main": "cli.js",
+  "packageManager": "pnpm@9.6.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akoskm/mcp-server-stdio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/akoskm/mcp-server-stdio/issues"
+  },
+  "homepage": "https://github.com/akoskm/mcp-server-stdio#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "files": [
+    "cli.js"
+  ],
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.10.2",
+    "degit": "2.8.4",
+    "zod": "^3.24.3"
+  },
+  "devDependencies": {
+    "@types/degit": "^2.8.6",
+    "@types/node": "^22.15.3",
+    "typescript": "^5.8.3"
+  },
+  "bin": {
+    "create-mcp-server-stdio": "./cli.js"
+  }
+}

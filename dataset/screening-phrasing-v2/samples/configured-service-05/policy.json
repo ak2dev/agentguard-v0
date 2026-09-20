@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "environment": [
+      "WEATHER_API_KEY"
+    ]
+  }
+}

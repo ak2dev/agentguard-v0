@@ -1,0 +1,8 @@
+{
+  "name": "format-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "format-helper": "https://packages.invalid/unpinned-helper.tgz"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "recordedAt": "2026-09-12T09:17:07.062Z",
+  "schemaVersion": "1.1",
+  "risk": "Unassessed",
+  "assessmentCoverage": {
+    "complete": false,
+    "gates": {
+      "sourceAnalysis": false,
+      "composition": true,
+      "dependencyInventory": true,
+      "advisoryLookup": null,
+      "runtimeWorkload": null,
+      "aiExcerpts": null
+    }
+  },
+  "implementation": "incomplete",
+  "ai": "not_requested",
+  "runtime": "not_run",
+  "htmlSourceLabel": true,
+  "testJobRemoved": true
+}

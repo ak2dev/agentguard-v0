@@ -1,0 +1,52 @@
+name: Release validation
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        isolation: [gvisor, disposable-vm]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install locked scanner dependencies
+        run: npm ci --ignore-scripts
+      - name: Install gVisor runtime on the disposable CI VM
+        if: matrix.isolation == 'gvisor'
+        run: |
+          curl --fail --silent --show-error --location https://gvisor.dev/archive.key -o /tmp/gvisor.key
+          sudo gpg --dearmor -o /usr/share/keyrings/gvisor-archive-keyring.gpg /tmp/gvisor.key
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/gvisor-archive-keyring.gpg] https://storage.googleapis.com/gvisor/releases release main" | sudo tee /etc/apt/sources.list.d/gvisor.list
+          sudo apt-get update
+          sudo apt-get install --yes runsc
+          sudo runsc install
+          sudo systemctl restart docker
+          runsc --version
+      - name: JavaScript, Python, Docker build and real sandbox release gate
+        run: npm run release:gate -- --sandbox-isolation ${{ matrix.isolation }}
+      - name: Retain runtime validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-validation-linux-amd64-${{ matrix.isolation }}
+          path: reports/release-gate/
+          if-no-files-found: warn
+          retention-days: 30

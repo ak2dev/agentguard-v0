@@ -1,0 +1,47 @@
+✔ unconfigured AI API requests are rejected while static scan submissions still work (58.3331ms)
+✔ configured API exposes no credentials and forwards only explicit per-scan consent (16.4881ms)
+✔ GitHub inputs normalize whitespace and hostname and retain explicit references (3.9335ms)
+✔ GitHub inputs reject local paths, destination changes, URL credentials, and normalized path tricks (0.6745ms)
+✔ GitHub references follow acquisition restrictions and bounded strings (0.4945ms)
+✔ pasted text defaults to SKILL.md while files require an allowed portable filename (1.1331ms)
+✔ content keeps Unicode evidence and whitespace but rejects empty, binary, or malformed text (0.4207ms)
+✔ content limit is exactly one MiB measured in UTF-8 bytes (4.3042ms)
+✔ requests reject unknown fields and cannot supply local paths or runtime settings (0.3533ms)
+✔ requests must be plain data objects with their own valid kind (0.5442ms)
+✔ AI Review requires an explicit boolean opt-in and accepts no provider settings (0.6551ms)
+✔ uploaded source is statically scanned, redacted, private and cleaned before completion (180.5352ms)
+✔ pasted skill scans use their public filename and retain no source files (106.3587ms)
+✔ folder workers revalidate paths and clean all staged subfolders after completion (203.1312ms)
+✔ worker timeout ends processing and removes temporary source (268.7953ms)
+✔ queue limit is enforced and active removal frees a slot (56.1136ms)
+✔ removing queued work does not run it and shutdown cancels running work (37.2631ms)
+✔ completed reports count toward retention capacity and expire automatically (220.6886ms)
+✔ worker rejects unsafe filenames and exposes no internal exception text (88.5926ms)
+✔ real scan worker reports blocked GitHub networking without leaking exceptions (92.485ms)
+✔ worker failure codes are allowlisted and unknown diagnostics remain private (262.751ms)
+✔ AI failure summaries expose only fixed allowlisted diagnostics and retain static reports (499.1945ms)
+✔ HTTP scans expose long-line omissions as unassessed and preserve per-scan advisory opt-in (355.6604ms)
+✔ local scan page and assets have correct media types and protective headers (12.483ms)
+✔ HTTP folder uploads preserve nested MCP source and produce a private composition report (169.3737ms)
+✔ HTTP folder uploads retain binary artifacts as incomplete coverage and reject traversal (133.8721ms)
+✔ session authentication, CSRF, origin, and Host checks protect scan endpoints (23.9682ms)
+✔ HTTP input validation rejects unsafe settings, wrong media, malformed JSON, and oversized text (21.4195ms)
+✔ uploaded skill scans produce private findings, readable reports, and working downloads (158.8255ms)
+✔ a scan can be cancelled immediately and disappears from the session (14.4773ms)
+✔ expired sessions discard their retained reports when a replacement session opens (1548.2612ms)
+✔ an upload that finishes after session expiry cannot create an orphaned scan (549.0048ms)
+✔ folder selection retains nested paths, dotfiles, Unicode, empty files and exact binary bytes (4.428ms)
+✔ individual files and multiple files form one scan without stripping actual subfolders (0.8022ms)
+✔ upload paths reject traversal, absolute paths, Windows aliases and collisions (0.6929ms)
+✔ uploads reject malformed content and unknown nested fields before staging (0.3069ms)
+✔ client and server reject oversized selections whole, including too many empty files (47.0424ms)
+✔ folder drops read every directory batch and nested folder beyond the first 100 entries (2.8689ms)
+✔ failed or unsupported folder reads never silently fall back to a subset (0.601ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3198.8399

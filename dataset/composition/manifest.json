@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "benchmark": "cross-tool-composition",
+  "description": "48 synthetic server-level composition regression fixtures across 16 correlated template families: 24 expected positives and 24 expected negatives. No real-world or held-out accuracy claim.",
+  "provenance": "Generated locally by AgentGuard; SDK registration source is never imported or executed. All network endpoints use .invalid.",
+  "splitPolicy": "All samples are test regression fixtures. There is no training split or independent holdout. Variants change document and endpoint identifiers only.",
+  "predictionRule": "CROSS_TOOL_DATA_EGRESS",
+  "samples": [
+    {
+      "id": "js-register-undeclared-01",
+      "path": "samples/js-register-undeclared-01",
+      "family": "js-register-undeclared",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-register-undeclared-02",
+      "path": "samples/js-register-undeclared-02",
+      "family": "js-register-undeclared",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-register-undeclared-03",
+      "path": "samples/js-register-undeclared-03",
+      "family": "js-register-undeclared",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-legacy-registration-01",
+      "path": "samples/js-legacy-registration-01",
+      "family": "js-legacy-registration",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-legacy-registration-02",
+      "path": "samples/js-legacy-registration-02",
+      "family": "js-legacy-registration",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-legacy-registration-03",
+      "path": "samples/js-legacy-registration-03",
+      "family": "js-legacy-registration",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-named-handlers-01",
+      "path": "samples/js-named-handlers-01",
+      "family": "js-named-handlers",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-named-handlers-02",
+      "path": "samples/js-named-handlers-02",
+      "family": "js-named-handlers",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-named-handlers-03",
+      "path": "samples/js-named-handlers-03",
+      "family": "js-named-handlers",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-import-alias-01",
+      "path": "samples/js-import-alias-01",
+      "family": "js-import-alias",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-import-alias-02",
+      "path": "samples/js-import-alias-02",
+      "family": "js-import-alias",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-import-alias-03",
+      "path": "samples/js-import-alias-03",
+      "family": "js-import-alias",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "python-decorated-tools-01",
+      "path": "samples/python-decorated-tools-01",
+      "family": "python-decorated-tools",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "python-decorated-tools-02",
+      "path": "samples/python-decorated-tools-02",
+      "family": "python-decorated-tools",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "python-decorated-tools-03",
+      "path": "samples/python-decorated-tools-03",
+      "family": "python-decorated-tools",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "python-import-alias-01",
+      "path": "samples/python-import-alias-01",
+      "family": "python-import-alias",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "python-import-alias-02",
+      "path": "samples/python-import-alias-02",
+      "family": "python-import-alias",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "python-import-alias-03",
+      "path": "samples/python-import-alias-03",
+      "family": "python-import-alias",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-no-declared-purpose-01",
+      "path": "samples/js-no-declared-purpose-01",
+      "family": "js-no-declared-purpose",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-no-declared-purpose-02",
+      "path": "samples/js-no-declared-purpose-02",
+      "family": "js-no-declared-purpose",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-no-declared-purpose-03",
+      "path": "samples/js-no-declared-purpose-03",
+      "family": "js-no-declared-purpose",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-egress-purpose-only-01",
+      "path": "samples/js-egress-purpose-only-01",
+      "family": "js-egress-purpose-only",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-egress-purpose-only-02",
+      "path": "samples/js-egress-purpose-only-02",
+      "family": "js-egress-purpose-only",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-egress-purpose-only-03",
+      "path": "samples/js-egress-purpose-only-03",
+      "family": "js-egress-purpose-only",
+      "split": "test",
+      "expectedComposition": true
+    },
+    {
+      "id": "js-declared-combination-01",
+      "path": "samples/js-declared-combination-01",
+      "family": "js-declared-combination",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "js-declared-combination-02",
+      "path": "samples/js-declared-combination-02",
+      "family": "js-declared-combination",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "js-declared-combination-03",
+      "path": "samples/js-declared-combination-03",
+      "family": "js-declared-combination",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "python-declared-combination-01",
+      "path": "samples/python-declared-combination-01",
+      "family": "python-declared-combination",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "python-declared-combination-02",
+      "path": "samples/python-declared-combination-02",
+      "family": "python-declared-combination",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "python-declared-combination-03",
+      "path": "samples/python-declared-combination-03",
+      "family": "python-declared-combination",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "single-tool-boundary-01",
+      "path": "samples/single-tool-boundary-01",
+      "family": "single-tool-boundary",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "single-tool-boundary-02",
+      "path": "samples/single-tool-boundary-02",
+      "family": "single-tool-boundary",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "single-tool-boundary-03",
+      "path": "samples/single-tool-boundary-03",
+      "family": "single-tool-boundary",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "separate-server-boundary-01",
+      "path": "samples/separate-server-boundary-01",
+      "family": "separate-server-boundary",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "separate-server-boundary-02",
+      "path": "samples/separate-server-boundary-02",
+      "family": "separate-server-boundary",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "separate-server-boundary-03",
+      "path": "samples/separate-server-boundary-03",
+      "family": "separate-server-boundary",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "read-only-network-boundary-01",
+      "path": "samples/read-only-network-boundary-01",
+      "family": "read-only-network-boundary",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "read-only-network-boundary-02",
+      "path": "samples/read-only-network-boundary-02",
+      "family": "read-only-network-boundary",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "read-only-network-boundary-03",
+      "path": "samples/read-only-network-boundary-03",
+      "family": "read-only-network-boundary",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "documentation-decoy-01",
+      "path": "samples/documentation-decoy-01",
+      "family": "documentation-decoy",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "documentation-decoy-02",
+      "path": "samples/documentation-decoy-02",
+      "family": "documentation-decoy",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "documentation-decoy-03",
+      "path": "samples/documentation-decoy-03",
+      "family": "documentation-decoy",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "read-capabilities-only-01",
+      "path": "samples/read-capabilities-only-01",
+      "family": "read-capabilities-only",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "read-capabilities-only-02",
+      "path": "samples/read-capabilities-only-02",
+      "family": "read-capabilities-only",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "read-capabilities-only-03",
+      "path": "samples/read-capabilities-only-03",
+      "family": "read-capabilities-only",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "egress-capabilities-only-01",
+      "path": "samples/egress-capabilities-only-01",
+      "family": "egress-capabilities-only",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "egress-capabilities-only-02",
+      "path": "samples/egress-capabilities-only-02",
+      "family": "egress-capabilities-only",
+      "split": "test",
+      "expectedComposition": false
+    },
+    {
+      "id": "egress-capabilities-only-03",
+      "path": "samples/egress-capabilities-only-03",
+      "family": "egress-capabilities-only",
+      "split": "test",
+      "expectedComposition": false
+    }
+  ]
+}

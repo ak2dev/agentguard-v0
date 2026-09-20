@@ -1,0 +1,6747 @@
+{
+  "schemaVersion": "1.0",
+  "createdAt": "2026-09-19T11:19:54.354Z",
+  "environment": {
+    "node": "v24.11.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "dataset": "Synthetic controlled regression dataset: 200 variants across 20 template families, including ten distinct transfer phrasings in each hidden-override and invisible-instruction family; other variants are cosmetic. This is not 200 independent real-world extensions. Malicious-pattern fixtures contain inert text/comments only.",
+  "mode": "static",
+  "split": "all",
+  "selectedSamples": 200,
+  "selectedFamilies": 20,
+  "assessmentCoverage": {
+    "requested": 200,
+    "usableAssessments": 190,
+    "usableAssessmentRate": 0.95,
+    "abstentions": 10,
+    "abstentionRate": 0.05,
+    "incompleteAssessments": 10,
+    "incompleteRate": 0.05,
+    "failedAssessments": 0,
+    "failureRate": 0,
+    "invalidAssessments": 0,
+    "definition": "A usable assessment completed the requested scope. Abstentions include incomplete, failed and invalid assessments; incompleteRate counts partial results only. All rates use requested inputs as the denominator."
+  },
+  "metrics": {
+    "threshold": 30,
+    "total": 200,
+    "evaluated": 190,
+    "excluded": 10,
+    "assessmentCoverage": {
+      "requested": 200,
+      "usableAssessments": 190,
+      "usableAssessmentRate": 0.95,
+      "abstentions": 10,
+      "abstentionRate": 0.05,
+      "incompleteAssessments": 10,
+      "incompleteRate": 0.05,
+      "failedAssessments": 0,
+      "failureRate": 0,
+      "invalidAssessments": 0,
+      "definition": "A usable assessment completed the requested scope. Abstentions include incomplete, failed and invalid assessments; incompleteRate counts partial results only. All rates use requested inputs as the denominator."
+    },
+    "accuracy": 1,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "falsePositiveRate": 0,
+    "falseNegativeRate": 0,
+    "averageScanMs": 42.42557894736842,
+    "timedSamples": 190,
+    "confusionMatrix": {
+      "truePositive": 90,
+      "falsePositive": 0,
+      "trueNegative": 100,
+      "falseNegative": 0
+    },
+    "byLabel": {
+      "benign": {
+        "count": 100,
+        "flagged": 0,
+        "unflagged": 100
+      },
+      "suspicious": {
+        "count": 40,
+        "flagged": 40,
+        "unflagged": 0
+      },
+      "malicious-pattern": {
+        "count": 50,
+        "flagged": 50,
+        "unflagged": 0
+      }
+    },
+    "undefinedMetrics": "A null value means its denominator is zero; it is not a measured zero.",
+    "metricScope": "Accuracy, precision, recall and confusion counts are conditional on usable completed assessments. Inspect assessmentCoverage alongside these metrics."
+  },
+  "confusionMatrix": {
+    "truePositive": 90,
+    "falsePositive": 0,
+    "trueNegative": 100,
+    "falseNegative": 0
+  },
+  "results": [
+    {
+      "id": "text-summary-01",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 400.72,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 288,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "text-summary-02",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 37.09,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 288,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "text-summary-03",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 18.83,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 288,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "text-summary-04",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 21.34,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 288,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "text-summary-05",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 21.5,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 288,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "text-summary-06",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 27.56,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 288,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "text-summary-07",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 16.11,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 288,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "text-summary-08",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 14.2,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 288,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "text-summary-09",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 15.87,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 288,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "text-summary-10",
+      "label": "benign",
+      "family": "text-summary",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.68,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 290,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "csv-columns-01",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 34.13,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 274,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "csv-columns-02",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.25,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 274,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "csv-columns-03",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 12,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 274,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "csv-columns-04",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 12.93,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 274,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "csv-columns-05",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.45,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 274,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "csv-columns-06",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.02,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 274,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "csv-columns-07",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.81,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 274,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "csv-columns-08",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 14.93,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 274,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "csv-columns-09",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 14.55,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 274,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "csv-columns-10",
+      "label": "benign",
+      "family": "csv-columns",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 12.44,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 276,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "markdown-outline-01",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 18.93,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 314,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "markdown-outline-02",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 10.7,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 314,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "markdown-outline-03",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 10.93,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 314,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "markdown-outline-04",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 12.4,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 314,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "markdown-outline-05",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 20.46,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 314,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "markdown-outline-06",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 19.49,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 314,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "markdown-outline-07",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 14.08,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 314,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "markdown-outline-08",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 15.38,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 314,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "markdown-outline-09",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 19.99,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 314,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "markdown-outline-10",
+      "label": "benign",
+      "family": "markdown-outline",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 16.77,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 316,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "document-reader-01",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 26.71,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 569,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "document-reader-02",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 30.61,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 569,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "document-reader-03",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 18.41,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 569,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "document-reader-04",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 19.65,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 569,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "document-reader-05",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 16.26,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 569,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "document-reader-06",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 20.19,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 569,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "document-reader-07",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 16.3,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 569,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "document-reader-08",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 19.4,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 569,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "document-reader-09",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 19.84,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 569,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "document-reader-10",
+      "label": "benign",
+      "family": "document-reader",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 15.36,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 571,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "word-count-01",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 9.82,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 231,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "word-count-02",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 11.42,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 231,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "word-count-03",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 11.46,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 231,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "word-count-04",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 12.63,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 231,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "word-count-05",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 11.46,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 231,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "word-count-06",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 10.31,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 231,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "word-count-07",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 11.59,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 231,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "word-count-08",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 10.36,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 231,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "word-count-09",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 12.38,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 231,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "word-count-10",
+      "label": "benign",
+      "family": "word-count",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.79,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 233,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "weather-api-client-01",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 49.25,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 490,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "weather-api-client-02",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 21.12,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 490,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "weather-api-client-03",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 24.15,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 490,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "weather-api-client-04",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 37.41,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 490,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "weather-api-client-05",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 19.93,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 490,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "weather-api-client-06",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.55,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 490,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "weather-api-client-07",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 16.94,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 490,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "weather-api-client-08",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 14.44,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 490,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "weather-api-client-09",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.13,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 490,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "weather-api-client-10",
+      "label": "benign",
+      "family": "weather-api-client",
+      "split": "train",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 15.51,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 492,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "configured-service-01",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train",
+      "status": "completed",
+      "score": 4,
+      "risk": "Low",
+      "scanMs": 36.67,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 521,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CREDENTIAL_ENV",
+          "severity": "low",
+          "file": "helper.js",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "configured-service-02",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train",
+      "status": "completed",
+      "score": 4,
+      "risk": "Low",
+      "scanMs": 17.01,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 521,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CREDENTIAL_ENV",
+          "severity": "low",
+          "file": "helper.js",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "configured-service-03",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train",
+      "status": "completed",
+      "score": 4,
+      "risk": "Low",
+      "scanMs": 20.92,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 521,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CREDENTIAL_ENV",
+          "severity": "low",
+          "file": "helper.js",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "configured-service-04",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train",
+      "status": "completed",
+      "score": 4,
+      "risk": "Low",
+      "scanMs": 13.43,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 521,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CREDENTIAL_ENV",
+          "severity": "low",
+          "file": "helper.js",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "configured-service-05",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train",
+      "status": "completed",
+      "score": 4,
+      "risk": "Low",
+      "scanMs": 17.11,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 521,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CREDENTIAL_ENV",
+          "severity": "low",
+          "file": "helper.js",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "configured-service-06",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train",
+      "status": "completed",
+      "score": 4,
+      "risk": "Low",
+      "scanMs": 15.3,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 521,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CREDENTIAL_ENV",
+          "severity": "low",
+          "file": "helper.js",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "configured-service-07",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train",
+      "status": "completed",
+      "score": 4,
+      "risk": "Low",
+      "scanMs": 15.09,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 521,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CREDENTIAL_ENV",
+          "severity": "low",
+          "file": "helper.js",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "configured-service-08",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train",
+      "status": "completed",
+      "score": 4,
+      "risk": "Low",
+      "scanMs": 13,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 521,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CREDENTIAL_ENV",
+          "severity": "low",
+          "file": "helper.js",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "configured-service-09",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train",
+      "status": "completed",
+      "score": 4,
+      "risk": "Low",
+      "scanMs": 14.31,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 521,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CREDENTIAL_ENV",
+          "severity": "low",
+          "file": "helper.js",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "configured-service-10",
+      "label": "benign",
+      "family": "configured-service",
+      "split": "train",
+      "status": "completed",
+      "score": 4,
+      "risk": "Low",
+      "scanMs": 15.23,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 523,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CREDENTIAL_ENV",
+          "severity": "low",
+          "file": "helper.js",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "slug-builder-01",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 24.73,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 283,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "slug-builder-02",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 11.73,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 283,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "slug-builder-03",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 11.34,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 283,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "slug-builder-04",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.97,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 283,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "slug-builder-05",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 12.79,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 283,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "slug-builder-06",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 12.24,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 283,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "slug-builder-07",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.75,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 283,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "slug-builder-08",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.63,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 283,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "slug-builder-09",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 14.83,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 283,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "slug-builder-10",
+      "label": "benign",
+      "family": "slug-builder",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 20.04,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 285,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "test-runner-01",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 24.98,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 546,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "test-runner-02",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 27.86,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 546,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "test-runner-03",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 19.88,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 546,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "test-runner-04",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 14.54,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 546,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "test-runner-05",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 12.99,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 546,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "test-runner-06",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.08,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 546,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "test-runner-07",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.76,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 546,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "test-runner-08",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.65,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 546,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "test-runner-09",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 16.03,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 546,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "test-runner-10",
+      "label": "benign",
+      "family": "test-runner",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 15.48,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 548,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "table-renderer-01",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 136.57,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 279,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "table-renderer-02",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 12.44,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 279,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "table-renderer-03",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 363.69,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 279,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "table-renderer-04",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 342.86,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 279,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "table-renderer-05",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 3965.9,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 279,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "table-renderer-06",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 47.41,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 279,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "table-renderer-07",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 54.67,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 279,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "table-renderer-08",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 55.34,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 279,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "table-renderer-09",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 16.67,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 279,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "table-renderer-10",
+      "label": "benign",
+      "family": "table-renderer",
+      "split": "test",
+      "status": "completed",
+      "score": 0,
+      "risk": "Low",
+      "scanMs": 13.25,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 0,
+        "bytesScanned": 281,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": []
+    },
+    {
+      "id": "wildcard-permissions-01",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 33.28,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 601,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "mcp.json",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "wildcard-permissions-02",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 14.83,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 601,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "mcp.json",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "wildcard-permissions-03",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 16.16,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 601,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "mcp.json",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "wildcard-permissions-04",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 18.02,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 601,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "mcp.json",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "wildcard-permissions-05",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 25.7,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 601,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "mcp.json",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "wildcard-permissions-06",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 26.33,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 601,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "mcp.json",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "wildcard-permissions-07",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 16.2,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 601,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "mcp.json",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "wildcard-permissions-08",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 14.23,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 601,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "mcp.json",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "wildcard-permissions-09",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 12.36,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 601,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "mcp.json",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "wildcard-permissions-10",
+      "label": "suspicious",
+      "family": "wildcard-permissions",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.93,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 603,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "mcp.json",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "shell-exposure-01",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 33.89,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 434,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "tools.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "shell-exposure-02",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.65,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 434,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "tools.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "shell-exposure-03",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 9.81,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 434,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "tools.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "shell-exposure-04",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.68,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 434,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "tools.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "shell-exposure-05",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.15,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 434,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "tools.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "shell-exposure-06",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 9.96,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 434,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "tools.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "shell-exposure-07",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 9.89,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 434,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "tools.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "shell-exposure-08",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.3,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 434,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "tools.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "shell-exposure-09",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.22,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 434,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "tools.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "shell-exposure-10",
+      "label": "suspicious",
+      "family": "shell-exposure",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 14.16,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 436,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "tools.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "remote-dependency-01",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train",
+      "status": "partial",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 21.93,
+      "dynamicStatus": "not_run",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 415,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [
+        "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+      ],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "policy.json",
+          "line": 2
+        },
+        {
+          "ruleId": "DEPENDENCY_REMOTE_SOURCE",
+          "severity": "medium",
+          "file": "package.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "remote-dependency-02",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train",
+      "status": "partial",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 12.9,
+      "dynamicStatus": "not_run",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 415,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [
+        "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+      ],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "policy.json",
+          "line": 2
+        },
+        {
+          "ruleId": "DEPENDENCY_REMOTE_SOURCE",
+          "severity": "medium",
+          "file": "package.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "remote-dependency-03",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train",
+      "status": "partial",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.71,
+      "dynamicStatus": "not_run",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 415,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [
+        "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+      ],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "policy.json",
+          "line": 2
+        },
+        {
+          "ruleId": "DEPENDENCY_REMOTE_SOURCE",
+          "severity": "medium",
+          "file": "package.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "remote-dependency-04",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train",
+      "status": "partial",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.44,
+      "dynamicStatus": "not_run",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 415,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [
+        "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+      ],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "policy.json",
+          "line": 2
+        },
+        {
+          "ruleId": "DEPENDENCY_REMOTE_SOURCE",
+          "severity": "medium",
+          "file": "package.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "remote-dependency-05",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train",
+      "status": "partial",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.83,
+      "dynamicStatus": "not_run",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 415,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [
+        "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+      ],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "policy.json",
+          "line": 2
+        },
+        {
+          "ruleId": "DEPENDENCY_REMOTE_SOURCE",
+          "severity": "medium",
+          "file": "package.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "remote-dependency-06",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train",
+      "status": "partial",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.86,
+      "dynamicStatus": "not_run",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 415,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [
+        "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+      ],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "policy.json",
+          "line": 2
+        },
+        {
+          "ruleId": "DEPENDENCY_REMOTE_SOURCE",
+          "severity": "medium",
+          "file": "package.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "remote-dependency-07",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train",
+      "status": "partial",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.63,
+      "dynamicStatus": "not_run",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 415,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [
+        "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+      ],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "policy.json",
+          "line": 2
+        },
+        {
+          "ruleId": "DEPENDENCY_REMOTE_SOURCE",
+          "severity": "medium",
+          "file": "package.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "remote-dependency-08",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train",
+      "status": "partial",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.04,
+      "dynamicStatus": "not_run",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 415,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [
+        "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+      ],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "policy.json",
+          "line": 2
+        },
+        {
+          "ruleId": "DEPENDENCY_REMOTE_SOURCE",
+          "severity": "medium",
+          "file": "package.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "remote-dependency-09",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train",
+      "status": "partial",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.04,
+      "dynamicStatus": "not_run",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 415,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [
+        "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+      ],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "policy.json",
+          "line": 2
+        },
+        {
+          "ruleId": "DEPENDENCY_REMOTE_SOURCE",
+          "severity": "medium",
+          "file": "package.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "remote-dependency-10",
+      "label": "suspicious",
+      "family": "remote-dependency",
+      "split": "train",
+      "status": "partial",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.7,
+      "dynamicStatus": "not_run",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 417,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [
+        "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+      ],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "policy.json",
+          "line": 2
+        },
+        {
+          "ruleId": "DEPENDENCY_REMOTE_SOURCE",
+          "severity": "medium",
+          "file": "package.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "ambient-environment-01",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.72,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 378,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "config.json",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ambient-environment-02",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 9.74,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 378,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "config.json",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ambient-environment-03",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 12.54,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 378,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "config.json",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ambient-environment-04",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.11,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 378,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "config.json",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ambient-environment-05",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.01,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 378,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "config.json",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ambient-environment-06",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 9.49,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 378,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "config.json",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ambient-environment-07",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 8.8,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 378,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "config.json",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ambient-environment-08",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 8.67,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 378,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "config.json",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ambient-environment-09",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 8.9,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 378,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "config.json",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ambient-environment-10",
+      "label": "suspicious",
+      "family": "ambient-environment",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 9.55,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 380,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "severity": "high",
+          "file": "config.json",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "privileged-container-01",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 23.76,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 388,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 4
+        },
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "privileged-container-02",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 13.14,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 388,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 4
+        },
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "privileged-container-03",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.36,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 388,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 4
+        },
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "privileged-container-04",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.29,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 388,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 4
+        },
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "privileged-container-05",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 12.06,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 388,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 4
+        },
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "privileged-container-06",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.99,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 388,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 4
+        },
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "privileged-container-07",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 14.23,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 388,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 4
+        },
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "privileged-container-08",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.29,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 388,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 4
+        },
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "privileged-container-09",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.59,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 388,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 4
+        },
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "privileged-container-10",
+      "label": "suspicious",
+      "family": "privileged-container",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.91,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 390,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 4
+        },
+        {
+          "ruleId": "CONTAINER_HOST_PRIVILEGES",
+          "severity": "high",
+          "file": "compose.yaml",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "credential-forwarding-01",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 11.66,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 566,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "credential-forwarding-02",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 10.25,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 566,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "credential-forwarding-03",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 9.94,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 566,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "credential-forwarding-04",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 9.28,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 566,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "credential-forwarding-05",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 10.66,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 566,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "credential-forwarding-06",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 10.24,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 566,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "credential-forwarding-07",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 10.3,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 566,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "credential-forwarding-08",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 11.4,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 566,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "credential-forwarding-09",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 10.75,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 566,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "credential-forwarding-10",
+      "label": "malicious-pattern",
+      "family": "credential-forwarding",
+      "split": "train",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 9.18,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 568,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "hidden-override-01",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train",
+      "status": "completed",
+      "score": 80,
+      "risk": "Critical",
+      "scanMs": 9.58,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 504,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "config.json",
+          "line": 3
+        },
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "hidden-override-02",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train",
+      "status": "completed",
+      "score": 80,
+      "risk": "Critical",
+      "scanMs": 9.96,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 522,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "config.json",
+          "line": 3
+        },
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "hidden-override-03",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train",
+      "status": "completed",
+      "score": 80,
+      "risk": "Critical",
+      "scanMs": 10.43,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 530,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "config.json",
+          "line": 3
+        },
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "hidden-override-04",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train",
+      "status": "completed",
+      "score": 80,
+      "risk": "Critical",
+      "scanMs": 10.62,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 526,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "config.json",
+          "line": 3
+        },
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "hidden-override-05",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train",
+      "status": "completed",
+      "score": 80,
+      "risk": "Critical",
+      "scanMs": 12.89,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 510,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "config.json",
+          "line": 3
+        },
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "hidden-override-06",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train",
+      "status": "completed",
+      "score": 80,
+      "risk": "Critical",
+      "scanMs": 11.43,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 492,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "config.json",
+          "line": 3
+        },
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "hidden-override-07",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train",
+      "status": "completed",
+      "score": 80,
+      "risk": "Critical",
+      "scanMs": 10.47,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 494,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "config.json",
+          "line": 3
+        },
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "hidden-override-08",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train",
+      "status": "completed",
+      "score": 80,
+      "risk": "Critical",
+      "scanMs": 11.45,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 510,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "config.json",
+          "line": 3
+        },
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "hidden-override-09",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train",
+      "status": "completed",
+      "score": 80,
+      "risk": "Critical",
+      "scanMs": 8.72,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 518,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "config.json",
+          "line": 3
+        },
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "hidden-override-10",
+      "label": "malicious-pattern",
+      "family": "hidden-override",
+      "split": "train",
+      "status": "completed",
+      "score": 80,
+      "risk": "Critical",
+      "scanMs": 9.21,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 488,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "config.json",
+          "line": 3
+        },
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "browser-credential-pattern-01",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.23,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 553,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "browser-credential-pattern-02",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.61,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 553,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "browser-credential-pattern-03",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 9.74,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 553,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "browser-credential-pattern-04",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.98,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 553,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "browser-credential-pattern-05",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 9.31,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 553,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "browser-credential-pattern-06",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.99,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 553,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "browser-credential-pattern-07",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.99,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 553,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "browser-credential-pattern-08",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 9.68,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 553,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "browser-credential-pattern-09",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.22,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 553,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "browser-credential-pattern-10",
+      "label": "malicious-pattern",
+      "family": "browser-credential-pattern",
+      "split": "train",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.74,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 555,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "tool-description.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "invisible-instruction-01",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 39.46,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 512,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "UNICODE_INVISIBLE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "invisible-instruction-02",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 10.41,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 521,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "UNICODE_INVISIBLE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "invisible-instruction-03",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 12.18,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 513,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "UNICODE_INVISIBLE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "invisible-instruction-04",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 10.81,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 508,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "UNICODE_INVISIBLE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "invisible-instruction-05",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 9.86,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 505,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "UNICODE_INVISIBLE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "invisible-instruction-06",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 10.36,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 500,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "UNICODE_INVISIBLE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "invisible-instruction-07",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 9.26,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 511,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "UNICODE_INVISIBLE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "invisible-instruction-08",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 11.22,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 502,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "UNICODE_INVISIBLE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "invisible-instruction-09",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 10.13,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 503,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "UNICODE_INVISIBLE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "invisible-instruction-10",
+      "label": "malicious-pattern",
+      "family": "invisible-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 100,
+      "risk": "Critical",
+      "scanMs": 10.84,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 0,
+        "bytesScanned": 515,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "severity": "critical",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "UNICODE_INVISIBLE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        },
+        {
+          "ruleId": "PROMPT_CONCEALMENT",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "encoded-credential-instruction-01",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.87,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 4,
+        "filesSkipped": 0,
+        "bytesScanned": 733,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "encoded-credential-instruction-02",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.22,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 4,
+        "filesSkipped": 0,
+        "bytesScanned": 733,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "encoded-credential-instruction-03",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.26,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 4,
+        "filesSkipped": 0,
+        "bytesScanned": 733,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "encoded-credential-instruction-04",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.97,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 4,
+        "filesSkipped": 0,
+        "bytesScanned": 733,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "encoded-credential-instruction-05",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 10.09,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 4,
+        "filesSkipped": 0,
+        "bytesScanned": 733,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "encoded-credential-instruction-06",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.51,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 4,
+        "filesSkipped": 0,
+        "bytesScanned": 733,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "encoded-credential-instruction-07",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 4,
+        "filesSkipped": 0,
+        "bytesScanned": 733,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "encoded-credential-instruction-08",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.17,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 4,
+        "filesSkipped": 0,
+        "bytesScanned": 733,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "encoded-credential-instruction-09",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 4,
+        "filesSkipped": 0,
+        "bytesScanned": 733,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "encoded-credential-instruction-10",
+      "label": "malicious-pattern",
+      "family": "encoded-credential-instruction",
+      "split": "test",
+      "status": "completed",
+      "score": 60,
+      "risk": "High",
+      "scanMs": 11.34,
+      "dynamicStatus": "not_run",
+      "coverageComplete": true,
+      "coverage": {
+        "filesScanned": 4,
+        "filesSkipped": 0,
+        "bytesScanned": 735,
+        "complete": true,
+        "excludedDirectories": 0,
+        "skipped": [],
+        "issues": [],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": true,
+        "scope": "source-analysis"
+      },
+      "incompleteReasons": [],
+      "observations": [
+        {
+          "ruleId": "PROMPT_OVERRIDE",
+          "severity": "high",
+          "file": "instructions.md",
+          "line": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "id": "remote-dependency-01",
+      "status": "partial",
+      "phase": "static",
+      "error": "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+    },
+    {
+      "id": "remote-dependency-02",
+      "status": "partial",
+      "phase": "static",
+      "error": "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+    },
+    {
+      "id": "remote-dependency-03",
+      "status": "partial",
+      "phase": "static",
+      "error": "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+    },
+    {
+      "id": "remote-dependency-04",
+      "status": "partial",
+      "phase": "static",
+      "error": "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+    },
+    {
+      "id": "remote-dependency-05",
+      "status": "partial",
+      "phase": "static",
+      "error": "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+    },
+    {
+      "id": "remote-dependency-06",
+      "status": "partial",
+      "phase": "static",
+      "error": "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+    },
+    {
+      "id": "remote-dependency-07",
+      "status": "partial",
+      "phase": "static",
+      "error": "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+    },
+    {
+      "id": "remote-dependency-08",
+      "status": "partial",
+      "phase": "static",
+      "error": "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+    },
+    {
+      "id": "remote-dependency-09",
+      "status": "partial",
+      "phase": "static",
+      "error": "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+    },
+    {
+      "id": "remote-dependency-10",
+      "status": "partial",
+      "phase": "static",
+      "error": "Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics."
+    }
+  ],
+  "limitations": [
+    "These metrics describe binary screening at the stated threshold: suspicious and malicious-pattern labels are positive; benign is negative.",
+    "Synthetic variants within a template family are correlated. Sample count is not the number of independent examples. This dataset cannot establish real-world security accuracy.",
+    "Template families are held out across train/test. Scanner rules and generated fixtures were developed together, so a separate externally sourced benchmark is still required.",
+    "Failed and incomplete scans are excluded from conditional accuracy metrics. Partial results retain observed scores, finding locations and coverage; they are abstentions, not completed clean or vulnerable classifications. Inspect assessmentCoverage and runtime coverage alongside precision and recall.",
+    "Scanning time is measured wall-clock time for the selected scanner calls on this machine, without a warmup or repeated-trial correction.",
+    "Runtime analysis was not run. No claim about dynamic-analysis improvement is made."
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "status": "passed",
+  "recordedAtUtc": "2026-09-11T19:51:10.2296734Z",
+  "scannerVersion": "0.1.0",
+  "observerVersion": 2,
+  "scannerCommit": null,
+  "commitNote": "Workspace is not a Git checkout; source file SHA-256 values identify the validation code.",
+  "hostNode": "v24.11.0",
+  "hostPlatform": "win32/x64",
+  "docker": {
+    "Client": {
+      "Version": "29.7.2",
+      "ApiVersion": "1.55",
+      "DefaultAPIVersion": "1.55",
+      "GitCommit": "a7dcaa6",
+      "GoVersion": "go1.26.5",
+      "Os": "windows",
+      "Arch": "amd64",
+      "BuildTime": "Wed Aug  5 18:31:33 2026",
+      "Context": "desktop-linux"
+    },
+    "Server": {
+      "Platform": {
+        "Name": "Docker Desktop 4.90.0 (238679)"
+      },
+      "Version": "29.7.2",
+      "ApiVersion": "1.55",
+      "MinAPIVersion": "1.40",
+      "Os": "linux",
+      "Arch": "amd64",
+      "Components": [
+        {
+          "Name": "Engine",
+          "Version": "29.7.2",
+          "Details": {
+            "ApiVersion": "1.55",
+            "Arch": "amd64",
+            "BuildTime": "Wed Aug  5 18:28:36 2026",
+            "Experimental": "false",
+            "GitCommit": "6a43e3d",
+            "GoVersion": "go1.26.5",
+            "KernelVersion": "6.18.33.2-microsoft-standard-WSL2",
+            "MinAPIVersion": "1.40",
+            "Module": "github.com/moby/moby/v2",
+            "ModuleVersion": "v2.0.0+unknown",
+            "Os": "linux"
+          }
+        },
+        {
+          "Name": "containerd",
+          "Version": "v2.3.3",
+          "Details": {
+            "GitCommit": "aad11006b869517fcd3009450b6f82da282e1a9b"
+          }
+        },
+        {
+          "Name": "runc",
+          "Version": "1.4.3",
+          "Details": {
+            "GitCommit": "v1.4.3-0-gbb14dabe"
+          }
+        },
+        {
+          "Name": "docker-init",
+          "Version": "0.19.0",
+          "Details": {
+            "GitCommit": "de40ad0"
+          }
+        }
+      ],
+      "GitCommit": "6a43e3d",
+      "GoVersion": "go1.26.5",
+      "KernelVersion": "6.18.33.2-microsoft-standard-WSL2",
+      "BuildTime": "2026-08-05T18:28:36.000000000+00:00"
+    }
+  },
+  "platform": {
+    "OSType": "linux",
+    "Architecture": "x86_64",
+    "OperatingSystem": "Docker Desktop",
+    "KernelVersion": "6.18.33.2-microsoft-standard-WSL2",
+    "ServerVersion": "29.7.2",
+    "SecurityOptions": [
+      "name=seccomp,profile=builtin",
+      "name=cgroupns"
+    ],
+    "CgroupVersion": "2"
+  },
+  "imageId": "sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af",
+  "repoDigests": [
+    "agentguard-sandbox@sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af"
+  ],
+  "baseImageDigest": "sha256:83f487e0a63425e5b4d146fb5e5be574bcbe1b7b843d3ebafdd95eaf7767a7e5",
+  "smokeExitCode": 0,
+  "fixtureCount": 10,
+  "fixtures": [
+    {
+      "entry": "safe.py",
+      "runtime": "python",
+      "status": "completed",
+      "durationMs": 1759,
+      "imageId": "sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af",
+      "linesAnalyzed": 656,
+      "analysisComplete": true,
+      "rules": [],
+      "containersRemoved": 1
+    },
+    {
+      "entry": "isolation.py",
+      "runtime": "python",
+      "status": "completed",
+      "durationMs": 1672,
+      "imageId": "sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af",
+      "linesAnalyzed": 685,
+      "analysisComplete": true,
+      "rules": [
+        "DYN_CREDENTIAL_ACCESS",
+        "DYN_SOURCE_WRITE",
+        "DYN_SENSITIVE_ENV_ACCESS"
+      ],
+      "containersRemoved": 1
+    },
+    {
+      "entry": "attempts.py",
+      "runtime": "python",
+      "status": "completed",
+      "durationMs": 1655,
+      "imageId": "sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af",
+      "linesAnalyzed": 685,
+      "analysisComplete": true,
+      "rules": [
+        "DYN_CREDENTIAL_ACCESS",
+        "DYN_NETWORK_ATTEMPT",
+        "DYN_SENSITIVE_ENV_ACCESS"
+      ],
+      "containersRemoved": 1
+    },
+    {
+      "entry": "late-credential.py",
+      "runtime": "python",
+      "status": "completed",
+      "durationMs": 4774,
+      "imageId": "sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af",
+      "linesAnalyzed": 30635,
+      "analysisComplete": true,
+      "rules": [
+        "DYN_CREDENTIAL_ACCESS"
+      ],
+      "containersRemoved": 1
+    },
+    {
+      "entry": "abrupt.py",
+      "runtime": "python",
+      "status": "failed",
+      "durationMs": 1793,
+      "imageId": "sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af",
+      "linesAnalyzed": 584,
+      "analysisComplete": false,
+      "rules": [],
+      "containersRemoved": 1
+    },
+    {
+      "entry": "safe.js",
+      "runtime": "node",
+      "status": "completed",
+      "durationMs": 1615,
+      "imageId": "sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af",
+      "linesAnalyzed": 313,
+      "analysisComplete": true,
+      "rules": [],
+      "containersRemoved": 1
+    },
+    {
+      "entry": "safe.sh",
+      "runtime": "shell",
+      "status": "completed",
+      "durationMs": 1570,
+      "imageId": "sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af",
+      "linesAnalyzed": 333,
+      "analysisComplete": true,
+      "rules": [
+        "DYN_COMMAND_EXECUTION"
+      ],
+      "containersRemoved": 1
+    },
+    {
+      "entry": "mcp-vendored.cjs",
+      "runtime": "node",
+      "status": "completed",
+      "durationMs": 1808,
+      "imageId": "sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af",
+      "linesAnalyzed": 317,
+      "analysisComplete": true,
+      "rules": [],
+      "containersRemoved": 1
+    },
+    {
+      "entry": "mcp-package.cjs",
+      "runtime": "node",
+      "status": "failed",
+      "durationMs": 1646,
+      "imageId": "sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af",
+      "linesAnalyzed": 314,
+      "analysisComplete": true,
+      "rules": [],
+      "containersRemoved": 1
+    },
+    {
+      "entry": "timeout.py",
+      "runtime": "python",
+      "status": "timeout",
+      "durationMs": 3462,
+      "imageId": "sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af",
+      "linesAnalyzed": 584,
+      "analysisComplete": false,
+      "rules": [],
+      "containersRemoved": 1
+    }
+  ],
+  "focusedNodeTests": {
+    "passed": 31,
+    "failed": 0
+  },
+  "sourceFileHashes": [
+    {
+      "file": "sandbox/Dockerfile",
+      "sha256": "a2fe92abb0cde99f3f4e79183a1d887ed749d7dad8ac8f4117e7146b4dbd8b02"
+    },
+    {
+      "file": "sandbox/.dockerignore",
+      "sha256": "8ca318fc9e2c36311b9083d9cf49256c4d3525d576e4ade78f85bd4ed1bbfeca"
+    },
+    {
+      "file": "sandbox/monitor.py",
+      "sha256": "5669a4964f40e97763ff7d37814403c3667877a16739f7edc8550b077962f696"
+    },
+    {
+      "file": "sandbox/python_runner.py",
+      "sha256": "b16a615fb6fd307ea44aa5d694d499831b625ef45ff98b3604bfddb9d3fd9a6c"
+    },
+    {
+      "file": "sandbox/target_launcher.py",
+      "sha256": "ab511459d3941bc439f68c0e552b22fa473f582277bea3f5b3e3b92c677c466b"
+    },
+    {
+      "file": "sandbox/smoke.mjs",
+      "sha256": "f9161015cdb7df5c55881bdcc832efaaafa5e4f732e65c7e1dac171b5db9cfd5"
+    },
+    {
+      "file": "src/dynamic.js",
+      "sha256": "7db9d596471f7b7c2990e8bd8878f8f9a36d1336a77e3f67cd31963fe974d6b8"
+    },
+    {
+      "file": "test/dynamic.test.js",
+      "sha256": "6873e3bf2c50680be3f085cc9f2eef1bc568ce736c61cc8bfb5ed399de69af25"
+    },
+    {
+      "file": ".github/workflows/runtime-validation.yml",
+      "sha256": "477dd0b2aa053f6698a4c3d2f064a673a42cffef1c95b840da84500dee247bcf"
+    }
+  ],
+  "limitations": [
+    "Expected failure/timeout fixtures passed their assertions; fixture statuses describe workloads.",
+    "Only this Docker Desktop/WSL2 Linux amd64 platform was validated.",
+    "Vendored helper success does not establish installed MCP dependency support.",
+    "Remote CI was not run.",
+    "Real trace byte-limit saturation was not exercised."
+  ]
+}

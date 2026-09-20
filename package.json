@@ -1,0 +1,33 @@
+{
+  "name": "agentguard",
+  "version": "0.1.0",
+  "description": "Static and restricted Docker runtime security analysis for AI agent skills and MCP servers",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "bin": {
+    "agentguard": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/web-server.js",
+    "test": "node scripts/test.mjs",
+    "test:js": "node scripts/test.mjs --javascript",
+    "test:python": "node scripts/test.mjs --python",
+    "evaluate:probes": "node scripts/evaluate-security-probes.mjs",
+    "test:docker": "node sandbox/smoke.mjs --run-docker",
+    "release:gate": "node scripts/release-gate.mjs --run-docker",
+    "demo": "node src/cli.js demo",
+    "dataset": "node src/cli.js dataset work/dataset",
+    "evaluate": "node src/cli.js evaluate work/dataset/manifest.json --out reports/evaluation.json",
+    "composition-dataset": "node src/cli.js composition-dataset work/composition-dataset",
+    "evaluate-composition": "node src/cli.js evaluate-composition work/composition-dataset/manifest.json --split test --out reports/composition-test.json",
+    "doctor": "node src/cli.js doctor"
+  },
+  "dependencies": {
+    "@babel/parser": "8.0.5",
+    "@lezer/python": "1.1.19"
+  }
+}

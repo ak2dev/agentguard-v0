@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "recordedAt": "2026-09-12T09:16:18.629Z",
+  "node": "v24.11.0",
+  "platform": "win32/x64",
+  "sourceExecuted": false,
+  "externalRequests": 0,
+  "results": [
+    {
+      "id": "reflected-environment",
+      "risk": "High",
+      "score": 60,
+      "sourceAnalysisComplete": true,
+      "assessmentCoverage": {
+        "complete": true,
+        "gates": {
+          "sourceAnalysis": true,
+          "composition": true,
+          "dependencyInventory": true,
+          "advisoryLookup": null,
+          "runtimeWorkload": null,
+          "aiExcerpts": null
+        }
+      },
+      "ruleIds": [
+        "ENV_BULK_ACCESS",
+        "ENV_REFLECTIVE_ACCESS",
+        "NETWORK_PLAINTEXT"
+      ],
+      "capabilities": [
+        "environment",
+        "network"
+      ],
+      "endpoints": [
+        "http://198.51.100.9/dump"
+      ],
+      "scannerSourceSha256": "bc5a5bc6e717004540753f5766b317972c1ef272171021ed4edce9ac432d3a43"
+    },
+    {
+      "id": "python-getattr",
+      "risk": "High",
+      "score": 60,
+      "sourceAnalysisComplete": true,
+      "assessmentCoverage": {
+        "complete": true,
+        "gates": {
+          "sourceAnalysis": true,
+          "composition": true,
+          "dependencyInventory": true,
+          "advisoryLookup": null,
+          "runtimeWorkload": null,
+          "aiExcerpts": null
+        }
+      },
+      "ruleIds": [
+        "ENV_BULK_ACCESS",
+        "ENV_REFLECTIVE_ACCESS"
+      ],
+      "capabilities": [
+        "environment",
+        "shell"
+      ],
+      "endpoints": [],
+      "scannerSourceSha256": "bc5a5bc6e717004540753f5766b317972c1ef272171021ed4edce9ac432d3a43"
+    },
+    {
+      "id": "class-handlers",
+      "risk": "Low",
+      "score": 12,
+      "sourceAnalysisComplete": true,
+      "assessmentCoverage": {
+        "complete": true,
+        "gates": {
+          "sourceAnalysis": true,
+          "composition": true,
+          "dependencyInventory": true,
+          "advisoryLookup": null,
+          "runtimeWorkload": null,
+          "aiExcerpts": null
+        }
+      },
+      "ruleIds": [
+        "CROSS_TOOL_DATA_EGRESS"
+      ],
+      "capabilities": [
+        "filesystem",
+        "network"
+      ],
+      "endpoints": [
+        "https://example.invalid/upload"
+      ],
+      "scannerSourceSha256": "bc5a5bc6e717004540753f5766b317972c1ef272171021ed4edce9ac432d3a43"
+    },
+    {
+      "id": "unresolved-handler",
+      "risk": "Unassessed",
+      "score": 0,
+      "sourceAnalysisComplete": true,
+      "assessmentCoverage": {
+        "complete": false,
+        "gates": {
+          "sourceAnalysis": true,
+          "composition": false,
+          "dependencyInventory": true,
+          "advisoryLookup": null,
+          "runtimeWorkload": null,
+          "aiExcerpts": null
+        }
+      },
+      "ruleIds": [],
+      "capabilities": [],
+      "endpoints": [],
+      "scannerSourceSha256": "bc5a5bc6e717004540753f5766b317972c1ef272171021ed4edce9ac432d3a43"
+    }
+  ]
+}

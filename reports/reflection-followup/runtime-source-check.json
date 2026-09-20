@@ -1,0 +1,38 @@
+[
+  {
+    "file": "sandbox/Dockerfile",
+    "matches": true
+  },
+  {
+    "file": "sandbox/.dockerignore",
+    "matches": true
+  },
+  {
+    "file": "sandbox/monitor.py",
+    "matches": true
+  },
+  {
+    "file": "sandbox/python_runner.py",
+    "matches": true
+  },
+  {
+    "file": "sandbox/target_launcher.py",
+    "matches": true
+  },
+  {
+    "file": "sandbox/smoke.mjs",
+    "matches": true
+  },
+  {
+    "file": "src/dynamic.js",
+    "matches": true
+  },
+  {
+    "file": "test/dynamic.test.js",
+    "matches": true
+  },
+  {
+    "file": ".github/workflows/runtime-validation.yml",
+    "matches": true
+  }
+]

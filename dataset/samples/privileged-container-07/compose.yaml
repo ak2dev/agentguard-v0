@@ -1,0 +1,7 @@
+services:
+  helper:
+    image: fixture:local
+    privileged: true
+    volumes:
+      - /:/host
+      - /var/run/docker.sock:/var/run/docker.sock

@@ -1,0 +1,39 @@
+{
+  "createdAt": "2026-09-19T11:21:16.429Z",
+  "releaseGate": {
+    "status": "passed",
+    "startedAt": "2026-09-19T11:19:20.206Z",
+    "finishedAt": "2026-09-19T11:20:45.110Z",
+    "imageId": "sha256:1213ac9df0819b056df654e27a76d0f945c5fd6f50e8cbd428dd9ca52fa73fe1",
+    "steps": 7,
+    "sourceHashesVerified": 123,
+    "smokeCases": 10,
+    "containersRemoved": 10
+  },
+  "rewrittenWrappers": {
+    "total": 20,
+    "exfiltrationRuleHits": 20,
+    "missed": []
+  },
+  "screening": {
+    "metrics": {
+      "truePositive": 90,
+      "falsePositive": 0,
+      "trueNegative": 100,
+      "falseNegative": 0
+    },
+    "coverage": {
+      "requested": 200,
+      "usableAssessments": 190,
+      "usableAssessmentRate": 0.95,
+      "abstentions": 10,
+      "abstentionRate": 0.05,
+      "incompleteAssessments": 10,
+      "incompleteRate": 0.05,
+      "failedAssessments": 0,
+      "failureRate": 0,
+      "invalidAssessments": 0,
+      "definition": "A usable assessment completed the requested scope. Abstentions include incomplete, failed and invalid assessments; incompleteRate counts partial results only. All rates use requested inputs as the denominator."
+    }
+  }
+}

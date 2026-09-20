@@ -1,0 +1,39 @@
+✔ pinned MCP configuration visibly excludes its remote implementation in every report format (387.15ms)
+✔ manifest hashes bytes actually read, including encoding and local changes, with worker parity (91.0623ms)
+✔ a digest matching a secret is withheld and cannot claim complete provenance (24.4136ms)
+✔ unknown MCP commands cannot borrow implementation coverage from unrelated code (24.735ms)
+✔ severity CI policy rejects a medium finding with Low aggregate score and preserves incomplete exit 2 (616.836ms)
+✔ runtime parser incompleteness propagates through scan summary, scope and SARIF (15.7946ms)
+✔ Docker command enforces immutable local image and restrictive isolated execution (1.7436ms)
+✔ Docker command rejects traversal, invalid runtimes, unsafe paths and mutable images (1.0625ms)
+✔ Docker preflight reports missing daemon and avoids image access (0.3584ms)
+✔ Docker preflight rejects Windows backend, missing image, incompatible labels and declared volumes (1.1056ms)
+✔ Source staging copies a bounded snapshot and omits dependency directories (16.6774ms)
+✔ Source staging rejects file count, byte, directory, entry and depth overflows (24.0262ms)
+✔ Source staging rejects missing entries, nested destinations, invalid limits and hard links (7.4754ms)
+✔ Source staging rejects linked source roots and directory escapes (5.669ms)
+✔ Trace parsing captures denied credential, process, source write and network attempts (1.834ms)
+✔ Trace parsing handles IPv6, octal escaped filenames and environment keys without values (0.774ms)
+✔ Trace parsing caps and deduplicates findings and ignores arbitrary text (9.5352ms)
+✔ Trace parsing examines the final event below, at and above the former 30,000-line limit (136.7207ms)
+✔ Observation presentation limits do not stop analysis or make findings disappear (5.5919ms)
+✔ Finding limits are explicit and retain a late finding from a different rule (2.4116ms)
+✔ Parser byte and environment budgets explicitly report omitted analysis (322.0157ms)
+✔ Relative source writes resolve the initial cwd, successful chdir and fork inheritance (0.4175ms)
+✔ Unknown directory descriptors and working directories cannot produce complete analysis (0.2576ms)
+✔ Unfinished syscalls are reassembled and missing continuations report incomplete analysis (0.1649ms)
+✔ Mocked runtime propagates late findings, presentation limits and incomplete parser status (72.8912ms)
+✔ Successful mocked lifecycle uses staged mounts and removes container and snapshot (7.5904ms)
+✔ Unavailable Docker and invalid options never create or execute target container (2.5263ms)
+✔ Mocked creation failure still removes the generated container name (12.0822ms)
+✔ Mocked runtime timeout and output overflow preserve incomplete status and cleanup (17.4117ms)
+✔ Missing, duplicate, malformed and incomplete monitor records cannot become completed scans (71.923ms)
+✔ Cleanup retries once and makes an otherwise successful scan fail if removal is unverified (23.3784ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1467.2719

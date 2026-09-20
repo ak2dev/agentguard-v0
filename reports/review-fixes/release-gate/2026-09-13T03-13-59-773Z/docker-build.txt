@@ -1,0 +1,52 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 961B done
+#1 DONE 0.0s
+
+#2 [auth] library/node:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 DONE 1.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 104B done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:83f487e0a63425e5b4d146fb5e5be574bcbe1b7b843d3ebafdd95eaf7767a7e5
+#5 resolve docker.io/library/node:22-bookworm-slim@sha256:83f487e0a63425e5b4d146fb5e5be574bcbe1b7b843d3ebafdd95eaf7767a7e5 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 106B done
+#6 DONE 0.0s
+
+#7 [5/7] COPY target_launcher.py /opt/agentguard/target_launcher.py
+#7 CACHED
+
+#8 [6/7] RUN chmod 0400 /opt/agentguard/monitor.py /opt/agentguard/target_launcher.py     && chmod 0444 /opt/agentguard/python_runner.py
+#8 CACHED
+
+#9 [2/7] RUN apt-get update     && apt-get install --yes --no-install-recommends python3 strace ca-certificates     && rm -rf /var/lib/apt/lists/*     && ln -s /usr/local/bin/node /usr/bin/node     && mkdir -p /opt/agentguard /sample /control /run/agentguard     && chmod 755 /opt/agentguard /sample /control     && chmod 700 /run/agentguard
+#9 CACHED
+
+#10 [4/7] COPY python_runner.py /opt/agentguard/python_runner.py
+#10 CACHED
+
+#11 [3/7] COPY monitor.py /opt/agentguard/monitor.py
+#11 CACHED
+
+#12 [7/7] WORKDIR /sample
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:53ee73a0f91e9ef681909f29af6b372c508a005fbacef1ca7c36eadb4e10fa9f done
+#13 exporting config sha256:e0a469770834df3f8f3cde1f9b22c35095eb43e511fac7607c836a8a87e5071e done
+#13 exporting attestation manifest sha256:36c388323f844bfc7f04bf6a0a643217adfbb224d0e11e98c8cff76b2c4b75e0 0.0s done
+#13 exporting manifest list sha256:a5ee2f635f01bbe6b2b5fac7e1bb197070cec2d728d72d6ef3262fb2bf9b7abb
+#13 exporting manifest list sha256:a5ee2f635f01bbe6b2b5fac7e1bb197070cec2d728d72d6ef3262fb2bf9b7abb 0.0s done
+#13 naming to docker.io/library/agentguard-sandbox:local done
+#13 unpacking to docker.io/library/agentguard-sandbox:local done
+#13 DONE 0.1s

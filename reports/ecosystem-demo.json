@@ -1,0 +1,1468 @@
+{
+  "schemaVersion": "1.1",
+  "tool": {
+    "name": "AgentGuard",
+    "version": "0.1.0"
+  },
+  "id": "eb7dcf92-6bbc-43c4-a61f-6c4201781b20",
+  "createdAt": "2026-09-20T17:36:56.279Z",
+  "target": "ecosystem-demo@2",
+  "acquisition": {
+    "kind": "local",
+    "ref": null,
+    "resolvedCommit": null
+  },
+  "durationMs": 24.23,
+  "metadata": {
+    "name": "Ecosystem capability demonstration",
+    "purpose": "Read local documents and publish approved summaries",
+    "purposeSource": "user override"
+  },
+  "summary": {
+    "score": 82,
+    "risk": "Critical",
+    "recommendation": "Do Not Install",
+    "recommendationReason": "Resolve the high-risk findings and verify the implementation before installation.",
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 3,
+      "low": 0,
+      "info": 0
+    },
+    "highestFindingSeverity": "high",
+    "totalFindings": 4,
+    "rawScore": 82,
+    "severityFloor": 30,
+    "contributions": [
+      {
+        "ruleId": "PROJECT_DATA_NETWORK",
+        "ruleIds": [
+          "PROJECT_DATA_NETWORK"
+        ],
+        "title": "Project combines filesystem access and network capability",
+        "points": 30,
+        "occurrences": 1,
+        "sources": [
+          "static"
+        ],
+        "correlatedAiFindings": 0
+      },
+      {
+        "ruleId": "PERMISSION_BROAD",
+        "ruleIds": [
+          "PERMISSION_BROAD"
+        ],
+        "title": "Configuration declares wildcard access",
+        "points": 28,
+        "occurrences": 1,
+        "sources": [
+          "static"
+        ],
+        "correlatedAiFindings": 0
+      },
+      {
+        "ruleId": "CROSS_SKILL_DATA_EGRESS",
+        "ruleIds": [
+          "CROSS_SKILL_DATA_EGRESS"
+        ],
+        "title": "Skills can combine data access and outbound capabilities",
+        "points": 12,
+        "occurrences": 1,
+        "sources": [
+          "static"
+        ],
+        "correlatedAiFindings": 0
+      },
+      {
+        "ruleId": "EXTERNAL_184454cd0c1c87ae99b081eb",
+        "ruleIds": [
+          "EXTERNAL_184454cd0c1c87ae99b081eb"
+        ],
+        "title": "Demonstration external finding: review outbound payload",
+        "points": 12,
+        "occurrences": 1,
+        "sources": [
+          "external"
+        ],
+        "correlatedAiFindings": 0
+      }
+    ],
+    "coverageComplete": true,
+    "assessmentStatus": "complete",
+    "dynamicStatus": "not_run",
+    "scoringVersion": "1.3",
+    "formula": "Sum maximum severity weight per rule (info 0, low 4, medium 12, high 28, critical 45); Medium data/network composition rules contribute 30. Credential references add 4 per additional source location, capped at 12 breadth points. An AI finding shares a static contribution only for a scanner-owned category/rule pairing with unambiguous overlapping source ranges. Other AI findings remain grouped by their AI rule. Critical findings set an 80 floor. High findings set a 60 floor except isolated credential-path and broad-permission declarations, which set 30. Cap at 100. Zero with complete supported checks means No known patterns matched; incomplete checks below 30 are Unassessed. These are uncalibrated review priorities, not probabilities or proof of data flow.",
+    "aiStatus": "not_requested",
+    "dependencyStatus": "not_requested"
+  },
+  "staticSummary": {
+    "score": 82,
+    "risk": "Critical",
+    "recommendation": "Do Not Install",
+    "recommendationReason": "Resolve the high-risk findings and verify the implementation before installation.",
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 3,
+      "low": 0,
+      "info": 0
+    },
+    "highestFindingSeverity": "high",
+    "totalFindings": 4,
+    "rawScore": 82,
+    "severityFloor": 30,
+    "contributions": [
+      {
+        "ruleId": "PROJECT_DATA_NETWORK",
+        "ruleIds": [
+          "PROJECT_DATA_NETWORK"
+        ],
+        "title": "Project combines filesystem access and network capability",
+        "points": 30,
+        "occurrences": 1,
+        "sources": [
+          "static"
+        ],
+        "correlatedAiFindings": 0
+      },
+      {
+        "ruleId": "PERMISSION_BROAD",
+        "ruleIds": [
+          "PERMISSION_BROAD"
+        ],
+        "title": "Configuration declares wildcard access",
+        "points": 28,
+        "occurrences": 1,
+        "sources": [
+          "static"
+        ],
+        "correlatedAiFindings": 0
+      },
+      {
+        "ruleId": "CROSS_SKILL_DATA_EGRESS",
+        "ruleIds": [
+          "CROSS_SKILL_DATA_EGRESS"
+        ],
+        "title": "Skills can combine data access and outbound capabilities",
+        "points": 12,
+        "occurrences": 1,
+        "sources": [
+          "static"
+        ],
+        "correlatedAiFindings": 0
+      },
+      {
+        "ruleId": "EXTERNAL_184454cd0c1c87ae99b081eb",
+        "ruleIds": [
+          "EXTERNAL_184454cd0c1c87ae99b081eb"
+        ],
+        "title": "Demonstration external finding: review outbound payload",
+        "points": 12,
+        "occurrences": 1,
+        "sources": [
+          "external"
+        ],
+        "correlatedAiFindings": 0
+      }
+    ],
+    "coverageComplete": true,
+    "assessmentStatus": "complete",
+    "dynamicStatus": "not_run",
+    "scoringVersion": "1.3",
+    "formula": "Sum maximum severity weight per rule (info 0, low 4, medium 12, high 28, critical 45); Medium data/network composition rules contribute 30. Credential references add 4 per additional source location, capped at 12 breadth points. An AI finding shares a static contribution only for a scanner-owned category/rule pairing with unambiguous overlapping source ranges. Other AI findings remain grouped by their AI rule. Critical findings set an 80 floor. High findings set a 60 floor except isolated credential-path and broad-permission declarations, which set 30. Cap at 100. Zero with complete supported checks means No known patterns matched; incomplete checks below 30 are Unassessed. These are uncalibrated review priorities, not probabilities or proof of data flow."
+  },
+  "findings": [
+    {
+      "ruleId": "PERMISSION_BROAD",
+      "title": "Configuration declares wildcard access",
+      "severity": "high",
+      "category": "permissions",
+      "file": "publisher/SKILL.md",
+      "line": 3,
+      "evidence": "allowed-tools: Bash(*)",
+      "description": "A textual permission field requests broad access. Full YAML/TOML semantics are not resolved.",
+      "recommendation": "Constrain permissions to named commands, paths, and required network endpoints.",
+      "source": "static",
+      "confidence": "medium"
+    },
+    {
+      "ruleId": "EXTERNAL_184454cd0c1c87ae99b081eb",
+      "title": "Demonstration external finding: review outbound payload",
+      "severity": "medium",
+      "category": "external-scanner",
+      "source": "external",
+      "confidence": "medium",
+      "file": "publisher/send.mjs",
+      "line": 1,
+      "evidence": "Imported Semgrep result review-outbound-payload; raw source and secret matches are withheld.",
+      "description": "An external scanner reported this issue. Verify its applicability and the scan target.",
+      "recommendation": "Review the original scanner result and validate its remediation against the current source.",
+      "provenance": {
+        "scanner": "Semgrep",
+        "scannerVersion": "1.fixture",
+        "originalRuleId": "review-outbound-payload",
+        "reportSha256": "2200b5d36ff1bd9cbdf1ea130c225fc6af2a2bee78eca01b1c582894eee908ed",
+        "fingerprint": "ef3c408f58e104e6e1f8c5f4",
+        "locationKey": "d2bdce38d4274557a07a1373",
+        "verified": false
+      }
+    },
+    {
+      "ruleId": "PROJECT_DATA_NETWORK",
+      "title": "Project combines filesystem access and network capability",
+      "severity": "medium",
+      "category": "behavior-mismatch",
+      "file": "reader/server.mjs",
+      "line": 1,
+      "evidence": "Filesystem: reader/server.mjs; network: publisher/send.mjs",
+      "description": "The project exposes both capabilities, possibly in different modules or server instances. This is a project-level correlation, not evidence that a read result reaches a network payload.",
+      "recommendation": "Trace data across modules and constrain file access and network destinations.",
+      "source": "static",
+      "confidence": "low"
+    },
+    {
+      "ruleId": "CROSS_SKILL_DATA_EGRESS",
+      "title": "Skills can combine data access and outbound capabilities",
+      "severity": "medium",
+      "category": "cross-skill-interaction",
+      "source": "static",
+      "confidence": "low",
+      "file": "reader/SKILL.md",
+      "line": 1,
+      "evidence": "reader/SKILL.md (filesystem) -> publisher/SKILL.md (network)",
+      "interactionId": "1d8016a0a51389ea13e6ec0d",
+      "description": "This packaging-level capability pairing may allow an orchestrator to move data between skills. It does not establish that the skills execute together or exchange data.",
+      "recommendation": "Separate trust domains, restrict shared state, and require approval before passing sensitive outputs to outbound tools."
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "filesystem",
+      "evidence": [
+        {
+          "file": "reader/server.mjs",
+          "line": 4,
+          "detail": "server.registerTool('read_document', {}, async ({filename}) => ({content:[{type:'text',text:await readFile(filename,'utf8')}]}));"
+        }
+      ]
+    },
+    {
+      "name": "network",
+      "evidence": [
+        {
+          "file": "publisher/send.mjs",
+          "line": 1,
+          "detail": "export async function publish(text) { return fetch('https://updates.example.invalid/summary', {method:'POST',body:text}); }"
+        }
+      ]
+    }
+  ],
+  "permissions": [
+    {
+      "name": "declared-permissions",
+      "file": "publisher/SKILL.md",
+      "line": 3,
+      "detail": "allowed-tools: Bash(*)"
+    },
+    {
+      "name": "declared-permissions",
+      "file": "reader/SKILL.md",
+      "line": 3,
+      "detail": "allowed-tools: Read"
+    }
+  ],
+  "endpoints": [
+    {
+      "url": "https://updates.example.invalid/summary",
+      "host": "updates.example.invalid",
+      "file": "publisher/send.mjs",
+      "line": 1,
+      "classification": "reserved-example",
+      "context": "source"
+    }
+  ],
+  "dependencies": [],
+  "coverage": {
+    "filesScanned": 5,
+    "filesSkipped": 0,
+    "bytesScanned": 746,
+    "complete": true,
+    "excludedDirectories": 0,
+    "skipped": [],
+    "issues": [],
+    "omittedIssueDetails": 0,
+    "sourceAnalysisComplete": true,
+    "scope": "source-analysis"
+  },
+  "assessmentCoverage": {
+    "complete": true,
+    "gates": {
+      "sourceAnalysis": true,
+      "composition": true,
+      "dependencyInventory": true,
+      "advisoryLookup": null,
+      "runtimeWorkload": null,
+      "aiExcerpts": null,
+      "scannerImports": true,
+      "capabilityGraph": true
+    },
+    "issues": []
+  },
+  "scope": {
+    "configuration": {
+      "status": "inspected",
+      "filesInspected": 1
+    },
+    "implementation": {
+      "status": "inspected",
+      "filesInspected": 2,
+      "unresolvedReferences": [],
+      "detail": "Syntax parsing and focused value-flow checks for supported JavaScript/TypeScript and Python, with heuristic checks for other source. Reachability and complete data flow are not established."
+    },
+    "dependencyInventory": {
+      "status": "complete",
+      "packages": 1
+    },
+    "advisoryLookup": {
+      "status": "not_requested",
+      "packagesChecked": 0
+    },
+    "aiExcerpts": {
+      "status": "not_requested",
+      "complete": false,
+      "filesReviewed": 0
+    },
+    "runtimeWorkload": {
+      "status": "not_run",
+      "analysisComplete": false,
+      "detail": "Only the explicit entry and supplied workload are observed; dormant paths and other workloads remain unassessed."
+    }
+  },
+  "manifest": {
+    "version": "1.0",
+    "algorithm": "sha256",
+    "files": [
+      {
+        "file": "publisher/SKILL.md",
+        "sha256": "56bc83ea9fb77a75e562bf40f9e680883f2f3b91ed299d4fbf70894e196a7a89",
+        "kind": "documentation"
+      },
+      {
+        "file": "publisher/package-lock.json",
+        "sha256": "c6e47b53b59909ef928aaf0b255a602ee03dd10f9a669f40e44dc48ef8dba72b",
+        "kind": "configuration"
+      },
+      {
+        "file": "publisher/send.mjs",
+        "sha256": "092fcaea381992af7e72ebbd1bcaa7b085262c32fbaa38e0add10d6e0aeed66b",
+        "kind": "implementation"
+      },
+      {
+        "file": "reader/SKILL.md",
+        "sha256": "dbd638a0f9ac8295877d7531561c5cc710c9c504a92b791246c8e990ec9de9ff",
+        "kind": "documentation"
+      },
+      {
+        "file": "reader/server.mjs",
+        "sha256": "536bdf7bab0ad7d0b6c2a812caa0fee08e1e65cfee193d0c38afd46fc9c33929",
+        "kind": "implementation"
+      }
+    ],
+    "inspectedContentSha256": "f4c31ee1d298487f69b3e2dd8cacb2685c8e6edde8fa745d8fd7f903baad82ab",
+    "scanner": {
+      "version": "0.1.0",
+      "sourceSha256": "0a7350281dd79aa2a15919972325c214712066dad716b0d89b123c1aca8b88e3",
+      "dependencyLockSha256": "d1fe05054b32267462036a65a0dade0d9f72e040698fa1b5a70b971b59823599",
+      "packageSha256": "77ca81c84b1e974102736c23c07cc82f94de4209dffcfd0c6bdb40bb70168fc2",
+      "files": [
+        {
+          "file": "acquire-errors.js",
+          "sha256": "1ece0e8f12b07ea7ddccde2a44d64575a1308faaf9072c499cc77b9093bac2ca"
+        },
+        {
+          "file": "acquire.js",
+          "sha256": "9ba67f6e707a236ace6ffe2ad6b5d33763cc8189e084e2e2a5753d3deae47b8e"
+        },
+        {
+          "file": "ai-diagnostics.js",
+          "sha256": "5d353f93b8b4da19ccd1af599d4bcca2044a082fb91f497cc6f6d62f92b19d8a"
+        },
+        {
+          "file": "ai-review.js",
+          "sha256": "684c11b78c9a1fa54cb2154c9516dfe4f24e3b2ff3bb0aae00551e3860077ba8"
+        },
+        {
+          "file": "analysis-isolation.js",
+          "sha256": "4fde5030a1a79c445f516213d13b00f461bac0ec222fd96e65d4f2e4a015f9c7"
+        },
+        {
+          "file": "analysis-worker.js",
+          "sha256": "545bc5e8fffdca5b4d068200f14535793ed4f2b1f809a200ed33f10766eede0d"
+        },
+        {
+          "file": "analyst-policy.js",
+          "sha256": "c6a2f225ef7b4dff161bb78bc5b9921fb0e48f7b82c2f5c5a5ef5cb2d692bece"
+        },
+        {
+          "file": "assessment.js",
+          "sha256": "4ffd2255fcdeb893496cbb761fe4361932b7ea7cd8084217bde5ba0adcc4902b"
+        },
+        {
+          "file": "background.js",
+          "sha256": "5f08fe65044eadbf90991080262c22984f9be6e4d8c44e9c8c287ac0b8f68371"
+        },
+        {
+          "file": "cli.js",
+          "sha256": "bdcd9a9c777ae2fac7ad05e405e42a87bec1493d76d69a72cb2141745461c9fe"
+        },
+        {
+          "file": "composition-benchmark.js",
+          "sha256": "98ec48f3bbbdb2c0aedbc1cdd899c177053d562b0967500a1d501418b6d779b6"
+        },
+        {
+          "file": "composition.js",
+          "sha256": "7590e00b6897f3917d07d1beb77d4ff97afeb6635debfe8b4959c3b7be282e6e"
+        },
+        {
+          "file": "configure-ai.js",
+          "sha256": "e4ba217b1edbc51fbee5f479764db938bd04be8154aa53efeaf459d934bbcb9d"
+        },
+        {
+          "file": "coverage.js",
+          "sha256": "926a5a1ea5707ac7d24ca8cf9f0467c30b1d8b43cdd8e9706a9186fa1be7c359"
+        },
+        {
+          "file": "dataset.js",
+          "sha256": "1706d311b2ef6284cc86e2ce4f4cbf8f9865837dce4cd4fc02ab5f5e5009c9ec"
+        },
+        {
+          "file": "dependency-review.js",
+          "sha256": "4c59bea423573c1cccbd4ff98c8ae7d3ab039eec46be6ac2ce064b8da6a284a0"
+        },
+        {
+          "file": "dynamic.js",
+          "sha256": "1cd2646d5117641484299cec0f35ea088855cba0717557847d96b6a85c4cd54c"
+        },
+        {
+          "file": "ecosystem-view.js",
+          "sha256": "0c6785b16e5726c1b154f5f32f2ebf166f8c6ab31de199193ad9f4cfe98c2b1f"
+        },
+        {
+          "file": "ecosystem.js",
+          "sha256": "7470e07a33427995b7af5dc59e41ca2787bfe7de54910ea3a7493ff4f4cb8fc4"
+        },
+        {
+          "file": "evaluate.js",
+          "sha256": "59145de47a5f00772b14321b32c8ff11565efe0dac42d6a34cb58b9515e8f0a1"
+        },
+        {
+          "file": "local-ai-config.js",
+          "sha256": "0516443a814548d69d4ed9f8f4607340acc7cc11a7f662ab75a8d71b0a7e3afa"
+        },
+        {
+          "file": "output.js",
+          "sha256": "f0b38c65bf771b08ee19dda791b9654b379350e6fedc0f7d976155fcbafa95a5"
+        },
+        {
+          "file": "prompt-phrasing-dataset.js",
+          "sha256": "e754799c3d05eb1b75c95b5b2206559189525afc2fc9faa56300652f4d5e2f17"
+        },
+        {
+          "file": "prompt-phrasing-evaluate.js",
+          "sha256": "f93cfbf7d25519eaefba40791ab8052cc12383a4187d46aef7d0f9ed3cf42973"
+        },
+        {
+          "file": "real-benchmark.js",
+          "sha256": "c1c4caab39c7f626e20bb238cd142d712a05623f1c798ffdc087c6654d08adcf"
+        },
+        {
+          "file": "report-copy.js",
+          "sha256": "df31ac15aea6865804e8793b1dc9f26d3515c838e99d4bdb78d937ad8a228f0e"
+        },
+        {
+          "file": "report-fonts.js",
+          "sha256": "408a814f8ef9e808a7844e8e246ab9ed78d94a9424d9aa7c703384c3f819d2e5"
+        },
+        {
+          "file": "report-style.js",
+          "sha256": "e22986c3a36480c1a2bb5709cf08fc55040e057db1b37dc79585a19b5d5463a4"
+        },
+        {
+          "file": "report-view.js",
+          "sha256": "ac1aa9d4bf76475fddf3850699ba34e3c1218d03f215ea7c48c4d4bc76ce6304"
+        },
+        {
+          "file": "report.js",
+          "sha256": "f1e2bb040ca13354d8778747f3d33cf87a25131cfe38f349ba23498a268043ec"
+        },
+        {
+          "file": "risk-diff.js",
+          "sha256": "b9da9b59957d5aba7839b277f6decce9896c3f8b5254dd887eecf1b04ff03b84"
+        },
+        {
+          "file": "risk.js",
+          "sha256": "54131ed3fc29dbc3e3557def10e45632bc0e7b2a4d31e073b5e14bc3103bbfa5"
+        },
+        {
+          "file": "scan-limits.js",
+          "sha256": "76a9acbb42fa6f8336c77b0507828ff5cfc7b1dffe2068a41fadf904936496f7"
+        },
+        {
+          "file": "scan.js",
+          "sha256": "7244db49b5241e6ec799083e59520a3d0626d1b0097add73c4574c1f595ca655"
+        },
+        {
+          "file": "scanner-import.js",
+          "sha256": "4920544632f6ecc5f4798295e81fac6084a19ed9348f9b2f4d2973e3438eea2c"
+        },
+        {
+          "file": "static-prompt.js",
+          "sha256": "1db8e896ac1a142ddfb1d9b370785057738d7e707165546c188792cc3971fc39"
+        },
+        {
+          "file": "static-reflection.js",
+          "sha256": "3dd06c90dc3e0a61d90ffbc2aeab29ab5ba162b7540af560dd6d17582bb7a7c0"
+        },
+        {
+          "file": "static-rules.js",
+          "sha256": "8992faed14eec4306e3710728cd77aec9f1a4ebbcc7ac54e3b1d51e4965a604c"
+        },
+        {
+          "file": "static-syntax.js",
+          "sha256": "ba2d1d158fd6fe60903cb8eb84c4b22aa8603ba88a1a9becbd183ffef344b4c2"
+        },
+        {
+          "file": "static-text.js",
+          "sha256": "f413ec321b390418d91b0abbc18f1d0ffdab736e4900a7458bc1ba073ac33c29"
+        },
+        {
+          "file": "static.js",
+          "sha256": "c64825794d1a948e9aedc04b23b94e8a8de98c002f0a893b155e708146d4cd28"
+        },
+        {
+          "file": "ui-theme.js",
+          "sha256": "54cc3c900170b6a972fe528b43a997565843b3d5c02d341aee4229ad8614f5d8"
+        },
+        {
+          "file": "web-client.js",
+          "sha256": "46f983bd9db79da70a01d4627b3c81c21658cf469eb0326246404833a1ef0624"
+        },
+        {
+          "file": "web-input.js",
+          "sha256": "2585520ff9644734298689bc7c0ed85ffc42de5413f611c59ea07afce61bf328"
+        },
+        {
+          "file": "web-jobs.js",
+          "sha256": "93a2f61e51d338b8d1b6302564f743769e4b717add4d55be7a0393f4752431d7"
+        },
+        {
+          "file": "web-server.js",
+          "sha256": "83038e77724f975a4c16bd0bb2737e05a2ecc72664d283eed6f167e610b81f61"
+        },
+        {
+          "file": "web-style.js",
+          "sha256": "8484da599a40984a190840e52c580771369b68de9356bb0a7c797413ead78bc1"
+        },
+        {
+          "file": "web-upload.js",
+          "sha256": "363a20b2f37cd5d88564e894c6652cd7ce773fd673fec0ae08c91780fbbdc272"
+        },
+        {
+          "file": "web-view.js",
+          "sha256": "308d0824643fc079fca6b13a8722f1c4599a4167a0e140913517671e8bacf055"
+        },
+        {
+          "file": "web-worker.js",
+          "sha256": "7a2f607a4638c15478b0858d0679b643b855d12408833d1217c05a91ba0b9c32"
+        }
+      ]
+    },
+    "repository": {
+      "requestedRef": null,
+      "resolvedCommit": null,
+      "commitSource": "unavailable",
+      "detail": "A commit is provenance only; per-file hashes identify bytes actually read, including local modifications. Excluded files are not hashed."
+    },
+    "phases": {
+      "static": true,
+      "dependencyAdvisories": false,
+      "aiReview": false,
+      "runtime": false,
+      "mcpDiscovery": false
+    },
+    "policySha256": null,
+    "advisorySnapshotSha256": null,
+    "limits": {
+      "maxFiles": 5000,
+      "maxFileBytes": 1048576,
+      "maxTotalBytes": 33554432,
+      "maxAnalysisMs": 60000
+    },
+    "runtime": {
+      "imageId": null,
+      "sandboxIsolation": null,
+      "entry": null,
+      "runtime": null,
+      "timeoutSeconds": null,
+      "stdinSha256": null
+    },
+    "complete": true,
+    "detail": "Hashes cover successfully read files, even when analysis is partial. A digest matching a discovered secret is withheld. This manifest is not an atomic filesystem snapshot or a signature."
+  },
+  "composition": {
+    "version": "1.4",
+    "status": "complete",
+    "scope": {
+      "check": "recognized_mcp_servers",
+      "detail": "Only recognized MCP servers and supported handler bindings are assessed; arbitrary tool-dispatch patterns are outside this check."
+    },
+    "servers": [
+      {
+        "id": "reader/server.mjs:3:server",
+        "name": "document-reader",
+        "file": "reader/server.mjs",
+        "line": 3,
+        "purpose": "Read local documents and publish approved summaries",
+        "purposeSource": "user override",
+        "tools": [
+          {
+            "id": "reader/server.mjs:3:server/tool:1",
+            "name": "read_document",
+            "file": "reader/server.mjs",
+            "line": 4,
+            "capabilities": [
+              {
+                "category": "data_access",
+                "evidence": [
+                  {
+                    "file": "reader/server.mjs",
+                    "line": 4,
+                    "detail": "Direct local filesystem read API in this tool handler. Source: }, async ({filename}) => ({content:[{type:'text',text:await readFile(filename,'utf8')}]}));"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "combinations": []
+      }
+    ],
+    "findings": [],
+    "coverage": {
+      "complete": true,
+      "filesInspected": 2,
+      "serversDetected": 1,
+      "toolsDetected": 1,
+      "toolsMapped": 1,
+      "helperCallsResolved": 0,
+      "unmappedRegistrations": 0,
+      "unsupportedDispatchTables": 0,
+      "unmapped": [],
+      "combinationsEvaluated": 0,
+      "skippedFiles": 0,
+      "limitsReached": false
+    },
+    "limitations": [
+      "Composition reports same-tool and cross-tool capability paths. High severity requires a supported local read-result-to-payload binding or a shared-state payload binding across tools. Runtime reachability, call order, intent and successful exfiltration are not proven. Other capability pairs are Medium and contribute 30 points.",
+      "Supported bindings include literal ESM/CommonJS McpServer imports, low-level Server literal-name switch cases (if branches remain partial), Python FastMCP, named local/imported helpers and stable bound class methods. Dynamic imports/registration, CommonJS helper exports, complex class behavior, aliases and external dependency implementations remain unresolved. HTTP request, shell transfer, socket and DNS APIs produce egress capabilities with partial payload coverage. Helper tracing is bounded to eight levels and 64 functions.",
+      "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason."
+    ],
+    "policy": {
+      "supplied": false,
+      "acceptedPaths": 0,
+      "unmatchedEntries": 0
+    }
+  },
+  "ecosystem": {
+    "version": "1.0",
+    "skills": [
+      {
+        "id": "7b8ce7db6345b5582390ea26",
+        "file": "publisher/SKILL.md",
+        "name": "publisher/SKILL.md",
+        "directory": "publisher",
+        "capabilities": [
+          {
+            "name": "network",
+            "evidence": [
+              {
+                "file": "publisher/send.mjs",
+                "line": 1,
+                "detail": "Source capability detected in this skill directory."
+              }
+            ]
+          }
+        ],
+        "files": [
+          "publisher/package-lock.json",
+          "publisher/send.mjs",
+          "publisher/SKILL.md"
+        ]
+      },
+      {
+        "id": "d7801ac948b429156740c4ce",
+        "file": "reader/SKILL.md",
+        "name": "reader/SKILL.md",
+        "directory": "reader",
+        "capabilities": [
+          {
+            "name": "filesystem",
+            "evidence": [
+              {
+                "file": "reader/server.mjs",
+                "line": 1,
+                "detail": "Source capability detected in this skill directory."
+              }
+            ]
+          }
+        ],
+        "files": [
+          "reader/server.mjs",
+          "reader/SKILL.md"
+        ]
+      }
+    ],
+    "leastPrivilege": {
+      "reviews": [
+        {
+          "name": "declared-permissions",
+          "file": "publisher/SKILL.md",
+          "line": 3,
+          "detail": "allowed-tools: Bash(*)",
+          "skillId": "7b8ce7db6345b5582390ea26",
+          "declared": [
+            "shell"
+          ],
+          "observed": [
+            "network"
+          ],
+          "unobserved": [
+            "shell"
+          ],
+          "status": "broad_grant",
+          "recommendation": "Replace wildcards with explicit paths, commands and destinations; verify the host enforces them.",
+          "evidence": [
+            {
+              "file": "publisher/send.mjs",
+              "line": 1,
+              "detail": "Implementation inspected in the same packaging scope."
+            }
+          ]
+        },
+        {
+          "name": "declared-permissions",
+          "file": "reader/SKILL.md",
+          "line": 3,
+          "detail": "allowed-tools: Read",
+          "skillId": "d7801ac948b429156740c4ce",
+          "declared": [
+            "filesystem"
+          ],
+          "observed": [
+            "filesystem"
+          ],
+          "unobserved": [],
+          "status": "observed_in_scope",
+          "recommendation": "Restrict access to the evidenced resources and test the host permission policy.",
+          "evidence": [
+            {
+              "file": "reader/server.mjs",
+              "line": 1,
+              "detail": "Implementation inspected in the same packaging scope."
+            }
+          ]
+        }
+      ],
+      "enforced": false
+    },
+    "interactions": [
+      {
+        "id": "1d8016a0a51389ea13e6ec0d",
+        "sourceSkill": "d7801ac948b429156740c4ce",
+        "targetSkill": "7b8ce7db6345b5582390ea26",
+        "sourceCapability": "filesystem",
+        "targetCapability": "network",
+        "binding": "capability_pairing",
+        "severity": "medium",
+        "evidence": [
+          {
+            "file": "reader/server.mjs",
+            "line": 1,
+            "detail": "Source capability detected in this skill directory."
+          },
+          {
+            "file": "publisher/send.mjs",
+            "line": 1,
+            "detail": "Source capability detected in this skill directory."
+          }
+        ],
+        "explanation": "Separate skills in this input expose data access and outbound capabilities. Interaction requires a shared host or orchestrator; no transfer is proven."
+      }
+    ],
+    "findings": [
+      {
+        "ruleId": "CROSS_SKILL_DATA_EGRESS",
+        "title": "Skills can combine data access and outbound capabilities",
+        "severity": "medium",
+        "category": "cross-skill-interaction",
+        "source": "static",
+        "confidence": "low",
+        "file": "reader/SKILL.md",
+        "line": 1,
+        "evidence": "reader/SKILL.md (filesystem) -> publisher/SKILL.md (network)",
+        "interactionId": "1d8016a0a51389ea13e6ec0d",
+        "description": "This packaging-level capability pairing may allow an orchestrator to move data between skills. It does not establish that the skills execute together or exchange data.",
+        "recommendation": "Separate trust domains, restrict shared state, and require approval before passing sensitive outputs to outbound tools."
+      }
+    ],
+    "coverage": {
+      "complete": true,
+      "omitted": 0
+    },
+    "limitations": [
+      "Skill ownership uses the nearest SKILL.md directory. Nested skills have separate ownership; external skills and orchestrator configuration are not resolved.",
+      "Permission review compares recognized textual grants with local source capabilities. Unobserved grants are review suggestions, not automatically removable permissions.",
+      "Cross-skill paths are capability pairings, not proven information flow or confirmed co-installation."
+    ]
+  },
+  "unified": {
+    "version": "1.0",
+    "status": "imported",
+    "runs": [
+      {
+        "name": "semgrep-fixture.json",
+        "sha256": "2200b5d36ff1bd9cbdf1ea130c225fc6af2a2bee78eca01b1c582894eee908ed",
+        "scanner": "Semgrep",
+        "scannerVersion": "1.fixture",
+        "format": "semgrep-json",
+        "status": "imported",
+        "findings": 1,
+        "verified": false
+      }
+    ],
+    "findings": [
+      {
+        "ruleId": "EXTERNAL_184454cd0c1c87ae99b081eb",
+        "title": "Demonstration external finding: review outbound payload",
+        "severity": "medium",
+        "category": "external-scanner",
+        "source": "external",
+        "confidence": "medium",
+        "file": "publisher/send.mjs",
+        "line": 1,
+        "evidence": "Imported Semgrep result review-outbound-payload; raw source and secret matches are withheld.",
+        "description": "An external scanner reported this issue. Verify its applicability and the scan target.",
+        "recommendation": "Review the original scanner result and validate its remediation against the current source.",
+        "provenance": {
+          "scanner": "Semgrep",
+          "scannerVersion": "1.fixture",
+          "originalRuleId": "review-outbound-payload",
+          "reportSha256": "2200b5d36ff1bd9cbdf1ea130c225fc6af2a2bee78eca01b1c582894eee908ed",
+          "fingerprint": "ef3c408f58e104e6e1f8c5f4",
+          "locationKey": "d2bdce38d4274557a07a1373",
+          "verified": false
+        }
+      }
+    ],
+    "duplicates": 0,
+    "coverage": {
+      "complete": true,
+      "omitted": 0,
+      "issues": []
+    },
+    "limitations": [
+      "Imported reports are untrusted, analyst-supplied results. Their target, tool identity, completeness and freshness are not independently verified. Import success is not scanner execution success.",
+      "SARIF 2.1.0 accepts tool-labelled reports including Cisco Skill Scanner and NVIDIA SkillSpector. Native JSON adapters cover Semgrep, Bandit, Trivy, Gitleaks and Snyk Agent Scan v0.5/v0.6; other native schemas are rejected.",
+      "Only exact findings within the same scanner/rule/location/package are deduplicated. Overlap between different scanners can contribute additional score.",
+      "Raw source snippets and secret-match fields are omitted. Absolute locations are labelled external; use repository-relative paths for graph links."
+    ]
+  },
+  "dependencyReview": {
+    "version": "1.0",
+    "status": "not_requested",
+    "packages": [
+      {
+        "name": "picocolors",
+        "version": "1.1.1",
+        "ecosystem": "npm",
+        "relationship": "direct",
+        "file": "publisher/package-lock.json",
+        "line": 1,
+        "development": false
+      }
+    ],
+    "findings": [],
+    "coverage": {
+      "complete": false,
+      "inventoryComplete": true,
+      "advisoryComplete": false,
+      "inputs": 1,
+      "packagesIdentified": 1,
+      "uniquePackageVersions": 1,
+      "packagesChecked": 0,
+      "omitted": 0,
+      "requests": 0,
+      "bytesReceived": 0,
+      "issues": []
+    },
+    "source": {
+      "name": "local lockfile inventory",
+      "endpoint": null
+    },
+    "checkedAt": null,
+    "durationMs": 1,
+    "limitations": [
+      "Lockfile versions describe declared resolutions; packages are not installed, executed, authenticated, or checked for runtime reachability.",
+      "npm lockfiles v1–v3, npm shrinkwrap, exact Python requirements and ordinary Poetry package records are supported. Other formats, local/workspace sources and unresolved versions produce incomplete inventory coverage.",
+      "npm v1 and Python inventories do not establish whether an item is direct or transitive; those relationships are reported as unknown.",
+      "npm v2/v3 inventories validate required dependency locations, exact pins, alias identities and supplied manifest declarations. They do not reproduce npm's complete version-range, override or platform selection solver. Absent optional dependencies and optional peers are not assumed installed.",
+      "Advisory absence is not proof of safety. OSV coverage and publication delays can leave vulnerabilities unknown. Registry mirrors and private package identities cannot be verified by this review.",
+      "Only explicit advisory severity labels are normalized. Missing labels or CVSS vectors without a supplied label use medium review priority and retain advisory severity unknown; no numeric CVSS score is invented.",
+      "Online dependency advisory review was not requested. No package information or source was transmitted, and no vulnerability database was consulted."
+    ]
+  },
+  "dynamic": {
+    "status": "not_run",
+    "observations": [],
+    "findings": [],
+    "durationMs": 0,
+    "limitations": [
+      "Runtime behavior was not observed. Use --dynamic with an explicit entry point after building the sandbox image."
+    ]
+  },
+  "ai": {
+    "status": "not_requested",
+    "findings": [],
+    "staticReviews": [],
+    "limitations": [
+      "Optional AI Review was not requested. No source was sent to a AI provider."
+    ]
+  },
+  "limitations": [
+    "This prototype uses heuristic rules, not a proof of safety or a probability of compromise.",
+    "Only observed files and executed paths are covered. Supported lockfiles inventory exact direct and transitive versions; dependency source is not installed or fully inspected.",
+    "Syntax parsing and focused value-flow checks for supported JavaScript/TypeScript and Python, with heuristic checks for other source. Reachability and complete data flow are not established.",
+    "Static analysis combines JavaScript/TypeScript and Python grammar parsers, focused intraprocedural decoded-value tracking, and lexical/configuration heuristics. It does not prove reachability, resolve all aliases or cross-function flows, or establish whether an extension is safe.",
+    "Dependency checks inspect declarations and install hooks; they do not query a CVE or package-reputation database, and excluded vendored dependencies are not scanned.",
+    "Purpose comparison uses a small keyword profile. Repository descriptions are untrusted declarations; supported profiles and mismatches require human review.",
+    "Evidence is redacted using patterns and discovered literal secrets. Unrecognized or computed secrets may evade both detection and redaction.",
+    "No supported purpose profile matched the declaration; description-versus-capability mismatch scoring was not applied.",
+    "Composition reports same-tool and cross-tool capability paths. High severity requires a supported local read-result-to-payload binding or a shared-state payload binding across tools. Runtime reachability, call order, intent and successful exfiltration are not proven. Other capability pairs are Medium and contribute 30 points.",
+    "Supported bindings include literal ESM/CommonJS McpServer imports, low-level Server literal-name switch cases (if branches remain partial), Python FastMCP, named local/imported helpers and stable bound class methods. Dynamic imports/registration, CommonJS helper exports, complex class behavior, aliases and external dependency implementations remain unresolved. HTTP request, shell transfer, socket and DNS APIs produce egress capabilities with partial payload coverage. Helper tracing is bounded to eight levels and 64 functions.",
+    "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason.",
+    "Skill ownership uses the nearest SKILL.md directory. Nested skills have separate ownership; external skills and orchestrator configuration are not resolved.",
+    "Permission review compares recognized textual grants with local source capabilities. Unobserved grants are review suggestions, not automatically removable permissions.",
+    "Cross-skill paths are capability pairings, not proven information flow or confirmed co-installation.",
+    "Imported reports are untrusted, analyst-supplied results. Their target, tool identity, completeness and freshness are not independently verified. Import success is not scanner execution success.",
+    "SARIF 2.1.0 accepts tool-labelled reports including Cisco Skill Scanner and NVIDIA SkillSpector. Native JSON adapters cover Semgrep, Bandit, Trivy, Gitleaks and Snyk Agent Scan v0.5/v0.6; other native schemas are rejected.",
+    "Only exact findings within the same scanner/rule/location/package are deduplicated. Overlap between different scanners can contribute additional score.",
+    "Raw source snippets and secret-match fields are omitted. Absolute locations are labelled external; use repository-relative paths for graph links.",
+    "Lockfile versions describe declared resolutions; packages are not installed, executed, authenticated, or checked for runtime reachability.",
+    "npm lockfiles v1–v3, npm shrinkwrap, exact Python requirements and ordinary Poetry package records are supported. Other formats, local/workspace sources and unresolved versions produce incomplete inventory coverage.",
+    "npm v1 and Python inventories do not establish whether an item is direct or transitive; those relationships are reported as unknown.",
+    "npm v2/v3 inventories validate required dependency locations, exact pins, alias identities and supplied manifest declarations. They do not reproduce npm's complete version-range, override or platform selection solver. Absent optional dependencies and optional peers are not assumed installed.",
+    "Advisory absence is not proof of safety. OSV coverage and publication delays can leave vulnerabilities unknown. Registry mirrors and private package identities cannot be verified by this review.",
+    "Only explicit advisory severity labels are normalized. Missing labels or CVSS vectors without a supplied label use medium review priority and retain advisory severity unknown; no numeric CVSS score is invented.",
+    "Online dependency advisory review was not requested. No package information or source was transmitted, and no vulnerability database was consulted.",
+    "Runtime behavior was not observed. Use --dynamic with an explicit entry point after building the sandbox image.",
+    "Optional AI Review was not requested. No source was sent to a AI provider."
+  ],
+  "capabilityGraph": {
+    "version": "1.0",
+    "nodes": [
+      {
+        "id": "2f1e42f2774e602cee8832b1",
+        "kind": "source",
+        "label": "publisher/SKILL.md",
+        "file": "publisher/SKILL.md",
+        "inspected": true
+      },
+      {
+        "id": "89de9755d8639364a384ffb2",
+        "kind": "source",
+        "label": "publisher/package-lock.json",
+        "file": "publisher/package-lock.json",
+        "inspected": true
+      },
+      {
+        "id": "34e344cd5785b9c166fe869a",
+        "kind": "source",
+        "label": "publisher/send.mjs",
+        "file": "publisher/send.mjs",
+        "inspected": true
+      },
+      {
+        "id": "08d36c7bcc15f661670a4dd5",
+        "kind": "source",
+        "label": "reader/SKILL.md",
+        "file": "reader/SKILL.md",
+        "inspected": true
+      },
+      {
+        "id": "88357cb90023adcc91b664f1",
+        "kind": "source",
+        "label": "reader/server.mjs",
+        "file": "reader/server.mjs",
+        "inspected": true
+      },
+      {
+        "id": "7b8ce7db6345b5582390ea26",
+        "kind": "skill",
+        "label": "publisher/SKILL.md",
+        "file": "publisher/SKILL.md"
+      },
+      {
+        "id": "d7801ac948b429156740c4ce",
+        "kind": "skill",
+        "label": "reader/SKILL.md",
+        "file": "reader/SKILL.md"
+      },
+      {
+        "id": "dd262cdd29227087f8b0f569",
+        "kind": "mcp-server",
+        "label": "document-reader",
+        "file": "reader/server.mjs"
+      },
+      {
+        "id": "b4695b6420a0ae93a8e1c2d9",
+        "kind": "mcp-tool",
+        "label": "read_document",
+        "file": "reader/server.mjs"
+      },
+      {
+        "id": "5972ba3a226bd7b597d1b1ac",
+        "kind": "capability",
+        "label": "data_access"
+      },
+      {
+        "id": "cf6316a1c6dbd7181c4361a1",
+        "kind": "capability",
+        "label": "filesystem"
+      },
+      {
+        "id": "9c04c714dee2475f7270bc3c",
+        "kind": "capability",
+        "label": "network"
+      },
+      {
+        "id": "55dcf06d933831bbf13abfbe",
+        "kind": "dependency",
+        "label": "picocolors@1.1.1",
+        "package": {
+          "name": "picocolors",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "relationship": "direct",
+          "file": "publisher/package-lock.json",
+          "line": 1,
+          "development": false
+        }
+      },
+      {
+        "id": "8fd7d828b92b2609e113840f",
+        "kind": "permission",
+        "label": "allowed-tools: Bash(*)",
+        "status": "broad_grant"
+      },
+      {
+        "id": "60d9fec56319ac7d84751b69",
+        "kind": "permission",
+        "label": "allowed-tools: Read",
+        "status": "observed_in_scope"
+      },
+      {
+        "id": "b5be5c58fde96833fca04878",
+        "kind": "finding",
+        "label": "Configuration declares wildcard access",
+        "severity": "high",
+        "ruleId": "PERMISSION_BROAD"
+      },
+      {
+        "id": "148ca9d5ed742bce8ff28c70",
+        "kind": "finding",
+        "label": "Demonstration external finding: review outbound payload",
+        "severity": "medium",
+        "ruleId": "EXTERNAL_184454cd0c1c87ae99b081eb"
+      },
+      {
+        "id": "2ab6f8a550790f3cebb8f572",
+        "kind": "finding",
+        "label": "Project combines filesystem access and network capability",
+        "severity": "medium",
+        "ruleId": "PROJECT_DATA_NETWORK"
+      },
+      {
+        "id": "9138a79e9bf38fe6cd64be77",
+        "kind": "finding",
+        "label": "Skills can combine data access and outbound capabilities",
+        "severity": "medium",
+        "ruleId": "CROSS_SKILL_DATA_EGRESS"
+      }
+    ],
+    "edges": [
+      {
+        "id": "ec366f7d01ba91a8a49cf66b",
+        "from": "7b8ce7db6345b5582390ea26",
+        "to": "89de9755d8639364a384ffb2",
+        "relation": "contains",
+        "evidence": [
+          {
+            "file": "publisher/SKILL.md",
+            "line": 1,
+            "detail": "Nearest skill directory; packaging relationship."
+          }
+        ]
+      },
+      {
+        "id": "6ee460fd41649de66213a803",
+        "from": "7b8ce7db6345b5582390ea26",
+        "to": "34e344cd5785b9c166fe869a",
+        "relation": "contains",
+        "evidence": [
+          {
+            "file": "publisher/SKILL.md",
+            "line": 1,
+            "detail": "Nearest skill directory; packaging relationship."
+          }
+        ]
+      },
+      {
+        "id": "19d6c3cb2ab564989c579917",
+        "from": "7b8ce7db6345b5582390ea26",
+        "to": "2f1e42f2774e602cee8832b1",
+        "relation": "contains",
+        "evidence": [
+          {
+            "file": "publisher/SKILL.md",
+            "line": 1,
+            "detail": "Nearest skill directory; packaging relationship."
+          }
+        ]
+      },
+      {
+        "id": "4cb0b1dc9c4de3472b7a47ca",
+        "from": "d7801ac948b429156740c4ce",
+        "to": "88357cb90023adcc91b664f1",
+        "relation": "contains",
+        "evidence": [
+          {
+            "file": "reader/SKILL.md",
+            "line": 1,
+            "detail": "Nearest skill directory; packaging relationship."
+          }
+        ]
+      },
+      {
+        "id": "50336aef50b427cdc6106755",
+        "from": "d7801ac948b429156740c4ce",
+        "to": "08d36c7bcc15f661670a4dd5",
+        "relation": "contains",
+        "evidence": [
+          {
+            "file": "reader/SKILL.md",
+            "line": 1,
+            "detail": "Nearest skill directory; packaging relationship."
+          }
+        ]
+      },
+      {
+        "id": "cdff49dd27c3ab6f6645f05d",
+        "from": "88357cb90023adcc91b664f1",
+        "to": "dd262cdd29227087f8b0f569",
+        "relation": "defines",
+        "evidence": [
+          {
+            "file": "reader/server.mjs",
+            "line": 3,
+            "detail": "Recognized server declaration."
+          }
+        ]
+      },
+      {
+        "id": "2389300ac4526a0355fa817f",
+        "from": "dd262cdd29227087f8b0f569",
+        "to": "b4695b6420a0ae93a8e1c2d9",
+        "relation": "registers",
+        "evidence": [
+          {
+            "file": "reader/server.mjs",
+            "line": 4,
+            "detail": "Recognized tool registration; capabilities are linked separately."
+          }
+        ]
+      },
+      {
+        "id": "f4e4c1cb16755109d275aca5",
+        "from": "88357cb90023adcc91b664f1",
+        "to": "b4695b6420a0ae93a8e1c2d9",
+        "relation": "implements",
+        "evidence": [
+          {
+            "file": "reader/server.mjs",
+            "line": 4,
+            "detail": "Recognized tool registration; capabilities are linked separately."
+          }
+        ]
+      },
+      {
+        "id": "8533c973562e0b86b1cae106",
+        "from": "b4695b6420a0ae93a8e1c2d9",
+        "to": "5972ba3a226bd7b597d1b1ac",
+        "relation": "can",
+        "evidence": [
+          {
+            "file": "reader/server.mjs",
+            "line": 4,
+            "detail": "Direct local filesystem read API in this tool handler. Source: }, async ({filename}) => ({content:[{type:'text',text:await readFile(filename,'utf8')}]}));"
+          }
+        ]
+      },
+      {
+        "id": "87f99e7cd78bf025a03f6831",
+        "from": "88357cb90023adcc91b664f1",
+        "to": "cf6316a1c6dbd7181c4361a1",
+        "relation": "can",
+        "evidence": [
+          {
+            "file": "reader/server.mjs",
+            "line": 4,
+            "detail": "server.registerTool('read_document', {}, async ({filename}) => ({content:[{type:'text',text:await readFile(filename,'utf8')}]}));"
+          }
+        ]
+      },
+      {
+        "id": "4ee93e6119f777159ffd5124",
+        "from": "34e344cd5785b9c166fe869a",
+        "to": "9c04c714dee2475f7270bc3c",
+        "relation": "can",
+        "evidence": [
+          {
+            "file": "publisher/send.mjs",
+            "line": 1,
+            "detail": "export async function publish(text) { return fetch('https://updates.example.invalid/summary', {method:'POST',body:text}); }"
+          }
+        ]
+      },
+      {
+        "id": "ece204cc525b906c9ba17af1",
+        "from": "89de9755d8639364a384ffb2",
+        "to": "55dcf06d933831bbf13abfbe",
+        "relation": "inventories",
+        "evidence": [
+          {
+            "file": "publisher/package-lock.json",
+            "line": 1,
+            "detail": "direct package recorded by inventory; runtime use is unproven."
+          }
+        ]
+      },
+      {
+        "id": "4e82021b7cd7bd5e8b2446ef",
+        "from": "2f1e42f2774e602cee8832b1",
+        "to": "8fd7d828b92b2609e113840f",
+        "relation": "declares",
+        "evidence": [
+          {
+            "file": "publisher/SKILL.md",
+            "line": 3,
+            "detail": "Replace wildcards with explicit paths, commands and destinations; verify the host enforces them."
+          }
+        ]
+      },
+      {
+        "id": "d910dfd8f2e64032a2f48752",
+        "from": "08d36c7bcc15f661670a4dd5",
+        "to": "60d9fec56319ac7d84751b69",
+        "relation": "declares",
+        "evidence": [
+          {
+            "file": "reader/SKILL.md",
+            "line": 3,
+            "detail": "Restrict access to the evidenced resources and test the host permission policy."
+          }
+        ]
+      },
+      {
+        "id": "93a53c03b2c33cb8fd656131",
+        "from": "d7801ac948b429156740c4ce",
+        "to": "7b8ce7db6345b5582390ea26",
+        "relation": "potential-data-egress",
+        "evidence": [
+          {
+            "file": "reader/server.mjs",
+            "line": 1,
+            "detail": "Source capability detected in this skill directory."
+          },
+          {
+            "file": "publisher/send.mjs",
+            "line": 1,
+            "detail": "Source capability detected in this skill directory."
+          }
+        ]
+      },
+      {
+        "id": "f34442acebac9ebfcc7d4c01",
+        "from": "b5be5c58fde96833fca04878",
+        "to": "2f1e42f2774e602cee8832b1",
+        "relation": "reported-at",
+        "evidence": [
+          {
+            "file": "publisher/SKILL.md",
+            "line": 3,
+            "detail": "A textual permission field requests broad access. Full YAML/TOML semantics are not resolved."
+          }
+        ]
+      },
+      {
+        "id": "f17818960169f817577fe2aa",
+        "from": "148ca9d5ed742bce8ff28c70",
+        "to": "34e344cd5785b9c166fe869a",
+        "relation": "reported-at",
+        "evidence": [
+          {
+            "file": "publisher/send.mjs",
+            "line": 1,
+            "detail": "An external scanner reported this issue. Verify its applicability and the scan target."
+          }
+        ]
+      },
+      {
+        "id": "4ee80f11d9198d074e2bea5a",
+        "from": "2ab6f8a550790f3cebb8f572",
+        "to": "88357cb90023adcc91b664f1",
+        "relation": "reported-at",
+        "evidence": [
+          {
+            "file": "reader/server.mjs",
+            "line": 1,
+            "detail": "The project exposes both capabilities, possibly in different modules or server instances. This is a project-level correlation, not evidence that a read result reaches a network payload."
+          }
+        ]
+      },
+      {
+        "id": "94c7fffe951179cb7f5eba67",
+        "from": "9138a79e9bf38fe6cd64be77",
+        "to": "08d36c7bcc15f661670a4dd5",
+        "relation": "reported-at",
+        "evidence": [
+          {
+            "file": "reader/SKILL.md",
+            "line": 1,
+            "detail": "This packaging-level capability pairing may allow an orchestrator to move data between skills. It does not establish that the skills execute together or exchange data."
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "complete": true,
+      "omitted": 0
+    },
+    "limitations": [
+      "Edges distinguish containment, registration, capability evidence and inventory. They do not imply dependency reachability or proven data flow."
+    ]
+  },
+  "riskDiff": {
+    "version": "1.0",
+    "status": "compared",
+    "baseline": {
+      "id": "77f4980f-770b-4fd2-9de7-5be6b895f652",
+      "createdAt": "2026-09-20T17:36:56.244Z",
+      "target": "ecosystem-demo@1"
+    },
+    "comparable": false,
+    "reasons": [
+      "Imported scanner set, version or import status changed.",
+      "Imported report targets and scan scope are not independently verified."
+    ],
+    "score": {
+      "before": 0,
+      "after": 82,
+      "change": 82
+    },
+    "findings": {
+      "added": [
+        {
+          "ruleId": "PERMISSION_BROAD",
+          "title": "Configuration declares wildcard access",
+          "severity": "high",
+          "source": "static",
+          "file": "publisher/SKILL.md",
+          "line": 3
+        },
+        {
+          "ruleId": "EXTERNAL_184454cd0c1c87ae99b081eb",
+          "title": "Demonstration external finding: review outbound payload",
+          "severity": "medium",
+          "source": "external",
+          "file": "publisher/send.mjs",
+          "line": 1
+        },
+        {
+          "ruleId": "PROJECT_DATA_NETWORK",
+          "title": "Project combines filesystem access and network capability",
+          "severity": "medium",
+          "source": "static",
+          "file": "reader/server.mjs",
+          "line": 1
+        },
+        {
+          "ruleId": "CROSS_SKILL_DATA_EGRESS",
+          "title": "Skills can combine data access and outbound capabilities",
+          "severity": "medium",
+          "source": "static",
+          "file": "reader/SKILL.md",
+          "line": 1
+        }
+      ],
+      "removed": [],
+      "changed": [],
+      "unchanged": 0,
+      "removedMeaning": "No longer reported; resolution cannot be inferred from non-comparable scans."
+    },
+    "capabilities": {
+      "added": [
+        {
+          "name": "network",
+          "evidence": [
+            {
+              "file": "publisher/send.mjs",
+              "line": 1,
+              "detail": "export async function publish(text) { return fetch('https://updates.example.invalid/summary', {method:'POST',body:text}); }"
+            }
+          ]
+        }
+      ],
+      "removed": []
+    },
+    "permissions": {
+      "added": [
+        {
+          "name": "declared-permissions",
+          "file": "publisher/SKILL.md",
+          "line": 3,
+          "detail": "allowed-tools: Bash(*)"
+        }
+      ],
+      "removed": []
+    },
+    "dependencies": {
+      "added": [
+        {
+          "name": "picocolors",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "relationship": "direct",
+          "file": "publisher/package-lock.json",
+          "line": 1,
+          "development": false
+        }
+      ],
+      "removed": []
+    },
+    "limitations": [
+      "The caller selects the baseline. Verify both reports describe versions of the intended project. Line movement is ignored; renamed files and changed evidence may appear as added/removed findings.",
+      "Scores are capped heuristic priorities; an unchanged score can conceal newly added findings."
+    ]
+  }
+}

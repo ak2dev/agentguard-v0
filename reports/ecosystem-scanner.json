@@ -1,0 +1,21 @@
+{
+  "version": "1.fixture",
+  "paths": {
+    "scanned": [
+      "publisher/send.mjs"
+    ]
+  },
+  "results": [
+    {
+      "check_id": "review-outbound-payload",
+      "path": "publisher/send.mjs",
+      "start": {
+        "line": 1
+      },
+      "extra": {
+        "severity": "WARNING",
+        "message": "Demonstration external finding: review outbound payload"
+      }
+    }
+  ]
+}

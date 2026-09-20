@@ -1,0 +1,67 @@
+[
+    {
+        "Id": "sha256:1213ac9df0819b056df654e27a76d0f945c5fd6f50e8cbd428dd9ca52fa73fe1",
+        "RepoTags": [
+            "agentguard-sandbox:local"
+        ],
+        "RepoDigests": [
+            "agentguard-sandbox@sha256:1213ac9df0819b056df654e27a76d0f945c5fd6f50e8cbd428dd9ca52fa73fe1"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-09-19T11:20:16.986708208Z",
+        "Config": {
+            "User": "0:0",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=22.23.2",
+                "YARN_VERSION=1.22.22"
+            ],
+            "Entrypoint": [
+                "/usr/bin/python3",
+                "-I",
+                "-S",
+                "/opt/agentguard/monitor.py"
+            ],
+            "WorkingDir": "/sample",
+            "Labels": {
+                "org.agentguard.sandbox": "2",
+                "org.opencontainers.image.description": "AgentGuard restricted runtime observer; build only from trusted AgentGuard source"
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 97211103,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+                "sha256:fa308e2890c6e8792de63890c6311ed9fd21e6390db51e340b6085a1b23852e1",
+                "sha256:e05e1884319cd6aba2cbbc7a2afb655ca032bc83988020a9088439cac50dca76",
+                "sha256:c518045d8fcb97604685082962ab1cf5647e0baa5d33dd8e4c7ac5e05118a513",
+                "sha256:a483d4ed4858cfb9b72c8b6175ad924777e38b5695f4e26b860ace4d652273ad",
+                "sha256:11d4405f8d081667eac89aa9d2773510c379e0f4bd37b1b83b253b5a2999819d",
+                "sha256:29592dea259c10e5b21eed00bb5440b2d2d28299e1621704102636932bb9e9ca",
+                "sha256:58def60b60f3626842992f18ad229980c3723d53ad3692c6b4d590be94a0fa98",
+                "sha256:8ecbd50f47761a45b0352ff4fae867861fb1adbca68dd7f5aa7b196ee6a5f8f9",
+                "sha256:2abb516ed8bc8d7204fb975ca968f636740bbd59bf980fd93ad0446ffee27c91",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-09-19T11:20:18.920660253Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:1213ac9df0819b056df654e27a76d0f945c5fd6f50e8cbd428dd9ca52fa73fe1",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "x7gym1r8jizerqt0jdfzt40nl",
+                    "CreatedAt": "2026-09-19T11:20:19.342721818Z"
+                }
+            ]
+        }
+    }
+]

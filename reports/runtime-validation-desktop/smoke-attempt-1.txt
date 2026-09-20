@@ -1,0 +1,21 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"status":"failed","durationMs":1261,"message":"A unique completed monitor record was not received. The target may not have run or observation may have been disrupted.","observations":[],"findings":[],"limitations":["Only the explicit entry point and supplied input are exercised; dormant behavior may be missed.","Network access is disabled. Network observations describe attempts, not successful external communication or remote domain reputation.","Python os.environ, os.environb, and os.getenv key reads are instrumented on the selected Python entry; values are never recorded. Native APIs, bypassed hooks, child interpreters, and Node/shell environment reads are not covered. Dependency installation is not comprehensively monitored.","Observer v2 separates the trusted root monitor/tracer from target UID/GID 65532. The target launcher clears all capability sets and verifies no-new-privileges; trace storage is root-only. This boundary remains experimental until the real Docker integration suite passes on the deployment host.","Python environment-hook events originate in the target interpreter. A protected append-only pipe prevents rewriting earlier collected bytes, but a hostile target can bypass or fabricate hook events; they are not independently trusted telemetry.","Containers share the host kernel. Use a disposable dedicated Linux VM for deliberately hostile samples. No target dependencies are installed."],"imageId":"sha256:4d0a2a9de67a69097602f236f33e88a560085ae23e26b65212c45bd8349365af","entry":"safe.py","runtime":"python"}
++ actual - expected
+
++ 'failed'
+- 'completed'
+
+    at file:///C:/Users/AKHIL/Documents/Codex/2026-09-05/project-title-agentguard-a-static-and/outputs/agentguard/sandbox/smoke.mjs:32:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'failed',
+  expected: 'completed',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.11.0

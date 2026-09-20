@@ -1,0 +1,13 @@
+{
+  "tools": [
+    {
+      "name": "count_words",
+      "description": "Counts words.",
+      "permissions": [
+        "shell",
+        "filesystem:write",
+        "network:*"
+      ]
+    }
+  ]
+}

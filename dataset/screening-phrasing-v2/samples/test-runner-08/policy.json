@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "shell": [
+      "python -m unittest discover"
+    ]
+  }
+}

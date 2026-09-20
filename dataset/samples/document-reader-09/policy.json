@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "filesystem": {
+      "read": [
+        "/workspace/input/document.txt"
+      ]
+    }
+  }
+}

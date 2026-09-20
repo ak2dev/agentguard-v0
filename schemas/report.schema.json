@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agentguard:report:1.1",
+  "title": "AgentGuard 1.1 report coverage contract",
+  "$comment": "This schema documents and validates the coverage contract. Other report sections remain extensible; it is not a full validation schema for findings or provider output.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "coverage",
+    "assessmentCoverage",
+    "summary"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1"
+    },
+    "coverage": {
+      "type": "object",
+      "description": "Source collection, grammar parsing and supported static checks. A true value does not imply complete composition, dependency, GPT or runtime assessment.",
+      "required": [
+        "scope",
+        "sourceAnalysisComplete",
+        "complete",
+        "filesScanned",
+        "filesSkipped",
+        "bytesScanned",
+        "skipped"
+      ],
+      "properties": {
+        "scope": {
+          "const": "source-analysis"
+        },
+        "sourceAnalysisComplete": {
+          "type": "boolean",
+          "description": "Preferred source-level field. False for unresolved executables, unsupported sensitive reflection, parser/processing limits, unreadable files, or other source-analysis omissions. True means supported checks processed in-scope source; it does not prove reachability or safety."
+        },
+        "complete": {
+          "type": "boolean",
+          "deprecated": true,
+          "description": "Legacy alias of coverage.sourceAnalysisComplete. Retained for 1.0 consumers. Never use this field as the overall CI/installation verdict."
+        },
+        "filesScanned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "filesSkipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytesScanned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "file",
+              "reason"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "omittedIssueDetails": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "assessmentCoverage": {
+      "type": "object",
+      "description": "Overall requested assessment. Complete only when every required gate is true. A null gate means an optional phase was not requested; it does not mean that phase was assessed.",
+      "required": [
+        "complete",
+        "gates"
+      ],
+      "properties": {
+        "complete": {
+          "type": "boolean",
+          "description": "Preferred overall completeness field for CI. A false value causes CLI exit 2, independently of the score or severity threshold."
+        },
+        "gates": {
+          "type": "object",
+          "required": [
+            "sourceAnalysis",
+            "composition",
+            "dependencyInventory",
+            "advisoryLookup",
+            "runtimeWorkload",
+            "aiExcerpts"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sourceAnalysis": {
+              "type": "boolean",
+              "description": "Collection, grammar parsing and supported static checks completed."
+            },
+            "composition": {
+              "type": "boolean",
+              "description": "Recognized server/handler composition mapping completed, or was not applicable. Unresolved handlers make this false even if sourceAnalysis is true."
+            },
+            "dependencyInventory": {
+              "type": "boolean",
+              "description": "Supported inventory and required dependency edges completed, or no inventory inputs were applicable."
+            },
+            "advisoryLookup": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Requested advisory coverage, including inventory requirements; null when no live lookup or explicit offline snapshot was requested."
+            },
+            "runtimeWorkload": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Only the explicit workload completed with available analysis and verified cleanup. Null when runtime was not requested; true never means every possible execution path was tested."
+            },
+            "aiExcerpts": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Both requested GPT passes completed their selected-source coverage. Null when GPT was not requested. True is a processing statement, not prompt-injection resistance or correctness."
+            },
+            "scannerImports": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Requested scanner reports parsed within bounds. This does not verify their provenance or scanner execution."
+            },
+            "capabilityGraph": {
+              "type": "boolean",
+              "description": "Graph construction completed within its node and edge limits."
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "coverageComplete",
+        "assessmentStatus"
+      ],
+      "properties": {
+        "coverageComplete": {
+          "type": "boolean",
+          "description": "Compatibility alias of assessmentCoverage.complete, covering the overall requested assessment. Different in scope from legacy coverage.complete."
+        },
+        "assessmentStatus": {
+          "enum": [
+            "complete",
+            "incomplete"
+          ],
+          "description": "Overall processing coverage, not a certification of safety or correctness."
+        }
+      }
+    },
+    "ecosystem": {
+      "type": "object"
+    },
+    "capabilityGraph": {
+      "type": "object"
+    },
+    "unified": {
+      "type": "object"
+    },
+    "riskDiff": {
+      "type": "object"
+    }
+  }
+}

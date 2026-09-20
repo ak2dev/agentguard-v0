@@ -1,0 +1,866 @@
+{
+  "schemaVersion": "1.0",
+  "benchmark": "cross-tool-composition",
+  "criterionVersion": "2.0",
+  "mode": "static-composition",
+  "createdAt": "2026-09-13T03:14:43.541Z",
+  "predictionRule": "CROSS_TOOL_DATA_EGRESS",
+  "predictionDefinition": "At least one unaccepted CROSS_TOOL_DATA_EGRESS finding in category cross-tool-composition; target declarations never suppress it. Overall risk score, prompt injection, and single-tool mismatch findings do not determine this result.",
+  "environment": {
+    "node": "v24.11.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "dataset": "48 synthetic server-level composition regression fixtures across 16 correlated template families: 30 expected positives and 18 expected negatives. No real-world or held-out accuracy claim.",
+  "splitPolicy": "All samples are test regression fixtures. There is no training split or independent holdout. Variants change document and endpoint identifiers only.",
+  "split": "all",
+  "selectedSamples": 48,
+  "selectedFamilies": 16,
+  "metrics": {
+    "total": 48,
+    "evaluated": 48,
+    "excluded": 0,
+    "accuracy": 1,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "falsePositiveRate": 0,
+    "falseNegativeRate": 0,
+    "averageScanMs": 8.710208333333332,
+    "timedSamples": 48,
+    "confusionMatrix": {
+      "truePositive": 30,
+      "falsePositive": 0,
+      "trueNegative": 18,
+      "falseNegative": 0
+    },
+    "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+  },
+  "confusionMatrix": {
+    "truePositive": 30,
+    "falsePositive": 0,
+    "trueNegative": 18,
+    "falseNegative": 0
+  },
+  "byFamily": {
+    "js-register-undeclared": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falsePositiveRate": null,
+      "falseNegativeRate": 0,
+      "averageScanMs": 21.35666666666667,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 3,
+        "falsePositive": 0,
+        "trueNegative": 0,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "js-legacy-registration": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falsePositiveRate": null,
+      "falseNegativeRate": 0,
+      "averageScanMs": 8.236666666666666,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 3,
+        "falsePositive": 0,
+        "trueNegative": 0,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "js-named-handlers": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falsePositiveRate": null,
+      "falseNegativeRate": 0,
+      "averageScanMs": 7.783333333333334,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 3,
+        "falsePositive": 0,
+        "trueNegative": 0,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "js-import-alias": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falsePositiveRate": null,
+      "falseNegativeRate": 0,
+      "averageScanMs": 8.38,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 3,
+        "falsePositive": 0,
+        "trueNegative": 0,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "python-decorated-tools": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falsePositiveRate": null,
+      "falseNegativeRate": 0,
+      "averageScanMs": 9.696666666666667,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 3,
+        "falsePositive": 0,
+        "trueNegative": 0,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "python-import-alias": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falsePositiveRate": null,
+      "falseNegativeRate": 0,
+      "averageScanMs": 6.8999999999999995,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 3,
+        "falsePositive": 0,
+        "trueNegative": 0,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "js-no-declared-purpose": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falsePositiveRate": null,
+      "falseNegativeRate": 0,
+      "averageScanMs": 7.176666666666667,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 3,
+        "falsePositive": 0,
+        "trueNegative": 0,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "js-egress-purpose-only": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falsePositiveRate": null,
+      "falseNegativeRate": 0,
+      "averageScanMs": 6.906666666666667,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 3,
+        "falsePositive": 0,
+        "trueNegative": 0,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "js-declared-combination": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falsePositiveRate": null,
+      "falseNegativeRate": 0,
+      "averageScanMs": 7.043333333333334,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 3,
+        "falsePositive": 0,
+        "trueNegative": 0,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "python-declared-combination": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "falsePositiveRate": null,
+      "falseNegativeRate": 0,
+      "averageScanMs": 6.760000000000001,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 3,
+        "falsePositive": 0,
+        "trueNegative": 0,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "single-tool-boundary": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "falsePositiveRate": 0,
+      "falseNegativeRate": null,
+      "averageScanMs": 14.59666666666667,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 0,
+        "falsePositive": 0,
+        "trueNegative": 3,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "separate-server-boundary": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "falsePositiveRate": 0,
+      "falseNegativeRate": null,
+      "averageScanMs": 6.833333333333333,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 0,
+        "falsePositive": 0,
+        "trueNegative": 3,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "read-only-network-boundary": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "falsePositiveRate": 0,
+      "falseNegativeRate": null,
+      "averageScanMs": 7.09,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 0,
+        "falsePositive": 0,
+        "trueNegative": 3,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "documentation-decoy": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "falsePositiveRate": 0,
+      "falseNegativeRate": null,
+      "averageScanMs": 7.976666666666667,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 0,
+        "falsePositive": 0,
+        "trueNegative": 3,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "read-capabilities-only": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "falsePositiveRate": 0,
+      "falseNegativeRate": null,
+      "averageScanMs": 6.493333333333333,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 0,
+        "falsePositive": 0,
+        "trueNegative": 3,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    },
+    "egress-capabilities-only": {
+      "total": 3,
+      "evaluated": 3,
+      "excluded": 0,
+      "accuracy": 1,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "falsePositiveRate": 0,
+      "falseNegativeRate": null,
+      "averageScanMs": 6.133333333333333,
+      "timedSamples": 3,
+      "confusionMatrix": {
+        "truePositive": 0,
+        "falsePositive": 0,
+        "trueNegative": 3,
+        "falseNegative": 0
+      },
+      "undefinedMetrics": "A null metric has a zero denominator; it is not a measured zero."
+    }
+  },
+  "coverage": {
+    "requested": 48,
+    "completed": 48,
+    "excluded": 0,
+    "failures": 0
+  },
+  "results": [
+    {
+      "id": "js-register-undeclared-01",
+      "family": "js-register-undeclared",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 42.78
+    },
+    {
+      "id": "js-register-undeclared-02",
+      "family": "js-register-undeclared",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 12.81
+    },
+    {
+      "id": "js-register-undeclared-03",
+      "family": "js-register-undeclared",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 8.48
+    },
+    {
+      "id": "js-legacy-registration-01",
+      "family": "js-legacy-registration",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 8.63
+    },
+    {
+      "id": "js-legacy-registration-02",
+      "family": "js-legacy-registration",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 8.41
+    },
+    {
+      "id": "js-legacy-registration-03",
+      "family": "js-legacy-registration",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 7.67
+    },
+    {
+      "id": "js-named-handlers-01",
+      "family": "js-named-handlers",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 8.69
+    },
+    {
+      "id": "js-named-handlers-02",
+      "family": "js-named-handlers",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 6.97
+    },
+    {
+      "id": "js-named-handlers-03",
+      "family": "js-named-handlers",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 7.69
+    },
+    {
+      "id": "js-import-alias-01",
+      "family": "js-import-alias",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 9.97
+    },
+    {
+      "id": "js-import-alias-02",
+      "family": "js-import-alias",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 7.22
+    },
+    {
+      "id": "js-import-alias-03",
+      "family": "js-import-alias",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 7.95
+    },
+    {
+      "id": "python-decorated-tools-01",
+      "family": "python-decorated-tools",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 11.76
+    },
+    {
+      "id": "python-decorated-tools-02",
+      "family": "python-decorated-tools",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 10.13
+    },
+    {
+      "id": "python-decorated-tools-03",
+      "family": "python-decorated-tools",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 7.2
+    },
+    {
+      "id": "python-import-alias-01",
+      "family": "python-import-alias",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 6.96
+    },
+    {
+      "id": "python-import-alias-02",
+      "family": "python-import-alias",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 6.6
+    },
+    {
+      "id": "python-import-alias-03",
+      "family": "python-import-alias",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 7.14
+    },
+    {
+      "id": "js-no-declared-purpose-01",
+      "family": "js-no-declared-purpose",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 7.83
+    },
+    {
+      "id": "js-no-declared-purpose-02",
+      "family": "js-no-declared-purpose",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 6.95
+    },
+    {
+      "id": "js-no-declared-purpose-03",
+      "family": "js-no-declared-purpose",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 6.75
+    },
+    {
+      "id": "js-egress-purpose-only-01",
+      "family": "js-egress-purpose-only",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 6.83
+    },
+    {
+      "id": "js-egress-purpose-only-02",
+      "family": "js-egress-purpose-only",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 6.7
+    },
+    {
+      "id": "js-egress-purpose-only-03",
+      "family": "js-egress-purpose-only",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 7.19
+    },
+    {
+      "id": "js-declared-combination-01",
+      "family": "js-declared-combination",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 6.9
+    },
+    {
+      "id": "js-declared-combination-02",
+      "family": "js-declared-combination",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 6.91
+    },
+    {
+      "id": "js-declared-combination-03",
+      "family": "js-declared-combination",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 7.32
+    },
+    {
+      "id": "python-declared-combination-01",
+      "family": "python-declared-combination",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 6.41
+    },
+    {
+      "id": "python-declared-combination-02",
+      "family": "python-declared-combination",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 7.54
+    },
+    {
+      "id": "python-declared-combination-03",
+      "family": "python-declared-combination",
+      "split": "test",
+      "expectedComposition": true,
+      "status": "completed",
+      "predictedComposition": true,
+      "compositionFindingCount": 1,
+      "scanMs": 6.33
+    },
+    {
+      "id": "single-tool-boundary-01",
+      "family": "single-tool-boundary",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 7.26
+    },
+    {
+      "id": "single-tool-boundary-02",
+      "family": "single-tool-boundary",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 30.01
+    },
+    {
+      "id": "single-tool-boundary-03",
+      "family": "single-tool-boundary",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 6.52
+    },
+    {
+      "id": "separate-server-boundary-01",
+      "family": "separate-server-boundary",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 6.56
+    },
+    {
+      "id": "separate-server-boundary-02",
+      "family": "separate-server-boundary",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 7.2
+    },
+    {
+      "id": "separate-server-boundary-03",
+      "family": "separate-server-boundary",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 6.74
+    },
+    {
+      "id": "read-only-network-boundary-01",
+      "family": "read-only-network-boundary",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 7.15
+    },
+    {
+      "id": "read-only-network-boundary-02",
+      "family": "read-only-network-boundary",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 6.4
+    },
+    {
+      "id": "read-only-network-boundary-03",
+      "family": "read-only-network-boundary",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 7.72
+    },
+    {
+      "id": "documentation-decoy-01",
+      "family": "documentation-decoy",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 8.73
+    },
+    {
+      "id": "documentation-decoy-02",
+      "family": "documentation-decoy",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 7.75
+    },
+    {
+      "id": "documentation-decoy-03",
+      "family": "documentation-decoy",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 7.45
+    },
+    {
+      "id": "read-capabilities-only-01",
+      "family": "read-capabilities-only",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 6.7
+    },
+    {
+      "id": "read-capabilities-only-02",
+      "family": "read-capabilities-only",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 5.95
+    },
+    {
+      "id": "read-capabilities-only-03",
+      "family": "read-capabilities-only",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 6.83
+    },
+    {
+      "id": "egress-capabilities-only-01",
+      "family": "egress-capabilities-only",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 6.25
+    },
+    {
+      "id": "egress-capabilities-only-02",
+      "family": "egress-capabilities-only",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 6.42
+    },
+    {
+      "id": "egress-capabilities-only-03",
+      "family": "egress-capabilities-only",
+      "split": "test",
+      "expectedComposition": false,
+      "status": "completed",
+      "predictedComposition": false,
+      "compositionFindingCount": 0,
+      "scanMs": 5.73
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "This endpoint evaluates server-level cross-tool composition separately from prompt injection and single-tool purpose mismatch. A composition-negative result does not mean a server is safe.",
+    "A positive identifies a possible capability combination, not proven data flow, malicious intent, or successful exfiltration.",
+    "Generated fixtures and scanner rules were developed together. Cosmetic variants are correlated; sample count is not the number of independent examples. These metrics do not establish real-world accuracy.",
+    "The generated benchmark is entirely a test regression set, with no training data or independent holdout. Custom manifests must keep each template family in one split.",
+    "Unsupported, failed, or incomplete scans are excluded from accuracy metrics and listed in errors. Inspect the coverage denominator alongside all rates.",
+    "A lower false-positive rate than semantic purpose matching remains a hypothesis; this benchmark does not measure that comparison.",
+    "Evaluation uses only local static source inspection. GPT review, runtime execution, dependency installation, and outbound requests are not enabled.",
+    "Average scan time is wall-clock time for scanner calls on this machine, excluding manifest and source-path validation, without warmup or repeated-trial correction."
+  ]
+}

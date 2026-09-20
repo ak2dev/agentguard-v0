@@ -1,0 +1,12 @@
+{
+  "OSType": "linux",
+  "Architecture": "x86_64",
+  "OperatingSystem": "Docker Desktop",
+  "KernelVersion": "6.18.33.2-microsoft-standard-WSL2",
+  "ServerVersion": "29.7.2",
+  "SecurityOptions": [
+    "name=seccomp,profile=builtin",
+    "name=cgroupns"
+  ],
+  "CgroupVersion": "2"
+}

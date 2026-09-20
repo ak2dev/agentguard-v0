@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "benchmark": "real-world-advisory",
+  "catalogSha256": "a7c7b107b7e4265923654186c480a750e9adc07ba11ea2eaf9787bc5a75b5ec3",
+  "preparedAt": "2026-09-12T19:47:09.577Z",
+  "totalBytes": 109199,
+  "cases": [
+    {
+      "id": "mcp-filesystem-before-fix",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "commit": "b7c48c79ee4096c1d3fdebe0089d81122d6cc051",
+      "files": [
+        {
+          "path": "src/filesystem/index.ts",
+          "sha256": "42f6394698ff225c4cc97587a2d0d9942e6f1b53a2af2b8c9ff307bfb5b80036"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d"
+        }
+      ]
+    },
+    {
+      "id": "mcp-filesystem-fix-control",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "commit": "d00c60df9d74dba8a3bb13113f8904407cda594f",
+      "files": [
+        {
+          "path": "src/filesystem/index.ts",
+          "sha256": "bf476e9b722dd9c09e430024bf5853b15e0b7c0357a25b947d6a9a165819d2ba"
+        },
+        {
+          "path": "src/filesystem/path-validation.ts",
+          "sha256": "90e62491f1e9c3fca09d16647eb98b950eac67b061ed8dbcc9102c7dc9573898"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d"
+        }
+      ]
+    },
+    {
+      "id": "cyanheads-git-add-before-fix",
+      "repository": "https://github.com/cyanheads/git-mcp-server",
+      "commit": "f30169ec3a2520990e5467c19ef42ea7d6d9270e",
+      "files": [
+        {
+          "path": "src/mcp-server/tools/gitAdd/logic.ts",
+          "sha256": "b023c2917a8e129f4303b2e67f097bc959ad5827d3598b10d28914ea93f4a97c"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "c8a96c880ddf88836cd1c6f4017122496e785ad6562008c22bf38b10922db149"
+        }
+      ]
+    },
+    {
+      "id": "cyanheads-git-add-fix-control",
+      "repository": "https://github.com/cyanheads/git-mcp-server",
+      "commit": "0dbd6995ccdf76ab770b58013034365b2d06c4d9",
+      "files": [
+        {
+          "path": "src/mcp-server/tools/gitAdd/logic.ts",
+          "sha256": "993c98cb37958df6ae8cbfc8d560d189563514e228a57f237cac7a529f231cf6"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "c8a96c880ddf88836cd1c6f4017122496e785ad6562008c22bf38b10922db149"
+        }
+      ]
+    },
+    {
+      "id": "akoskm-port-tool-before-fix",
+      "repository": "https://github.com/akoskm/create-mcp-server-stdio",
+      "commit": "32e03b895cbbcf02baa656d72e8bfdf91a2d2a24",
+      "files": [
+        {
+          "path": "src/index.ts",
+          "sha256": "64afdc15cd222143577557909adf1a33e8ceccc6ed2564d465ce7a9654db68ff"
+        },
+        {
+          "path": "package.json",
+          "sha256": "171756d331bb08c83aaed813280ee59f1de76b1f9015666420d1b30a7359591a"
+        }
+      ]
+    },
+    {
+      "id": "akoskm-port-tool-fix-control",
+      "repository": "https://github.com/akoskm/create-mcp-server-stdio",
+      "commit": "48c26bbe1f8c62764e4592f33c8300d1cadd2eac",
+      "files": [
+        {
+          "path": "src/index.ts",
+          "sha256": "5db36395e2fc27127ff5f973df696d10d5869dea80b170fd7cc99aa782d6f11b"
+        },
+        {
+          "path": "package.json",
+          "sha256": "171756d331bb08c83aaed813280ee59f1de76b1f9015666420d1b30a7359591a"
+        }
+      ]
+    }
+  ]
+}

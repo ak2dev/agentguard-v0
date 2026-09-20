@@ -1,0 +1,56 @@
+AgentGuard | ag-reflection-followup-BaYcpS
+Target: C:\Users\AKHIL\AppData\Local\Temp\ag-reflection-followup-BaYcpS
+Risk: 12/100 Low | Review Before Installation
+Highest finding severity: medium | Assessment coverage: complete within stated scope
+Source analysis coverage: complete (collection and supported lexical checks; excludes composition and other phases)
+Implementation: inspected | 1 source files
+Lexical analysis of supplied source; reachability and complete data flow are not established.
+Configuration: not_present | Dependency inventory: not_applicable | Advisory lookup: not_applicable | AI excerpts: not_requested | Runtime workload: not_run
+Inspected content SHA-256: 068913f29d9a45591d811fd4cc21c41b054786dea4278cb94ddaff30c7ba06ec
+Repository commit: unavailable | Scanner source SHA-256: bc5a5bc6e717004540753f5766b317972c1ef272171021ed4edce9ac432d3a43
+Low observed risk. Verify the source and requested permissions; a scan cannot certify an extension as safe.
+Scanned: 1 files | 0 excluded/skipped | 146.13 ms | Runtime: not_run
+Capabilities: filesystem, network
+Cross-tool composition: complete | 1 servers | 1 findings
+Composition paths show potential capabilities, not proven data flow or exfiltration.
+  Server: Class fixture | server.js:10 | Purpose: unavailable
+    read [data_access] -> send [network_egress] | declaration: unknown | review | analyst policy: unreviewed
+      server.js:5: Direct local filesystem read API in this tool handler. Source: load({path}) { this.value = readFile(path); return this.value; }
+      Helper calls: server.js:6 -> server.js:Handlers.load
+      server.js:7: Direct outbound HTTP write or request-body API in this tool handler. Source: send({text}) { return fetch('https://example.invalid/upload', { method: 'POST', body: text }); }
+Composition coverage: recognized mappings processed
+Analyst policy: not supplied; declarations cannot suppress structural findings
+Composition limitation: Composition is a potential cross-tool capability path, not proof of data flow, reachability, malicious intent, or successful exfiltration.
+Composition limitation: Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, unambiguous relative source imports, and simple local class methods bound to one constant instance with same-receiver bind calls. Class methods may call other methods through this; inheritance, imported classes, computed members or parameter keys, parameter defaults, instance aliases, method replacement, explicit intrinsic-prototype metaprogramming, and constructors beyond scalar or empty-container state initialization are unresolved. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.
+Composition limitation: Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason.
+Dependency advisory review: not_applicable | 0 exact versions checked
+GPT review: not_requested
+GPT verdicts are advisory and do not remove static findings or lower their score.
+GPT limitation: Optional GPT review was not requested. No source was sent to a GPT provider.
+
+[MEDIUM] CROSS_TOOL_DATA_EGRESS: Cross-tool data access and outbound transfer need review
+  server.js:5 (static; confidence medium)
+  Distinct tools in one server contain data-access and outbound-transfer capabilities. No server purpose was available. This is a potential composition path, not a proven data flow or exfiltration attempt.
+  Action: Review both tools together, confirm the intended data destinations and user consent, and restrict readable resources and outbound destinations. Record an acceptance only in a scanner-side analyst policy after review.
+
+Limitations:
+- This prototype uses heuristic rules, not a proof of safety or a probability of compromise.
+- Only observed files and executed paths are covered. Supported lockfiles inventory exact direct and transitive versions; dependency source is not installed or fully inspected.
+- Lexical analysis of supplied source; reachability and complete data flow are not established.
+- Static analysis uses transparent lexical and configuration heuristics; it does not prove reachability, trace data flow, resolve all aliases, or establish whether an extension is safe.
+- Dependency checks inspect declarations and install hooks; they do not query a CVE or package-reputation database, and excluded vendored dependencies are not scanned.
+- Purpose comparison uses a small keyword profile. Repository descriptions are untrusted declarations; supported profiles and mismatches require human review.
+- Evidence is redacted using patterns and discovered literal secrets. Unrecognized or computed secrets may evade both detection and redaction.
+- No declared purpose was found. Supply --purpose to enable contextual capability comparison.
+- Composition is a potential cross-tool capability path, not proof of data flow, reachability, malicious intent, or successful exfiltration.
+- Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, unambiguous relative source imports, and simple local class methods bound to one constant instance with same-receiver bind calls. Class methods may call other methods through this; inheritance, imported classes, computed members or parameter keys, parameter defaults, instance aliases, method replacement, explicit intrinsic-prototype metaprogramming, and constructors beyond scalar or empty-container state initialization are unresolved. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.
+- Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason.
+- Lockfile versions describe declared resolutions; packages are not installed, executed, authenticated, or checked for runtime reachability.
+- npm lockfiles v1–v3, npm shrinkwrap, exact Python requirements and ordinary Poetry package records are supported. Other formats, local/workspace sources and unresolved versions produce incomplete inventory coverage.
+- npm v1 and Python inventories do not establish whether an item is direct or transitive; those relationships are reported as unknown.
+- npm v2/v3 inventories validate required dependency locations, exact pins, alias identities and supplied manifest declarations. They do not reproduce npm's complete version-range, override or platform selection solver. Absent optional dependencies and optional peers are not assumed installed.
+- Advisory absence is not proof of safety. OSV coverage and publication delays can leave vulnerabilities unknown. Registry mirrors and private package identities cannot be verified by this review.
+- Only explicit advisory severity labels are normalized. Missing labels or CVSS vectors without a supplied label use medium review priority and retain advisory severity unknown; no numeric CVSS score is invented.
+- Online dependency advisory review was not requested. No package information or source was transmitted, and no vulnerability database was consulted.
+- Runtime behavior was not observed. Use --dynamic with an explicit entry point after building the sandbox image.
+- Optional GPT review was not requested. No source was sent to a GPT provider.

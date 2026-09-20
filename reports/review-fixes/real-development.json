@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "1.1",
+  "benchmark": "real-world-advisory",
+  "createdAt": "2026-09-13T03:14:04.694Z",
+  "catalogSha256": "a7c7b107b7e4265923654186c480a750e9adc07ba11ea2eaf9787bc5a75b5ec3",
+  "split": "development",
+  "catalogCases": 6,
+  "splitPolicy": "Repository and family disjoint. Development is the default; holdout evaluation requires explicit selection. Once results inform changes, use a new holdout for an independent estimate.",
+  "environment": {
+    "node": "v24.11.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "selectedCases": 2,
+  "independentProjects": 1,
+  "families": 1,
+  "completedCases": 0,
+  "excludedCases": 2,
+  "assessmentCoverage": {
+    "requested": 2,
+    "usableAssessments": 0,
+    "usableAssessmentRate": 0,
+    "abstentions": 2,
+    "abstentionRate": 1,
+    "incompleteAssessments": 2,
+    "incompleteRate": 1,
+    "failedAssessments": 0,
+    "failureRate": 0,
+    "invalidAssessments": 0,
+    "definition": "A usable assessment completed the requested scope. Abstentions include incomplete, failed and invalid assessments; incompleteRate counts partial results only. All rates use requested inputs as the denominator."
+  },
+  "metrics": {
+    "evaluatedAdvisoryExpectations": 0,
+    "accuracy": null,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "falsePositiveRate": null,
+    "falseNegativeRate": null,
+    "confusionMatrix": {
+      "truePositive": 0,
+      "falsePositive": 0,
+      "trueNegative": 0,
+      "falseNegative": 0
+    },
+    "metricScope": "Conditional on completed selected-source assessments and mapped advisory expectations. Null means no evaluated denominator."
+  },
+  "advisoryObservations": {
+    "requestedExpectations": 4,
+    "totalIncludingPartial": 4,
+    "observationRate": 1,
+    "unobservedExpectations": 0,
+    "requestedKnownIssues": 2,
+    "detectedKnownIssuesIncludingPartial": 0,
+    "requestedKnownIssueDetectionRate": 0,
+    "detectionRateScope": "Observed localized known-issue detections divided by all requested known issues, including incomplete and failed scans in the denominator. This is detection yield, not completed-scan recall.",
+    "unmappedExpectations": 4,
+    "matchingDetectionsIncludingPartial": 0,
+    "knownVulnerableWithoutMatchIncludingPartial": 2,
+    "falsePositivesIncludingPartial": 0
+  },
+  "falsePositives": 0,
+  "falsePositivesIncludingPartial": 0,
+  "unmatchedKnownIssuesIncludingPartial": [
+    {
+      "caseId": "mcp-filesystem-before-fix",
+      "status": "partial",
+      "advisoryId": "GHSA-hc55-p739-j48w",
+      "locations": [
+        {
+          "file": "src/filesystem/index.ts",
+          "startLine": 66,
+          "endLine": 66
+        },
+        {
+          "file": "src/filesystem/index.ts",
+          "startLine": 75,
+          "endLine": 75
+        },
+        {
+          "file": "src/filesystem/index.ts",
+          "startLine": 86,
+          "endLine": 86
+        }
+      ]
+    },
+    {
+      "caseId": "mcp-filesystem-before-fix",
+      "status": "partial",
+      "advisoryId": "GHSA-q66q-fx2p-7w4m",
+      "locations": [
+        {
+          "file": "src/filesystem/index.ts",
+          "startLine": 72,
+          "endLine": 94
+        }
+      ]
+    }
+  ],
+  "unobservedAdvisoryExpectations": [],
+  "projects": [
+    {
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "assessmentCoverage": {
+        "requested": 2,
+        "usableAssessments": 0,
+        "usableAssessmentRate": 0,
+        "abstentions": 2,
+        "abstentionRate": 1,
+        "incompleteAssessments": 2,
+        "incompleteRate": 1,
+        "failedAssessments": 0,
+        "failureRate": 0,
+        "invalidAssessments": 0,
+        "definition": "A usable assessment completed the requested scope. Abstentions include incomplete, failed and invalid assessments; incompleteRate counts partial results only. All rates use requested inputs as the denominator."
+      },
+      "metrics": {
+        "evaluatedAdvisoryExpectations": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "falsePositiveRate": null,
+        "falseNegativeRate": null,
+        "confusionMatrix": {
+          "truePositive": 0,
+          "falsePositive": 0,
+          "trueNegative": 0,
+          "falseNegative": 0
+        },
+        "metricScope": "Conditional on completed selected-source assessments and mapped advisory expectations. Null means no evaluated denominator."
+      },
+      "advisoryObservations": {
+        "requestedExpectations": 4,
+        "totalIncludingPartial": 4,
+        "observationRate": 1,
+        "unobservedExpectations": 0,
+        "requestedKnownIssues": 2,
+        "detectedKnownIssuesIncludingPartial": 0,
+        "requestedKnownIssueDetectionRate": 0,
+        "detectionRateScope": "Observed localized known-issue detections divided by all requested known issues, including incomplete and failed scans in the denominator. This is detection yield, not completed-scan recall.",
+        "unmappedExpectations": 4,
+        "matchingDetectionsIncludingPartial": 0,
+        "knownVulnerableWithoutMatchIncludingPartial": 2,
+        "falsePositivesIncludingPartial": 0
+      },
+      "falsePositives": 0,
+      "falsePositivesIncludingPartial": 0,
+      "unmatchedKnownIssuesIncludingPartial": [
+        {
+          "caseId": "mcp-filesystem-before-fix",
+          "status": "partial",
+          "advisoryId": "GHSA-hc55-p739-j48w",
+          "locations": [
+            {
+              "file": "src/filesystem/index.ts",
+              "startLine": 66,
+              "endLine": 66
+            },
+            {
+              "file": "src/filesystem/index.ts",
+              "startLine": 75,
+              "endLine": 75
+            },
+            {
+              "file": "src/filesystem/index.ts",
+              "startLine": 86,
+              "endLine": 86
+            }
+          ]
+        },
+        {
+          "caseId": "mcp-filesystem-before-fix",
+          "status": "partial",
+          "advisoryId": "GHSA-q66q-fx2p-7w4m",
+          "locations": [
+            {
+              "file": "src/filesystem/index.ts",
+              "startLine": 72,
+              "endLine": 94
+            }
+          ]
+        }
+      ],
+      "unobservedAdvisoryExpectations": []
+    }
+  ],
+  "results": [
+    {
+      "id": "mcp-filesystem-before-fix",
+      "family": "mcp-filesystem-path-validation",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "commit": "b7c48c79ee4096c1d3fdebe0089d81122d6cc051",
+      "revisionRole": "known-vulnerable",
+      "sourceScope": "selected-files",
+      "split": "development",
+      "status": "partial",
+      "scanMs": 101.27,
+      "score": 0,
+      "genericReviewSuggested": false,
+      "sourceIntegrityVerified": true,
+      "scannerSourceSha256": "8edda6daa3213398c431ad4ac337078444dbbac20813b6ff876fcc928cda4864",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 7,
+        "bytesScanned": 31177,
+        "complete": false,
+        "excludedDirectories": 0,
+        "skipped": [
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 705: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 705: An unsupported container method may mutate a tracked object or array; subsequent value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 764: An object or array is mutated through a member; subsequent container value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 764: Tracked value is stored through an unsupported target; later object or container flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 816: Tracked value is stored through an unsupported target; later object or container flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 442: Reflection argument limit reached; additional call arguments were not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 562: Reflection argument limit reached; additional call arguments were not resolved.",
+            "incomplete": true
+          }
+        ],
+        "issues": [
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 705: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 705: An unsupported container method may mutate a tracked object or array; subsequent value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 764: An object or array is mutated through a member; subsequent container value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 764: Tracked value is stored through an unsupported target; later object or container flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 816: Tracked value is stored through an unsupported target; later object or container flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 442: Reflection argument limit reached; additional call arguments were not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 562: Reflection argument limit reached; additional call arguments were not resolved."
+          }
+        ],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": false,
+        "scope": "source-analysis"
+      },
+      "assessmentCoverage": {
+        "complete": false,
+        "gates": {
+          "sourceAnalysis": false,
+          "composition": false,
+          "dependencyInventory": true,
+          "advisoryLookup": null,
+          "runtimeWorkload": null,
+          "aiExcerpts": null
+        },
+        "issues": [
+          {
+            "phase": "sourceAnalysis",
+            "reasons": [
+              "Line 705: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 705: An unsupported container method may mutate a tracked object or array; subsequent value flow was not resolved.",
+              "Line 764: An object or array is mutated through a member; subsequent container value flow was not resolved.",
+              "Line 764: Tracked value is stored through an unsupported target; later object or container flow was not resolved.",
+              "Line 816: Tracked value is stored through an unsupported target; later object or container flow was not resolved.",
+              "Line 442: Reflection argument limit reached; additional call arguments were not resolved.",
+              "Line 562: Reflection argument limit reached; additional call arguments were not resolved."
+            ]
+          },
+          {
+            "phase": "composition",
+            "reasons": [
+              "Composition is a potential cross-tool capability path. High severity requires a supported read-result assignment to module state or one stable instance field and an HTTP payload using that same state in another tool. This bounded structural value binding does not prove runtime reachability, call order, malicious intent, or successful exfiltration; other capability pairings remain Medium.",
+              "Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, unambiguous relative source imports, and simple local class methods bound to one constant instance with same-receiver bind calls. Class methods may call other methods through this; inheritance, imported classes, computed members or parameter keys, parameter defaults, instance aliases, method replacement, explicit intrinsic-prototype metaprogramming, and constructors beyond scalar or empty-container state initialization are unresolved. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.",
+              "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason.",
+              "2 registration candidate(s) could not be bound to a unique supported server and handler."
+            ]
+          }
+        ]
+      },
+      "observations": [
+        {
+          "advisoryId": "GHSA-hc55-p739-j48w",
+          "expectedPresent": true,
+          "predictedPresent": false,
+          "matchingRuleIds": [],
+          "candidateFindingCount": 0,
+          "candidateRuleIds": [],
+          "locations": [
+            {
+              "file": "src/filesystem/index.ts",
+              "startLine": 66,
+              "endLine": 66
+            },
+            {
+              "file": "src/filesystem/index.ts",
+              "startLine": 75,
+              "endLine": 75
+            },
+            {
+              "file": "src/filesystem/index.ts",
+              "startLine": 86,
+              "endLine": 86
+            }
+          ]
+        },
+        {
+          "advisoryId": "GHSA-q66q-fx2p-7w4m",
+          "expectedPresent": true,
+          "predictedPresent": false,
+          "matchingRuleIds": [],
+          "candidateFindingCount": 0,
+          "candidateRuleIds": [],
+          "locations": [
+            {
+              "file": "src/filesystem/index.ts",
+              "startLine": 72,
+              "endLine": 94
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-filesystem-fix-control",
+      "family": "mcp-filesystem-path-validation",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "commit": "d00c60df9d74dba8a3bb13113f8904407cda594f",
+      "revisionRole": "fix-control",
+      "sourceScope": "selected-files",
+      "split": "development",
+      "status": "partial",
+      "scanMs": 62.57,
+      "score": 0,
+      "genericReviewSuggested": false,
+      "sourceIntegrityVerified": true,
+      "scannerSourceSha256": "8edda6daa3213398c431ad4ac337078444dbbac20813b6ff876fcc928cda4864",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 3,
+        "filesSkipped": 8,
+        "bytesScanned": 35585,
+        "complete": false,
+        "excludedDirectories": 0,
+        "skipped": [
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 756: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 756: An unsupported container method may mutate a tracked object or array; subsequent value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 815: An object or array is mutated through a member; subsequent container value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 815: Tracked value is stored through an unsupported target; later object or container flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 867: Tracked value is stored through an unsupported target; later object or container flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/path-validation.js",
+            "reason": "Cannot inspect entry (ENOENT).",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 469: Reflection argument limit reached; additional call arguments were not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 589: Reflection argument limit reached; additional call arguments were not resolved.",
+            "incomplete": true
+          }
+        ],
+        "issues": [
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 756: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 756: An unsupported container method may mutate a tracked object or array; subsequent value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 815: An object or array is mutated through a member; subsequent container value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 815: Tracked value is stored through an unsupported target; later object or container flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 867: Tracked value is stored through an unsupported target; later object or container flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/path-validation.js",
+            "reason": "Cannot inspect entry (ENOENT)."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 469: Reflection argument limit reached; additional call arguments were not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/filesystem/index.ts",
+            "reason": "Line 589: Reflection argument limit reached; additional call arguments were not resolved."
+          }
+        ],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": false,
+        "scope": "source-analysis"
+      },
+      "assessmentCoverage": {
+        "complete": false,
+        "gates": {
+          "sourceAnalysis": false,
+          "composition": false,
+          "dependencyInventory": true,
+          "advisoryLookup": null,
+          "runtimeWorkload": null,
+          "aiExcerpts": null
+        },
+        "issues": [
+          {
+            "phase": "sourceAnalysis",
+            "reasons": [
+              "Line 756: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 756: An unsupported container method may mutate a tracked object or array; subsequent value flow was not resolved.",
+              "Line 815: An object or array is mutated through a member; subsequent container value flow was not resolved.",
+              "Line 815: Tracked value is stored through an unsupported target; later object or container flow was not resolved.",
+              "Line 867: Tracked value is stored through an unsupported target; later object or container flow was not resolved.",
+              "Cannot inspect entry (ENOENT).",
+              "Line 469: Reflection argument limit reached; additional call arguments were not resolved.",
+              "Line 589: Reflection argument limit reached; additional call arguments were not resolved."
+            ]
+          },
+          {
+            "phase": "composition",
+            "reasons": [
+              "Composition is a potential cross-tool capability path. High severity requires a supported read-result assignment to module state or one stable instance field and an HTTP payload using that same state in another tool. This bounded structural value binding does not prove runtime reachability, call order, malicious intent, or successful exfiltration; other capability pairings remain Medium.",
+              "Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, unambiguous relative source imports, and simple local class methods bound to one constant instance with same-receiver bind calls. Class methods may call other methods through this; inheritance, imported classes, computed members or parameter keys, parameter defaults, instance aliases, method replacement, explicit intrinsic-prototype metaprogramming, and constructors beyond scalar or empty-container state initialization are unresolved. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.",
+              "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason.",
+              "2 registration candidate(s) could not be bound to a unique supported server and handler."
+            ]
+          }
+        ]
+      },
+      "observations": [
+        {
+          "advisoryId": "GHSA-hc55-p739-j48w",
+          "expectedPresent": false,
+          "predictedPresent": false,
+          "matchingRuleIds": [],
+          "candidateFindingCount": 0,
+          "candidateRuleIds": [],
+          "locations": [
+            {
+              "file": "src/filesystem/index.ts",
+              "startLine": 79,
+              "endLine": 83
+            },
+            {
+              "file": "src/filesystem/path-validation.ts",
+              "startLine": 64,
+              "endLine": 75
+            }
+          ]
+        },
+        {
+          "advisoryId": "GHSA-q66q-fx2p-7w4m",
+          "expectedPresent": false,
+          "predictedPresent": false,
+          "matchingRuleIds": [],
+          "candidateFindingCount": 0,
+          "candidateRuleIds": [],
+          "locations": [
+            {
+              "file": "src/filesystem/index.ts",
+              "startLine": 86,
+              "endLine": 108
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Advisory labels are grounded in upstream-maintainer advisories and fix commits; AgentGuard has not independently commissioned human review of these samples.",
+    "Only pinned selected source files are inspected. Source hashes and catalog provenance are verified before and after scanning. No target code, SDK, dependency install, GPT review or runtime sandbox executes.",
+    "A detection requires an explicitly mapped scanner rule or advisory ID at an advisory source location. A high risk score or an unrelated finding near that location is not a true positive.",
+    "Fix controls assert only that the cited issue was addressed by the cited change; they do not label the whole repository benign or safe.",
+    "Multiple advisories, versions and cases from one project are correlated. This small catalog is a case study, not a representative independent holdout or evidence of general accuracy.",
+    "Partial scans retain observations but are excluded from conditional accuracy denominators; failed scans have unobserved expectations, not measured misses. Inspect requested-input assessment and observation rates alongside precision and recall; null rates have no evaluated denominator.",
+    "Per-project false positives count mapped advisory detections on fix controls, not every generic warning in a repository. Counts including partial cases and observed unmatched known issues are separate from completed-case confusion counts. An unmatched issue on a partial scan is not a completed false-negative assessment."
+  ]
+}

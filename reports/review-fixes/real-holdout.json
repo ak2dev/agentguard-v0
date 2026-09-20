@@ -1,0 +1,814 @@
+{
+  "schemaVersion": "1.1",
+  "benchmark": "real-world-advisory",
+  "createdAt": "2026-09-13T03:14:08.162Z",
+  "catalogSha256": "a7c7b107b7e4265923654186c480a750e9adc07ba11ea2eaf9787bc5a75b5ec3",
+  "split": "holdout",
+  "catalogCases": 6,
+  "splitPolicy": "Repository and family disjoint. Development is the default; holdout evaluation requires explicit selection. Once results inform changes, use a new holdout for an independent estimate.",
+  "environment": {
+    "node": "v24.11.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "selectedCases": 4,
+  "independentProjects": 2,
+  "families": 2,
+  "completedCases": 0,
+  "excludedCases": 4,
+  "assessmentCoverage": {
+    "requested": 4,
+    "usableAssessments": 0,
+    "usableAssessmentRate": 0,
+    "abstentions": 4,
+    "abstentionRate": 1,
+    "incompleteAssessments": 4,
+    "incompleteRate": 1,
+    "failedAssessments": 0,
+    "failureRate": 0,
+    "invalidAssessments": 0,
+    "definition": "A usable assessment completed the requested scope. Abstentions include incomplete, failed and invalid assessments; incompleteRate counts partial results only. All rates use requested inputs as the denominator."
+  },
+  "metrics": {
+    "evaluatedAdvisoryExpectations": 0,
+    "accuracy": null,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "falsePositiveRate": null,
+    "falseNegativeRate": null,
+    "confusionMatrix": {
+      "truePositive": 0,
+      "falsePositive": 0,
+      "trueNegative": 0,
+      "falseNegative": 0
+    },
+    "metricScope": "Conditional on completed selected-source assessments and mapped advisory expectations. Null means no evaluated denominator."
+  },
+  "advisoryObservations": {
+    "requestedExpectations": 4,
+    "totalIncludingPartial": 4,
+    "observationRate": 1,
+    "unobservedExpectations": 0,
+    "requestedKnownIssues": 2,
+    "detectedKnownIssuesIncludingPartial": 1,
+    "requestedKnownIssueDetectionRate": 0.5,
+    "detectionRateScope": "Observed localized known-issue detections divided by all requested known issues, including incomplete and failed scans in the denominator. This is detection yield, not completed-scan recall.",
+    "unmappedExpectations": 0,
+    "matchingDetectionsIncludingPartial": 1,
+    "knownVulnerableWithoutMatchIncludingPartial": 1,
+    "falsePositivesIncludingPartial": 0
+  },
+  "falsePositives": 0,
+  "falsePositivesIncludingPartial": 0,
+  "unmatchedKnownIssuesIncludingPartial": [
+    {
+      "caseId": "cyanheads-git-add-before-fix",
+      "status": "partial",
+      "advisoryId": "GHSA-3q26-f695-pp76",
+      "locations": [
+        {
+          "file": "src/mcp-server/tools/gitAdd/logic.ts",
+          "startLine": 165,
+          "endLine": 169
+        }
+      ]
+    }
+  ],
+  "unobservedAdvisoryExpectations": [],
+  "projects": [
+    {
+      "repository": "https://github.com/cyanheads/git-mcp-server",
+      "assessmentCoverage": {
+        "requested": 2,
+        "usableAssessments": 0,
+        "usableAssessmentRate": 0,
+        "abstentions": 2,
+        "abstentionRate": 1,
+        "incompleteAssessments": 2,
+        "incompleteRate": 1,
+        "failedAssessments": 0,
+        "failureRate": 0,
+        "invalidAssessments": 0,
+        "definition": "A usable assessment completed the requested scope. Abstentions include incomplete, failed and invalid assessments; incompleteRate counts partial results only. All rates use requested inputs as the denominator."
+      },
+      "metrics": {
+        "evaluatedAdvisoryExpectations": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "falsePositiveRate": null,
+        "falseNegativeRate": null,
+        "confusionMatrix": {
+          "truePositive": 0,
+          "falsePositive": 0,
+          "trueNegative": 0,
+          "falseNegative": 0
+        },
+        "metricScope": "Conditional on completed selected-source assessments and mapped advisory expectations. Null means no evaluated denominator."
+      },
+      "advisoryObservations": {
+        "requestedExpectations": 2,
+        "totalIncludingPartial": 2,
+        "observationRate": 1,
+        "unobservedExpectations": 0,
+        "requestedKnownIssues": 1,
+        "detectedKnownIssuesIncludingPartial": 0,
+        "requestedKnownIssueDetectionRate": 0,
+        "detectionRateScope": "Observed localized known-issue detections divided by all requested known issues, including incomplete and failed scans in the denominator. This is detection yield, not completed-scan recall.",
+        "unmappedExpectations": 0,
+        "matchingDetectionsIncludingPartial": 0,
+        "knownVulnerableWithoutMatchIncludingPartial": 1,
+        "falsePositivesIncludingPartial": 0
+      },
+      "falsePositives": 0,
+      "falsePositivesIncludingPartial": 0,
+      "unmatchedKnownIssuesIncludingPartial": [
+        {
+          "caseId": "cyanheads-git-add-before-fix",
+          "status": "partial",
+          "advisoryId": "GHSA-3q26-f695-pp76",
+          "locations": [
+            {
+              "file": "src/mcp-server/tools/gitAdd/logic.ts",
+              "startLine": 165,
+              "endLine": 169
+            }
+          ]
+        }
+      ],
+      "unobservedAdvisoryExpectations": []
+    },
+    {
+      "repository": "https://github.com/akoskm/create-mcp-server-stdio",
+      "assessmentCoverage": {
+        "requested": 2,
+        "usableAssessments": 0,
+        "usableAssessmentRate": 0,
+        "abstentions": 2,
+        "abstentionRate": 1,
+        "incompleteAssessments": 2,
+        "incompleteRate": 1,
+        "failedAssessments": 0,
+        "failureRate": 0,
+        "invalidAssessments": 0,
+        "definition": "A usable assessment completed the requested scope. Abstentions include incomplete, failed and invalid assessments; incompleteRate counts partial results only. All rates use requested inputs as the denominator."
+      },
+      "metrics": {
+        "evaluatedAdvisoryExpectations": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "falsePositiveRate": null,
+        "falseNegativeRate": null,
+        "confusionMatrix": {
+          "truePositive": 0,
+          "falsePositive": 0,
+          "trueNegative": 0,
+          "falseNegative": 0
+        },
+        "metricScope": "Conditional on completed selected-source assessments and mapped advisory expectations. Null means no evaluated denominator."
+      },
+      "advisoryObservations": {
+        "requestedExpectations": 2,
+        "totalIncludingPartial": 2,
+        "observationRate": 1,
+        "unobservedExpectations": 0,
+        "requestedKnownIssues": 1,
+        "detectedKnownIssuesIncludingPartial": 1,
+        "requestedKnownIssueDetectionRate": 1,
+        "detectionRateScope": "Observed localized known-issue detections divided by all requested known issues, including incomplete and failed scans in the denominator. This is detection yield, not completed-scan recall.",
+        "unmappedExpectations": 0,
+        "matchingDetectionsIncludingPartial": 1,
+        "knownVulnerableWithoutMatchIncludingPartial": 0,
+        "falsePositivesIncludingPartial": 0
+      },
+      "falsePositives": 0,
+      "falsePositivesIncludingPartial": 0,
+      "unmatchedKnownIssuesIncludingPartial": [],
+      "unobservedAdvisoryExpectations": []
+    }
+  ],
+  "results": [
+    {
+      "id": "cyanheads-git-add-before-fix",
+      "family": "cyanheads-git-shell-interpolation",
+      "repository": "https://github.com/cyanheads/git-mcp-server",
+      "commit": "f30169ec3a2520990e5467c19ef42ea7d6d9270e",
+      "revisionRole": "known-vulnerable",
+      "sourceScope": "selected-files",
+      "split": "holdout",
+      "status": "partial",
+      "scanMs": 71.59,
+      "score": 0,
+      "genericReviewSuggested": false,
+      "sourceIntegrityVerified": true,
+      "scannerSourceSha256": "8edda6daa3213398c431ad4ac337078444dbbac20813b6ff876fcc928cda4864",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 14,
+        "bytesScanned": 19265,
+        "complete": false,
+        "excludedDirectories": 0,
+        "skipped": [
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 56: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 64: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 78: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 89: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 96: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 118: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 139: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 155: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 167: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 174: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 185: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 200: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/utils/index.js",
+            "reason": "Cannot inspect entry (ENOENT).",
+            "incomplete": true
+          },
+          {
+            "file": "src/types-global/errors.js",
+            "reason": "Cannot inspect entry (ENOENT).",
+            "incomplete": true
+          }
+        ],
+        "issues": [
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 56: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 64: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 78: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 89: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 96: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 118: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 139: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 155: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 167: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 174: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 185: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 200: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/utils/index.js",
+            "reason": "Cannot inspect entry (ENOENT)."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/types-global/errors.js",
+            "reason": "Cannot inspect entry (ENOENT)."
+          }
+        ],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": false,
+        "scope": "source-analysis"
+      },
+      "assessmentCoverage": {
+        "complete": false,
+        "gates": {
+          "sourceAnalysis": false,
+          "composition": true,
+          "dependencyInventory": true,
+          "advisoryLookup": null,
+          "runtimeWorkload": null,
+          "aiExcerpts": null
+        },
+        "issues": [
+          {
+            "phase": "sourceAnalysis",
+            "reasons": [
+              "Line 56: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 64: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 78: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 89: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 96: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 118: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 139: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 155: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 167: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 174: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 185: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 200: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Cannot inspect entry (ENOENT)."
+            ]
+          }
+        ]
+      },
+      "observations": [
+        {
+          "advisoryId": "GHSA-3q26-f695-pp76",
+          "expectedPresent": true,
+          "predictedPresent": false,
+          "matchingRuleIds": [],
+          "candidateFindingCount": 0,
+          "candidateRuleIds": [],
+          "locations": [
+            {
+              "file": "src/mcp-server/tools/gitAdd/logic.ts",
+              "startLine": 165,
+              "endLine": 169
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cyanheads-git-add-fix-control",
+      "family": "cyanheads-git-shell-interpolation",
+      "repository": "https://github.com/cyanheads/git-mcp-server",
+      "commit": "0dbd6995ccdf76ab770b58013034365b2d06c4d9",
+      "revisionRole": "fix-control",
+      "sourceScope": "selected-files",
+      "split": "holdout",
+      "status": "partial",
+      "scanMs": 25.44,
+      "score": 0,
+      "genericReviewSuggested": false,
+      "sourceIntegrityVerified": true,
+      "scannerSourceSha256": "8edda6daa3213398c431ad4ac337078444dbbac20813b6ff876fcc928cda4864",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 11,
+        "bytesScanned": 17900,
+        "complete": false,
+        "excludedDirectories": 0,
+        "skipped": [
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 56: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 64: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 78: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 89: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 96: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 127: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 136: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 147: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 162: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+            "incomplete": true
+          },
+          {
+            "file": "src/utils/index.js",
+            "reason": "Cannot inspect entry (ENOENT).",
+            "incomplete": true
+          },
+          {
+            "file": "src/types-global/errors.js",
+            "reason": "Cannot inspect entry (ENOENT).",
+            "incomplete": true
+          }
+        ],
+        "issues": [
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 56: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 64: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 78: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 89: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 96: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 127: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 136: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 147: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/mcp-server/tools/gitAdd/logic.ts",
+            "reason": "Line 162: Tracked value uses argument or container spread; expanded value flow was not resolved."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/utils/index.js",
+            "reason": "Cannot inspect entry (ENOENT)."
+          },
+          {
+            "code": "source-exclusion",
+            "file": "src/types-global/errors.js",
+            "reason": "Cannot inspect entry (ENOENT)."
+          }
+        ],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": false,
+        "scope": "source-analysis"
+      },
+      "assessmentCoverage": {
+        "complete": false,
+        "gates": {
+          "sourceAnalysis": false,
+          "composition": true,
+          "dependencyInventory": true,
+          "advisoryLookup": null,
+          "runtimeWorkload": null,
+          "aiExcerpts": null
+        },
+        "issues": [
+          {
+            "phase": "sourceAnalysis",
+            "reasons": [
+              "Line 56: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 64: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 78: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 89: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 96: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 127: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 136: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 147: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Line 162: Tracked value uses argument or container spread; expanded value flow was not resolved.",
+              "Cannot inspect entry (ENOENT)."
+            ]
+          }
+        ]
+      },
+      "observations": [
+        {
+          "advisoryId": "GHSA-3q26-f695-pp76",
+          "expectedPresent": false,
+          "predictedPresent": false,
+          "matchingRuleIds": [],
+          "candidateFindingCount": 0,
+          "candidateRuleIds": [],
+          "locations": [
+            {
+              "file": "src/mcp-server/tools/gitAdd/logic.ts",
+              "startLine": 118,
+              "endLine": 132
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "akoskm-port-tool-before-fix",
+      "family": "akoskm-process-shell-interpolation",
+      "repository": "https://github.com/akoskm/create-mcp-server-stdio",
+      "commit": "32e03b895cbbcf02baa656d72e8bfdf91a2d2a24",
+      "revisionRole": "known-vulnerable",
+      "sourceScope": "selected-files",
+      "split": "holdout",
+      "status": "partial",
+      "scanMs": 18.68,
+      "score": 60,
+      "genericReviewSuggested": true,
+      "sourceIntegrityVerified": true,
+      "scannerSourceSha256": "8edda6daa3213398c431ad4ac337078444dbbac20813b6ff876fcc928cda4864",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 2,
+        "bytesScanned": 2620,
+        "complete": false,
+        "excludedDirectories": 0,
+        "skipped": [
+          {
+            "file": "cli.js",
+            "reason": "Cannot inspect entry (ENOENT).",
+            "incomplete": true
+          },
+          {
+            "file": "cli.js",
+            "reason": "Cannot inspect entry (ENOENT).",
+            "incomplete": true
+          }
+        ],
+        "issues": [
+          {
+            "code": "source-exclusion",
+            "file": "cli.js",
+            "reason": "Cannot inspect entry (ENOENT)."
+          }
+        ],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": false,
+        "scope": "source-analysis"
+      },
+      "assessmentCoverage": {
+        "complete": false,
+        "gates": {
+          "sourceAnalysis": false,
+          "composition": false,
+          "dependencyInventory": false,
+          "advisoryLookup": null,
+          "runtimeWorkload": null,
+          "aiExcerpts": null
+        },
+        "issues": [
+          {
+            "phase": "sourceAnalysis",
+            "reasons": [
+              "Cannot inspect entry (ENOENT)."
+            ]
+          },
+          {
+            "phase": "composition",
+            "reasons": [
+              "Composition is a potential cross-tool capability path. High severity requires a supported read-result assignment to module state or one stable instance field and an HTTP payload using that same state in another tool. This bounded structural value binding does not prove runtime reachability, call order, malicious intent, or successful exfiltration; other capability pairings remain Medium.",
+              "Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, unambiguous relative source imports, and simple local class methods bound to one constant instance with same-receiver bind calls. Class methods may call other methods through this; inheritance, imported classes, computed members or parameter keys, parameter defaults, instance aliases, method replacement, explicit intrinsic-prototype metaprogramming, and constructors beyond scalar or empty-container state initialization are unresolved. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.",
+              "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason."
+            ]
+          },
+          {
+            "phase": "dependencyInventory",
+            "reasons": [
+              "Lockfile versions describe declared resolutions; packages are not installed, executed, authenticated, or checked for runtime reachability.",
+              "npm lockfiles v1–v3, npm shrinkwrap, exact Python requirements and ordinary Poetry package records are supported. Other formats, local/workspace sources and unresolved versions produce incomplete inventory coverage.",
+              "npm v1 and Python inventories do not establish whether an item is direct or transitive; those relationships are reported as unknown.",
+              "npm v2/v3 inventories validate required dependency locations, exact pins, alias identities and supplied manifest declarations. They do not reproduce npm's complete version-range, override or platform selection solver. Absent optional dependencies and optional peers are not assumed installed.",
+              "Advisory absence is not proof of safety. OSV coverage and publication delays can leave vulnerabilities unknown. Registry mirrors and private package identities cannot be verified by this review.",
+              "Only explicit advisory severity labels are normalized. Missing labels or CVSS vectors without a supplied label use medium review priority and retain advisory severity unknown; no numeric CVSS score is invented.",
+              "Online dependency advisory review was not requested. No package information or source was transmitted, and no vulnerability database was consulted."
+            ]
+          }
+        ]
+      },
+      "observations": [
+        {
+          "advisoryId": "GHSA-3ch2-jxxc-v4xf",
+          "expectedPresent": true,
+          "predictedPresent": true,
+          "matchingRuleIds": [
+            "INPUT_TO_SHELL"
+          ],
+          "candidateFindingCount": 2,
+          "candidateRuleIds": [
+            "INPUT_TO_SHELL"
+          ],
+          "locations": [
+            {
+              "file": "src/index.ts",
+              "startLine": 24,
+              "endLine": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "akoskm-port-tool-fix-control",
+      "family": "akoskm-process-shell-interpolation",
+      "repository": "https://github.com/akoskm/create-mcp-server-stdio",
+      "commit": "48c26bbe1f8c62764e4592f33c8300d1cadd2eac",
+      "revisionRole": "fix-control",
+      "sourceScope": "selected-files",
+      "split": "holdout",
+      "status": "partial",
+      "scanMs": 11.26,
+      "score": 0,
+      "genericReviewSuggested": false,
+      "sourceIntegrityVerified": true,
+      "scannerSourceSha256": "8edda6daa3213398c431ad4ac337078444dbbac20813b6ff876fcc928cda4864",
+      "coverageComplete": false,
+      "coverage": {
+        "filesScanned": 2,
+        "filesSkipped": 2,
+        "bytesScanned": 2652,
+        "complete": false,
+        "excludedDirectories": 0,
+        "skipped": [
+          {
+            "file": "cli.js",
+            "reason": "Cannot inspect entry (ENOENT).",
+            "incomplete": true
+          },
+          {
+            "file": "cli.js",
+            "reason": "Cannot inspect entry (ENOENT).",
+            "incomplete": true
+          }
+        ],
+        "issues": [
+          {
+            "code": "source-exclusion",
+            "file": "cli.js",
+            "reason": "Cannot inspect entry (ENOENT)."
+          }
+        ],
+        "omittedIssueDetails": 0,
+        "sourceAnalysisComplete": false,
+        "scope": "source-analysis"
+      },
+      "assessmentCoverage": {
+        "complete": false,
+        "gates": {
+          "sourceAnalysis": false,
+          "composition": false,
+          "dependencyInventory": false,
+          "advisoryLookup": null,
+          "runtimeWorkload": null,
+          "aiExcerpts": null
+        },
+        "issues": [
+          {
+            "phase": "sourceAnalysis",
+            "reasons": [
+              "Cannot inspect entry (ENOENT)."
+            ]
+          },
+          {
+            "phase": "composition",
+            "reasons": [
+              "Composition is a potential cross-tool capability path. High severity requires a supported read-result assignment to module state or one stable instance field and an HTTP payload using that same state in another tool. This bounded structural value binding does not prove runtime reachability, call order, malicious intent, or successful exfiltration; other capability pairings remain Medium.",
+              "Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, unambiguous relative source imports, and simple local class methods bound to one constant instance with same-receiver bind calls. Class methods may call other methods through this; inheritance, imported classes, computed members or parameter keys, parameter defaults, instance aliases, method replacement, explicit intrinsic-prototype metaprogramming, and constructors beyond scalar or empty-container state initialization are unresolved. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.",
+              "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason."
+            ]
+          },
+          {
+            "phase": "dependencyInventory",
+            "reasons": [
+              "Lockfile versions describe declared resolutions; packages are not installed, executed, authenticated, or checked for runtime reachability.",
+              "npm lockfiles v1–v3, npm shrinkwrap, exact Python requirements and ordinary Poetry package records are supported. Other formats, local/workspace sources and unresolved versions produce incomplete inventory coverage.",
+              "npm v1 and Python inventories do not establish whether an item is direct or transitive; those relationships are reported as unknown.",
+              "npm v2/v3 inventories validate required dependency locations, exact pins, alias identities and supplied manifest declarations. They do not reproduce npm's complete version-range, override or platform selection solver. Absent optional dependencies and optional peers are not assumed installed.",
+              "Advisory absence is not proof of safety. OSV coverage and publication delays can leave vulnerabilities unknown. Registry mirrors and private package identities cannot be verified by this review.",
+              "Only explicit advisory severity labels are normalized. Missing labels or CVSS vectors without a supplied label use medium review priority and retain advisory severity unknown; no numeric CVSS score is invented.",
+              "Online dependency advisory review was not requested. No package information or source was transmitted, and no vulnerability database was consulted."
+            ]
+          }
+        ]
+      },
+      "observations": [
+        {
+          "advisoryId": "GHSA-3ch2-jxxc-v4xf",
+          "expectedPresent": false,
+          "predictedPresent": false,
+          "matchingRuleIds": [],
+          "candidateFindingCount": 0,
+          "candidateRuleIds": [],
+          "locations": [
+            {
+              "file": "src/index.ts",
+              "startLine": 24,
+              "endLine": 40
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Advisory labels are grounded in upstream-maintainer advisories and fix commits; AgentGuard has not independently commissioned human review of these samples.",
+    "Only pinned selected source files are inspected. Source hashes and catalog provenance are verified before and after scanning. No target code, SDK, dependency install, GPT review or runtime sandbox executes.",
+    "A detection requires an explicitly mapped scanner rule or advisory ID at an advisory source location. A high risk score or an unrelated finding near that location is not a true positive.",
+    "Fix controls assert only that the cited issue was addressed by the cited change; they do not label the whole repository benign or safe.",
+    "Multiple advisories, versions and cases from one project are correlated. This small catalog is a case study, not a representative independent holdout or evidence of general accuracy.",
+    "Partial scans retain observations but are excluded from conditional accuracy denominators; failed scans have unobserved expectations, not measured misses. Inspect requested-input assessment and observation rates alongside precision and recall; null rates have no evaluated denominator.",
+    "Per-project false positives count mapped advisory detections on fix controls, not every generic warning in a repository. Counts including partial cases and observed unmatched known issues are separate from completed-case confusion counts. An unmatched issue on a partial scan is not a completed false-negative assessment."
+  ]
+}

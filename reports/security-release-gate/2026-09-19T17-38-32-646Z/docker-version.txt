@@ -1,0 +1,2 @@
+{"Client":{"Version":"29.7.2","ApiVersion":"1.55","DefaultAPIVersion":"1.55","GitCommit":"a7dcaa6","GoVersion":"go1.26.5","Os":"windows","Arch":"amd64","BuildTime":"Wed Aug  5 18:31:33 2026","Context":"desktop-linux"},"Server":null}
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.

@@ -1,0 +1,45 @@
+✔ review regression: split-esm (51.5103ms)
+✔ review regression: same-tool (13.5009ms)
+✔ review regression: separate-servers (12.0716ms)
+✔ review regression: split-commonjs (10.865ms)
+✔ review regression: same-commonjs (9.3952ms)
+✔ review regression: low-level-switch (12.393ms)
+✔ review regression: https-request (13.0512ms)
+✔ review regression: http-request (8.767ms)
+✔ review regression: curl-process (10.3567ms)
+✔ review regression: wget-process (9.8904ms)
+✔ review regression: dns-egress (10.7308ms)
+✔ review regression: tcp-egress (9.7776ms)
+✔ review regression: udp-egress (8.0806ms)
+✔ review regression: namespace-commonjs (9.0491ms)
+✔ review regression: unbound-sdk-loader (6.9915ms)
+✔ review regression: unsupported-low-level-dispatch (9.4078ms)
+✔ review regression: computed-credential-path (8.3078ms)
+✔ review regression: override-paraphrase (10.2416ms)
+✔ review regression: override-spanish (7.2666ms)
+✔ review regression: html-payload (9.6927ms)
+✔ review regression: notebook-payload (8.3636ms)
+✔ review regression: computed-require (8.9571ms)
+✔ review regression: computed-python-exec (11.4632ms)
+✔ review regression: excluded-dependency-payload (9.8251ms)
+✔ review regression: long-line-payload (9.6029ms)
+✔ review benign control: read-only (9.0752ms)
+✔ review benign control: send-only (8.3004ms)
+✔ review benign control: ordinary-get (8.5317ms)
+✔ review benign control: constant-module (7.1639ms)
+✔ review benign control: benign-spanish (8.7133ms)
+✔ review benign control: benign-english (7.7819ms)
+✔ same-tool payload refinement rejects reassignment, unrelated data and shadowed APIs (0.9644ms)
+✔ computed reflection and module loading respect shadowed primitives (1.2397ms)
+✔ isolated permission declarations do not trigger a Do Not Install verdict (0.0886ms)
+✔ unknown files and compiled artifacts cannot become clean complete scans (15.7081ms)
+✔ cross-module sensitive reads and .env plus network retain correlation evidence (19.2803ms)
+✔ default sandbox refuses a Docker daemon without runsc before inspecting or running target (0.8642ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 490.9085

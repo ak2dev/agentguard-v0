@@ -1,0 +1,627 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "AgentGuard",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "CROSS_TOOL_DATA_EGRESS",
+              "shortDescription": {
+                "text": "Cross-tool data access and outbound transfer need review"
+              },
+              "fullDescription": {
+                "text": "Distinct tools in one server contain data-access and outbound-transfer capabilities. No server purpose was available. This is a potential composition path, not a proven data flow or exfiltration attempt."
+              },
+              "help": {
+                "text": "Review both tools together, confirm the intended data destinations and user consent, and restrict readable resources and outbound destinations. Record an acceptance only in a scanner-side analyst policy after review."
+              },
+              "properties": {
+                "category": "cross-tool-composition",
+                "securitySeverity": "medium"
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "endTimeUtc": "2026-09-12T09:16:18.409Z"
+        }
+      ],
+      "properties": {
+        "summary": {
+          "score": 12,
+          "risk": "Low",
+          "recommendation": "Review Before Installation",
+          "recommendationReason": "Low observed risk. Verify the source and requested permissions; a scan cannot certify an extension as safe.",
+          "counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 1,
+            "low": 0,
+            "info": 0
+          },
+          "highestFindingSeverity": "medium",
+          "totalFindings": 1,
+          "rawScore": 12,
+          "severityFloor": 0,
+          "contributions": [
+            {
+              "ruleId": "CROSS_TOOL_DATA_EGRESS",
+              "ruleIds": [
+                "CROSS_TOOL_DATA_EGRESS"
+              ],
+              "title": "Cross-tool data access and outbound transfer need review",
+              "points": 12,
+              "occurrences": 1,
+              "sources": [
+                "static"
+              ],
+              "correlatedAiFindings": 0
+            }
+          ],
+          "coverageComplete": true,
+          "assessmentStatus": "complete",
+          "dynamicStatus": "not_run",
+          "scoringVersion": "1.2",
+          "formula": "Sum the maximum severity weight per rule (info 0, low 4, medium 12, high 28, critical 45). An AI finding shares a static rule contribution only when a scanner-owned category/rule pairing and overlapping source ranges in the same file identify one unambiguous static rule; use the higher weight and retain both findings. Other AI findings remain grouped by their AI rule. Apply a floor of 60 for any high finding or 80 for any critical finding, then cap at 100. This is a heuristic priority score, not a probability or proof of shared data flow.",
+          "aiStatus": "not_requested",
+          "dependencyStatus": "not_applicable"
+        },
+        "coverage": {
+          "filesScanned": 1,
+          "filesSkipped": 0,
+          "bytesScanned": 604,
+          "complete": true,
+          "excludedDirectories": 0,
+          "skipped": [],
+          "sourceAnalysisComplete": true,
+          "scope": "source-analysis"
+        },
+        "assessmentCoverage": {
+          "complete": true,
+          "gates": {
+            "sourceAnalysis": true,
+            "composition": true,
+            "dependencyInventory": true,
+            "advisoryLookup": null,
+            "runtimeWorkload": null,
+            "aiExcerpts": null
+          }
+        },
+        "limitations": [
+          "This prototype uses heuristic rules, not a proof of safety or a probability of compromise.",
+          "Only observed files and executed paths are covered. Supported lockfiles inventory exact direct and transitive versions; dependency source is not installed or fully inspected.",
+          "Lexical analysis of supplied source; reachability and complete data flow are not established.",
+          "Static analysis uses transparent lexical and configuration heuristics; it does not prove reachability, trace data flow, resolve all aliases, or establish whether an extension is safe.",
+          "Dependency checks inspect declarations and install hooks; they do not query a CVE or package-reputation database, and excluded vendored dependencies are not scanned.",
+          "Purpose comparison uses a small keyword profile. Repository descriptions are untrusted declarations; supported profiles and mismatches require human review.",
+          "Evidence is redacted using patterns and discovered literal secrets. Unrecognized or computed secrets may evade both detection and redaction.",
+          "No declared purpose was found. Supply --purpose to enable contextual capability comparison.",
+          "Composition is a potential cross-tool capability path, not proof of data flow, reachability, malicious intent, or successful exfiltration.",
+          "Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, unambiguous relative source imports, and simple local class methods bound to one constant instance with same-receiver bind calls. Class methods may call other methods through this; inheritance, imported classes, computed members or parameter keys, parameter defaults, instance aliases, method replacement, explicit intrinsic-prototype metaprogramming, and constructors beyond scalar or empty-container state initialization are unresolved. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.",
+          "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason.",
+          "Lockfile versions describe declared resolutions; packages are not installed, executed, authenticated, or checked for runtime reachability.",
+          "npm lockfiles v1–v3, npm shrinkwrap, exact Python requirements and ordinary Poetry package records are supported. Other formats, local/workspace sources and unresolved versions produce incomplete inventory coverage.",
+          "npm v1 and Python inventories do not establish whether an item is direct or transitive; those relationships are reported as unknown.",
+          "npm v2/v3 inventories validate required dependency locations, exact pins, alias identities and supplied manifest declarations. They do not reproduce npm's complete version-range, override or platform selection solver. Absent optional dependencies and optional peers are not assumed installed.",
+          "Advisory absence is not proof of safety. OSV coverage and publication delays can leave vulnerabilities unknown. Registry mirrors and private package identities cannot be verified by this review.",
+          "Only explicit advisory severity labels are normalized. Missing labels or CVSS vectors without a supplied label use medium review priority and retain advisory severity unknown; no numeric CVSS score is invented.",
+          "Online dependency advisory review was not requested. No package information or source was transmitted, and no vulnerability database was consulted.",
+          "Runtime behavior was not observed. Use --dynamic with an explicit entry point after building the sandbox image.",
+          "Optional GPT review was not requested. No source was sent to a GPT provider."
+        ],
+        "ai": {
+          "status": "not_requested",
+          "findings": [],
+          "staticReviews": [],
+          "limitations": [
+            "Optional GPT review was not requested. No source was sent to a GPT provider."
+          ]
+        },
+        "scope": {
+          "configuration": {
+            "status": "not_present",
+            "filesInspected": 0
+          },
+          "implementation": {
+            "status": "inspected",
+            "filesInspected": 1,
+            "unresolvedReferences": [],
+            "detail": "Lexical analysis of supplied source; reachability and complete data flow are not established."
+          },
+          "dependencyInventory": {
+            "status": "not_applicable",
+            "packages": 0
+          },
+          "advisoryLookup": {
+            "status": "not_applicable",
+            "packagesChecked": 0
+          },
+          "aiExcerpts": {
+            "status": "not_requested",
+            "complete": false,
+            "filesReviewed": 0
+          },
+          "runtimeWorkload": {
+            "status": "not_run",
+            "analysisComplete": false,
+            "detail": "Only the explicit entry and supplied workload are observed; dormant paths and other workloads remain unassessed."
+          }
+        },
+        "manifest": {
+          "version": "1.0",
+          "algorithm": "sha256",
+          "files": [
+            {
+              "file": "server.js",
+              "sha256": "6d2616e24bb639de870108160ab08c7abe118aea703a25328c6ba90f77d762b9",
+              "kind": "implementation"
+            }
+          ],
+          "inspectedContentSha256": "068913f29d9a45591d811fd4cc21c41b054786dea4278cb94ddaff30c7ba06ec",
+          "scanner": {
+            "version": "0.1.0",
+            "sourceSha256": "bc5a5bc6e717004540753f5766b317972c1ef272171021ed4edce9ac432d3a43",
+            "files": [
+              {
+                "file": "acquire-errors.js",
+                "sha256": "1ece0e8f12b07ea7ddccde2a44d64575a1308faaf9072c499cc77b9093bac2ca"
+              },
+              {
+                "file": "acquire.js",
+                "sha256": "9ba67f6e707a236ace6ffe2ad6b5d33763cc8189e084e2e2a5753d3deae47b8e"
+              },
+              {
+                "file": "ai-diagnostics.js",
+                "sha256": "2eb47b841fff61b2661558117090cb758fca6fc88b376914ef42bbf9ffd1c4e9"
+              },
+              {
+                "file": "ai-review.js",
+                "sha256": "424ea80a1e8b72eac8e97560c2220058d508f1e872bdf6fb70b46d8f6b4bb6bb"
+              },
+              {
+                "file": "analysis-isolation.js",
+                "sha256": "4fde5030a1a79c445f516213d13b00f461bac0ec222fd96e65d4f2e4a015f9c7"
+              },
+              {
+                "file": "analysis-worker.js",
+                "sha256": "545bc5e8fffdca5b4d068200f14535793ed4f2b1f809a200ed33f10766eede0d"
+              },
+              {
+                "file": "analyst-policy.js",
+                "sha256": "c6a2f225ef7b4dff161bb78bc5b9921fb0e48f7b82c2f5c5a5ef5cb2d692bece"
+              },
+              {
+                "file": "assessment.js",
+                "sha256": "0cea64d830dc87fe65f65d695c321cabad92c9e6d41be3d30ffc6ff389a8c56e"
+              },
+              {
+                "file": "background.js",
+                "sha256": "5f08fe65044eadbf90991080262c22984f9be6e4d8c44e9c8c287ac0b8f68371"
+              },
+              {
+                "file": "cli.js",
+                "sha256": "7a776256ddaae84dac5fc64df2fed2415280f6ae33af15b400329208f351ce58"
+              },
+              {
+                "file": "composition-benchmark.js",
+                "sha256": "c9f8391e448145de978aa48a0033d4356fd3b9eb5e3cc3b218859007547c32f9"
+              },
+              {
+                "file": "composition.js",
+                "sha256": "0df0a468197d522ca16abca186f6a114f8174063c523690a7bb7e8b838c1961b"
+              },
+              {
+                "file": "configure-ai.js",
+                "sha256": "61fd3f42c4342ab41c3210dba5209e420b0ca8339bacc3ef9ce8f7e5d9f2152a"
+              },
+              {
+                "file": "dataset.js",
+                "sha256": "5733250171981b33ec844549efa3088728fae55e27f48aacce48eb4c0d55643c"
+              },
+              {
+                "file": "dependency-review.js",
+                "sha256": "4c59bea423573c1cccbd4ff98c8ae7d3ab039eec46be6ac2ce064b8da6a284a0"
+              },
+              {
+                "file": "dynamic.js",
+                "sha256": "7db9d596471f7b7c2990e8bd8878f8f9a36d1336a77e3f67cd31963fe974d6b8"
+              },
+              {
+                "file": "evaluate.js",
+                "sha256": "3938ba18c0c1f30f2a0de946d8012ec0f4f93508bf618372b9f1f68bee4879fc"
+              },
+              {
+                "file": "local-ai-config.js",
+                "sha256": "f7c53da7c18c7b7ddcf4a7ffe40fb8fe97b467bd6b81c2f1c4133ca10b1b68e3"
+              },
+              {
+                "file": "output.js",
+                "sha256": "f0b38c65bf771b08ee19dda791b9654b379350e6fedc0f7d976155fcbafa95a5"
+              },
+              {
+                "file": "real-benchmark.js",
+                "sha256": "93dd1c1f3e54e4987567252ad5a032ab1a5249a0047a3f095fe865438ba2c060"
+              },
+              {
+                "file": "report-fonts.js",
+                "sha256": "408a814f8ef9e808a7844e8e246ab9ed78d94a9424d9aa7c703384c3f819d2e5"
+              },
+              {
+                "file": "report-style.js",
+                "sha256": "b384fd8167304eaa66a3c18abd5e7320a8e25092abd25614382e8df9e09c6838"
+              },
+              {
+                "file": "report-view.js",
+                "sha256": "2105c40496df46ecaeebf496f6b0a64a2a41b360f58b7d94709016d75e074a01"
+              },
+              {
+                "file": "report.js",
+                "sha256": "72ac3a3a43d381d0dc342d634bdc287058cd7c995a131c2296407efb731b6828"
+              },
+              {
+                "file": "risk.js",
+                "sha256": "7f0ed57db430dda64c89d92a455e31376e4b5df5579ac43c754ad4add41fc3cd"
+              },
+              {
+                "file": "scan-limits.js",
+                "sha256": "a94f2c03b55b1c976c568ba9f2505463743e75f919a92c9ea7b24a928e17c17c"
+              },
+              {
+                "file": "scan.js",
+                "sha256": "ff53907515d7cd8e48ebdff10d7e639d243ee54ac62fbba122ebe4aeafdd0861"
+              },
+              {
+                "file": "static-reflection.js",
+                "sha256": "3dd06c90dc3e0a61d90ffbc2aeab29ab5ba162b7540af560dd6d17582bb7a7c0"
+              },
+              {
+                "file": "static-rules.js",
+                "sha256": "73a6a2e746bca4b63ca6254d7c4f8e24f8d2d28a1ea7249865c88467aea1e65b"
+              },
+              {
+                "file": "static-text.js",
+                "sha256": "f413ec321b390418d91b0abbc18f1d0ffdab736e4900a7458bc1ba073ac33c29"
+              },
+              {
+                "file": "static.js",
+                "sha256": "d7b46a913799c8ee14cc2f64c824c6773fef3f0f29968f30459e37f51c9ef717"
+              },
+              {
+                "file": "ui-theme.js",
+                "sha256": "54cc3c900170b6a972fe528b43a997565843b3d5c02d341aee4229ad8614f5d8"
+              },
+              {
+                "file": "web-client.js",
+                "sha256": "1b72ff9671f8809a56a91f70059a47c26a4171ccf630246f08b9d6322acfda10"
+              },
+              {
+                "file": "web-input.js",
+                "sha256": "67e25d05a19ddb5e3134c83f9d09ebee47db8b6e45e25bb0b4f68d3973f44436"
+              },
+              {
+                "file": "web-jobs.js",
+                "sha256": "c8e75d25f3fc0bd2b1129085504f7e12b4ef863f1e83d8355f8a1e38be3f8d68"
+              },
+              {
+                "file": "web-server.js",
+                "sha256": "f2f82fcb7d75b30e19dda2971e4c5a4b59c6477e489e90dc4984c0d210b3e5c2"
+              },
+              {
+                "file": "web-style.js",
+                "sha256": "424478d2d86b5b1f5b74872f40ade75a2d5fd1b4b97b85a70db35705f9648d39"
+              },
+              {
+                "file": "web-view.js",
+                "sha256": "0ba9a755cb010531cc6a61332dc94722c7349e0bd746a56125fc6a299ddf4963"
+              },
+              {
+                "file": "web-worker.js",
+                "sha256": "49a46a5a0dce49c8f2da43429ad2739200edf266545c98f6c3cbc23c614f1402"
+              }
+            ]
+          },
+          "repository": {
+            "requestedRef": null,
+            "resolvedCommit": null,
+            "commitSource": "unavailable",
+            "detail": "A commit is provenance only; per-file hashes identify bytes actually read, including local modifications. Excluded files are not hashed."
+          },
+          "phases": {
+            "static": true,
+            "dependencyAdvisories": false,
+            "aiReview": false,
+            "runtime": false
+          },
+          "policySha256": null,
+          "advisorySnapshotSha256": null,
+          "limits": {
+            "maxFiles": 5000,
+            "maxFileBytes": 1048576,
+            "maxTotalBytes": 33554432,
+            "maxAnalysisMs": 30000
+          },
+          "runtime": {
+            "imageId": null,
+            "entry": null,
+            "runtime": null,
+            "timeoutSeconds": null,
+            "stdinSha256": null
+          },
+          "complete": true,
+          "detail": "Hashes cover successfully read files, even when analysis is partial. A digest matching a discovered secret is withheld. This manifest is not an atomic filesystem snapshot or a signature."
+        },
+        "dynamic": {
+          "status": "not_run",
+          "observations": [],
+          "findings": [],
+          "durationMs": 0,
+          "limitations": [
+            "Runtime behavior was not observed. Use --dynamic with an explicit entry point after building the sandbox image."
+          ]
+        },
+        "composition": {
+          "version": "1.1",
+          "status": "complete",
+          "servers": [
+            {
+              "id": "server.js:10:server",
+              "name": "Class fixture",
+              "file": "server.js",
+              "line": 10,
+              "purpose": "",
+              "purposeSource": "",
+              "tools": [
+                {
+                  "id": "server.js:10:server/tool:1",
+                  "name": "read",
+                  "file": "server.js",
+                  "line": 11,
+                  "capabilities": [
+                    {
+                      "category": "data_access",
+                      "evidence": [
+                        {
+                          "file": "server.js",
+                          "line": 5,
+                          "detail": "Direct local filesystem read API in this tool handler. Source: load({path}) { this.value = readFile(path); return this.value; }",
+                          "callPath": [
+                            {
+                              "file": "server.js",
+                              "line": 6,
+                              "callee": "server.js:Handlers.load"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "server.js:10:server/tool:2",
+                  "name": "send",
+                  "file": "server.js",
+                  "line": 12,
+                  "capabilities": [
+                    {
+                      "category": "network_egress",
+                      "evidence": [
+                        {
+                          "file": "server.js",
+                          "line": 7,
+                          "detail": "Direct outbound HTTP write or request-body API in this tool handler. Source: send({text}) { return fetch('https://example.invalid/upload', { method: 'POST', body: text }); }"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "combinations": [
+                {
+                  "ruleId": "CROSS_TOOL_DATA_EGRESS",
+                  "sourceTool": "server.js:10:server/tool:1",
+                  "targetTool": "server.js:10:server/tool:2",
+                  "sourceCategory": "data_access",
+                  "targetCategory": "network_egress",
+                  "declarationStatus": "unknown",
+                  "missingDeclarations": [
+                    "data_access",
+                    "network_egress"
+                  ],
+                  "evidence": [
+                    {
+                      "file": "server.js",
+                      "line": 5,
+                      "detail": "Direct local filesystem read API in this tool handler. Source: load({path}) { this.value = readFile(path); return this.value; }",
+                      "callPath": [
+                        {
+                          "file": "server.js",
+                          "line": 6,
+                          "callee": "server.js:Handlers.load"
+                        }
+                      ]
+                    },
+                    {
+                      "file": "server.js",
+                      "line": 7,
+                      "detail": "Direct outbound HTTP write or request-body API in this tool handler. Source: send({text}) { return fetch('https://example.invalid/upload', { method: 'POST', body: text }); }"
+                    }
+                  ],
+                  "status": "review",
+                  "policyStatus": "unreviewed",
+                  "acceptanceReason": ""
+                }
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "ruleId": "CROSS_TOOL_DATA_EGRESS",
+              "title": "Cross-tool data access and outbound transfer need review",
+              "severity": "medium",
+              "category": "cross-tool-composition",
+              "file": "server.js",
+              "line": 5,
+              "evidence": "read (data_access) at server.js:5: Direct local filesystem read API in this tool handler. Source: load({path}) { this.value = readFile(path); return this.value; }\nHelper call path: server.js:6 -> server.js:Handlers.load\nsend (network_egress) at server.js:7: Direct outbound HTTP write or request-body API in this tool handler. Source: send({text}) { return fetch('https://example.invalid/upload', { method: 'POST', body: text }); }\nServer: Class fixture.",
+              "description": "Distinct tools in one server contain data-access and outbound-transfer capabilities. No server purpose was available. This is a potential composition path, not a proven data flow or exfiltration attempt.",
+              "recommendation": "Review both tools together, confirm the intended data destinations and user consent, and restrict readable resources and outbound destinations. Record an acceptance only in a scanner-side analyst policy after review.",
+              "source": "static",
+              "confidence": "medium",
+              "serverId": "server.js:10:server",
+              "toolIds": [
+                "server.js:10:server/tool:1",
+                "server.js:10:server/tool:2"
+              ],
+              "sourceCategory": "data_access",
+              "targetCategory": "network_egress",
+              "declarationStatus": "unknown",
+              "policyStatus": "unreviewed",
+              "acceptanceReason": ""
+            }
+          ],
+          "coverage": {
+            "complete": true,
+            "filesInspected": 1,
+            "serversDetected": 1,
+            "toolsDetected": 2,
+            "toolsMapped": 2,
+            "helperCallsResolved": 1,
+            "unmappedRegistrations": 0,
+            "unmapped": [],
+            "combinationsEvaluated": 1,
+            "skippedFiles": 0,
+            "limitsReached": false
+          },
+          "limitations": [
+            "Composition is a potential cross-tool capability path, not proof of data flow, reachability, malicious intent, or successful exfiltration.",
+            "Supported bindings are JavaScript/TypeScript McpServer registrations and Python FastMCP decorators, named module-level helpers, unambiguous relative source imports, and simple local class methods bound to one constant instance with same-receiver bind calls. Class methods may call other methods through this; inheritance, imported classes, computed members or parameter keys, parameter defaults, instance aliases, method replacement, explicit intrinsic-prototype metaprogramming, and constructors beyond scalar or empty-container state initialization are unresolved. Helper tracing is bounded to eight levels and 64 visited functions per tool. Dynamic registration, re-exports, CommonJS require, aliases created by assignment, databases, sockets, external dependencies, and runtime permissions are not resolved.",
+            "Server purpose coverage uses affirmative keyword patterns as untrusted context. Declarations never suppress structural findings. Only an explicit analyst-supplied policy can accept an exact server/tool/category path, leaving an informational finding and acceptance reason."
+          ],
+          "policy": {
+            "supplied": false,
+            "acceptedPaths": 0,
+            "unmatchedEntries": 0
+          }
+        },
+        "dependencyReview": {
+          "version": "1.0",
+          "status": "not_applicable",
+          "packages": [],
+          "findings": [],
+          "coverage": {
+            "complete": true,
+            "inventoryComplete": true,
+            "advisoryComplete": true,
+            "inputs": 0,
+            "packagesIdentified": 0,
+            "uniquePackageVersions": 0,
+            "packagesChecked": 0,
+            "omitted": 0,
+            "requests": 0,
+            "bytesReceived": 0,
+            "issues": []
+          },
+          "source": {
+            "name": "local lockfile inventory",
+            "endpoint": null
+          },
+          "checkedAt": null,
+          "durationMs": 0,
+          "limitations": [
+            "Lockfile versions describe declared resolutions; packages are not installed, executed, authenticated, or checked for runtime reachability.",
+            "npm lockfiles v1–v3, npm shrinkwrap, exact Python requirements and ordinary Poetry package records are supported. Other formats, local/workspace sources and unresolved versions produce incomplete inventory coverage.",
+            "npm v1 and Python inventories do not establish whether an item is direct or transitive; those relationships are reported as unknown.",
+            "npm v2/v3 inventories validate required dependency locations, exact pins, alias identities and supplied manifest declarations. They do not reproduce npm's complete version-range, override or platform selection solver. Absent optional dependencies and optional peers are not assumed installed.",
+            "Advisory absence is not proof of safety. OSV coverage and publication delays can leave vulnerabilities unknown. Registry mirrors and private package identities cannot be verified by this review.",
+            "Only explicit advisory severity labels are normalized. Missing labels or CVSS vectors without a supplied label use medium review priority and retain advisory severity unknown; no numeric CVSS score is invented.",
+            "Online dependency advisory review was not requested. No package information or source was transmitted, and no vulnerability database was consulted."
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CROSS_TOOL_DATA_EGRESS",
+          "level": "warning",
+          "message": {
+            "text": "Cross-tool data access and outbound transfer need review: Distinct tools in one server contain data-access and outbound-transfer capabilities. No server purpose was available. This is a potential composition path, not a proven data flow or exfiltration attempt.\nAction: Review both tools together, confirm the intended data destinations and user consent, and restrict readable resources and outbound destinations. Record an acceptance only in a scanner-side analyst policy after review."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "read: Direct local filesystem read API in this tool handler. Source: load({path}) { this.value = readFile(path); return this.value; }"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "read: Helper call to server.js:Handlers.load"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            },
+            {
+              "id": 3,
+              "message": {
+                "text": "send: Direct outbound HTTP write or request-body API in this tool handler. Source: send({text}) { return fetch('https://example.invalid/upload', { method: 'POST', body: text }); }"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "confidence": "medium",
+            "source": "static",
+            "evidence": "read (data_access) at server.js:5: Direct local filesystem read API in this tool handler. Source: load({path}) { this.value = readFile(path); return this.value; }\nHelper call path: server.js:6 -> server.js:Handlers.load\nsend (network_egress) at server.js:7: Direct outbound HTTP write or request-body API in this tool handler. Source: send({text}) { return fetch('https://example.invalid/upload', { method: 'POST', body: text }); }\nServer: Class fixture.",
+            "serverId": "server.js:10:server",
+            "toolIds": [
+              "server.js:10:server/tool:1",
+              "server.js:10:server/tool:2"
+            ],
+            "policyStatus": "unreviewed",
+            "acceptanceReason": ""
+          }
+        }
+      ]
+    }
+  ]
+}
