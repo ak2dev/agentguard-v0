@@ -3,8 +3,11 @@
 Environment hooks use a bounded append-only pipe but are target-originated,
 best-effort evidence rather than independently trusted memory observations.
 """
+import ctypes
+import errno
 import json
 import os
+import platform
 import re
 import resource
 import select
@@ -22,6 +25,50 @@ TRACE_SYSCALLS = "%file,%process,%network,fchdir"
 ENV_LIMIT = 256 * 1024
 PROOF_LIMIT = 2048
 EXPECTED_PROOF = {"targetUid": 65532, "targetGid": 65532, "capabilities": "none", "noNewPrivileges": True}
+
+
+class SockFilter(ctypes.Structure):
+    _fields_ = [("code", ctypes.c_ushort), ("jt", ctypes.c_ubyte), ("jf", ctypes.c_ubyte), ("k", ctypes.c_uint32)]
+
+
+class SockFprog(ctypes.Structure):
+    _fields_ = [("len", ctypes.c_ushort), ("filter", ctypes.POINTER(SockFilter))]
+
+
+def install_clone3_fallback():
+    """Preserve clone3 denial with ENOSYS so libc can use filtered clone.
+
+    gVisor's OCI filter converter currently ignores errnoRet and returns EPERM,
+    which prevents libc's thread-creation fallback. Stack this deny-only filter
+    before creating threads; children inherit it. Existing filters stay active.
+    """
+    architectures = {"x86_64": 0xC000003E, "aarch64": 0xC00000B7}
+    architecture = architectures.get(platform.machine())
+    if architecture is None:
+        raise RuntimeError("Unsupported seccomp compatibility architecture")
+    with open("/proc/self/status", "r", encoding="ascii") as stream:
+        fields = dict(line.split(":", 1) for line in stream if ":" in line)
+    if fields.get("Seccomp", "").strip() != "2":
+        raise RuntimeError("An existing runtime seccomp filter is required")
+    instructions = (SockFilter * 7)(
+        SockFilter(0x20, 0, 0, 4),              # Load seccomp_data.arch.
+        SockFilter(0x15, 1, 0, architecture),   # Reject a different syscall ABI.
+        SockFilter(0x06, 0, 0, 0),              # SECCOMP_RET_KILL_THREAD.
+        SockFilter(0x20, 0, 0, 0),              # Load seccomp_data.nr.
+        SockFilter(0x15, 0, 1, 435),            # clone3 on x86_64 and aarch64.
+        SockFilter(0x06, 0, 0, 0x50000 | errno.ENOSYS),
+        SockFilter(0x06, 0, 0, 0x7FFF0000),     # Defer other calls to existing filters.
+    )
+    program = SockFprog(len(instructions), instructions)
+    libc = ctypes.CDLL(None, use_errno=True)
+    operation = libc.prctl
+    operation.argtypes = [ctypes.c_int, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong]
+    operation.restype = ctypes.c_int
+    if operation(38, 1, 0, 0, 0) != 0:  # PR_SET_NO_NEW_PRIVS.
+        raise OSError(ctypes.get_errno(), "Cannot set no-new-privileges")
+    address = ctypes.cast(ctypes.pointer(program), ctypes.c_void_p).value
+    if operation(22, 2, address, 0, 0) != 0:  # PR_SET_SECCOMP, SECCOMP_MODE_FILTER.
+        raise OSError(ctypes.get_errno(), "Cannot install clone3 compatibility filter")
 
 
 class BoundedPipe:
@@ -123,6 +170,7 @@ def main():
         if os.getuid() != 0 or os.geteuid() != 0 or not stat.S_ISDIR(directory.st_mode) or directory.st_uid != 0 or stat.S_IMODE(directory.st_mode) != 0o700:
             raise RuntimeError("Private observer directory or identity is invalid")
         os.umask(0o077)
+        install_clone3_fallback()
         # Probe the complete privilege transition before running any sample.
         proof = BoundedPipe(PROOF_LIMIT)
         captures.append(proof)

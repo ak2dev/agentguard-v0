@@ -42,7 +42,7 @@ else {
     assert.equal(safe.environmentStatus, 'complete');
     assert.equal(JSON.stringify(safe).includes('forged:completed'), false);
     assert.deepEqual(safe.isolation, { version: 2, verified: true, observerUid: 0, targetUid: 65532, targetGid: 65532, capabilities: 'none', noNewPrivileges: true });
-    await fs.writeFile(path.join(root, 'isolation.py'), `import os, re, signal
+    await fs.writeFile(path.join(root, 'isolation.py'), `import ctypes, errno, os, re, signal
 from pathlib import Path
 assert os.getresuid() == (65532, 65532, 65532)
 assert os.getresgid() == (65532, 65532, 65532)
@@ -54,6 +54,11 @@ assert fields["NoNewPrivs"].strip() == "1"
 assert fields["Seccomp"].strip() == "2", "Kernel seccomp filtering is inactive"
 if "Seccomp_filters" in fields:
     assert int(fields["Seccomp_filters"].strip()) >= 1
+libc = ctypes.CDLL(None, use_errno=True)
+libc.syscall.restype = ctypes.c_long
+ctypes.set_errno(0)
+assert libc.syscall(ctypes.c_long(435), ctypes.c_void_p(), ctypes.c_size_t(0)) == -1
+assert ctypes.get_errno() == errno.ENOSYS, "clone3 must remain denied with libc fallback"
 assert "AGENTGUARD_MONITOR_TOKEN" not in os.environ
 for descriptor in os.listdir("/proc/self/fd"):
     try:

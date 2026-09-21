@@ -33,6 +33,15 @@ filtering. The seccomp assertion remains mandatory in both isolation profiles.
 See the upstream [runtime flag](https://github.com/google/gvisor/blob/master/runsc/config/flags.go)
 and [installation argument handling](https://github.com/google/gvisor/blob/master/runsc/cmd/install.go).
 
+The trusted monitor stacks a small inherited seccomp filter before starting any
+threads. It keeps `clone3` denied with `ENOSYS`, allowing libc to fall back to
+`clone` under the existing runtime filter. This compensates for gVisor's current
+[OCI action converter](https://github.com/google/gvisor/blob/master/runsc/specutils/seccomp/seccomp.go),
+which discards the configured error number and returns `EPERM`. No syscall is
+newly allowed. Startup fails if the runtime's filter is missing, the architecture
+is outside x86_64/aarch64, or the additional filter cannot be installed. The smoke
+suite verifies the inherited denial in the unprivileged target.
+
 Install the locked scanner dependencies, then run:
 
 ```console

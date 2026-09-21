@@ -2,6 +2,7 @@ node_modules/
 # Older workspace export; the maintained project is at the repository root.
 /agentguard/
 work/
+reports/local-docker-validation/
 reports/*.json
 reports/*.html
 reports/*.sarif

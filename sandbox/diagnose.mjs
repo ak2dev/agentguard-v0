@@ -18,12 +18,21 @@ try {
   await fs.writeFile(path.join(controlDir, 'stdin'), '');
   const args = buildDockerCommand({ name, sourceDir, controlDir, imageId: sandbox.imageId,
     entry: 'unused.py', runtime: 'python', token: randomUUID(), sandboxIsolation: sandbox.sandboxIsolation });
-  const diagnostic = String.raw`import json, os, subprocess, sys
+  const diagnostic = String.raw`import ctypes, json, os, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, '/opt/agentguard')
 import monitor
 print('Trusted observer startup diagnostic', flush=True)
 print('\n'.join(line for line in Path('/proc/self/status').read_text().splitlines() if line.startswith(('Uid:', 'Gid:', 'Cap', 'NoNewPrivs:', 'Seccomp'))), flush=True)
+libc = ctypes.CDLL(None, use_errno=True)
+libc.syscall.restype = ctypes.c_long
+def clone3_errno():
+    ctypes.set_errno(0)
+    libc.syscall(ctypes.c_long(435), ctypes.c_void_p(), ctypes.c_size_t(0))
+    return ctypes.get_errno()
+print(json.dumps({'clone3ErrnoBefore':clone3_errno()}), flush=True)
+monitor.install_clone3_fallback()
+print(json.dumps({'clone3ErrnoAfter':clone3_errno()}), flush=True)
 proof = monitor.BoundedPipe(monitor.PROOF_LIMIT)
 command = monitor.traced_command('probe', '/bin/true', proof.writer, probe=True)
 command[command.index('trace=execve')] = 'trace=all'

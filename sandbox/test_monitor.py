@@ -5,6 +5,8 @@ These tests also run on Windows, where the container-only resource module is
 stubbed. The optional Docker smoke test validates the real runtime separately.
 """
 import contextlib
+import ctypes
+import errno
 import importlib.util
 import io
 import json
@@ -45,7 +47,7 @@ EVENTS = event_bytes({"type": "start"}, {"type": "access", "operation": "read", 
 
 
 class MonitorTests(unittest.TestCase):
-    def invoke(self, trace=TRACE, events=EVENTS, probe_ok=True, timeout=False, proof_ok=True, private_directory=True, runtime="python", discovery=None):
+    def invoke(self, trace=TRACE, events=EVENTS, probe_ok=True, timeout=False, proof_ok=True, private_directory=True, runtime="python", discovery=None, seccomp_ok=True):
         streams = []
 
         class FakePipe:
@@ -88,6 +90,7 @@ class MonitorTests(unittest.TestCase):
             stack.enter_context(patch.object(monitor.os, "getuid", return_value=0, create=True))
             stack.enter_context(patch.object(monitor.os, "geteuid", return_value=0, create=True))
             stack.enter_context(patch.object(monitor.os, "umask"))
+            stack.enter_context(patch.object(monitor, "install_clone3_fallback", side_effect=None if seccomp_ok else OSError("denied")))
             stack.enter_context(patch.object(monitor.os, "unlink"))
             stack.enter_context(patch.dict(os.environ, {"AGENTGUARD_MONITOR_TOKEN": TOKEN}))
             kill = stack.enter_context(patch.object(monitor.os, "killpg", create=True))
@@ -143,6 +146,12 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(record["status"], "failed")
         popen.assert_not_called()
 
+    def test_failed_seccomp_installation_never_starts_target(self):
+        code, record, popen, _, _ = self.invoke(seccomp_ok=False)
+        self.assertEqual(code, 2)
+        self.assertFalse(record["isolation"]["verified"])
+        popen.assert_not_called()
+
     def test_missing_or_truncated_trace_never_succeeds(self):
         for trace in (None, b"", TRACE + b" " * monitor.TRACE_LIMIT):
             with self.subTest(trace_length=None if trace is None else len(trace)):
@@ -182,6 +191,60 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(capture.data, b"abcd")
         self.assertTrue(capture.truncated)
         self.assertTrue(capture.eof)
+
+
+class SeccompCompatibilityTests(unittest.TestCase):
+    def test_filter_denies_clone3_on_supported_abis_without_overriding_other_filters(self):
+        for machine, architecture in (("x86_64", 0xC000003E), ("aarch64", 0xC00000B7)):
+            instructions = []
+
+            def prctl(option, value, address, *_args):
+                if option == 22:
+                    self.assertEqual(value, 2)
+                    program = ctypes.cast(address, ctypes.POINTER(monitor.SockFprog)).contents
+                    instructions.extend((row.code, row.jt, row.jf, row.k) for row in program.filter[:program.len])
+                return 0
+
+            libc = MagicMock()
+            libc.prctl.side_effect = prctl
+            with patch.object(monitor.platform, "machine", return_value=machine), patch("builtins.open", return_value=io.StringIO("Seccomp:\t2\n")), patch.object(monitor.ctypes, "CDLL", return_value=libc):
+                monitor.install_clone3_fallback()
+            self.assertEqual(libc.prctl.call_args_list[0].args, (38, 1, 0, 0, 0))
+
+            # Execute the generated classic BPF instead of asserting its layout.
+            def evaluate(syscall, arch):
+                index, accumulator = 0, 0
+                while index < len(instructions):
+                    code, yes, no, value = instructions[index]
+                    if code == 0x20:
+                        accumulator = {0: syscall, 4: arch}[value]
+                    elif code == 0x15:
+                        index += yes if accumulator == value else no
+                    elif code == 0x06:
+                        return value
+                    else:
+                        self.fail(f"Unexpected BPF instruction: {code}")
+                    index += 1
+                self.fail("Filter did not return an action")
+
+            for syscall in range(1024):
+                self.assertEqual(evaluate(syscall, architecture), (0x50000 | errno.ENOSYS) if syscall == 435 else 0x7FFF0000)
+                self.assertEqual(evaluate(syscall, 0x40000003), 0)
+
+    def test_missing_runtime_filter_and_unknown_architecture_fail_closed(self):
+        for machine, status in (("x86_64", "Seccomp:\t0\n"), ("aarch64", ""), ("unknown", "Seccomp:\t2\n")):
+            with patch.object(monitor.platform, "machine", return_value=machine), patch("builtins.open", return_value=io.StringIO(status)), patch.object(monitor.ctypes, "CDLL") as libc:
+                with self.assertRaises(RuntimeError):
+                    monitor.install_clone3_fallback()
+                libc.assert_not_called()
+
+    def test_failed_native_installation_is_not_silently_accepted(self):
+        for results in ([-1], [0, -1]):
+            libc = MagicMock()
+            libc.prctl.side_effect = results
+            with patch.object(monitor.platform, "machine", return_value="x86_64"), patch("builtins.open", return_value=io.StringIO("Seccomp:\t2\n")), patch.object(monitor.ctypes, "CDLL", return_value=libc):
+                with self.assertRaises(OSError):
+                    monitor.install_clone3_fallback()
 
 
 class PythonHookTests(unittest.TestCase):
