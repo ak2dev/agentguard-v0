@@ -190,9 +190,15 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
     assert.equal(invalid.status, 'failed', JSON.stringify(invalid));
 
     // A child detaches from the initial process group; container removal must still finish cleanup.
-    await fs.writeFile(path.join(root, 'timeout.py'), 'import os, time\nif os.fork() == 0:\n    os.setsid()\ntime.sleep(30)\n');
-    const timeout = await run({ entry: 'timeout.py', runtime: 'python', timeoutSeconds: 1 });
+    await fs.writeFile(path.join(root, 'timeout.py'), 'import os, time\nfrom pathlib import Path\nif os.fork() == 0:\n    os.setsid()\n    Path("/tmp/agentguard-detached-child-ready").touch()\ntime.sleep(30)\n');
+    // Allow tracing and privilege transition to finish on slower gVisor hosts.
+    // The 30-second workload still exceeds this deadline, and its marker proves
+    // the detached child started before the timeout and container cleanup.
+    const timeout = await run({ entry: 'timeout.py', runtime: 'python', timeoutSeconds: 5 });
     assert.equal(timeout.status, 'timeout', JSON.stringify(timeout));
+    assert.equal(timeout.exitCode, 124);
+    assert.equal(timeout.isolation?.verified, true);
+    assert.ok(timeout.observations.some(item => item.type === 'filesystem_write' && item.detail.includes('/tmp/agentguard-detached-child-ready')), JSON.stringify(timeout));
     console.log(`Docker integration checks passed for ${sandbox.imageId}: observer v2 identity separation, zero target capabilities, active kernel seccomp filtering, protected traces/process descriptors/token, Python/Node/shell execution, JSON-RPC with vendored and excluded package dependencies, key-only hooks, observed credential/network attempts, credential detection after 30,000 trace lines, incomplete-hook detection, and verified container removal after detached-child timeout.`);
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 }

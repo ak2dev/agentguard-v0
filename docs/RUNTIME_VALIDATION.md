@@ -1,14 +1,28 @@
 # Runtime observer v2 validation
 
-Current follow-up: gVisor is now required by default and the base image is digest-pinned. The fresh gate failed at Docker connectivity; no current live gVisor result is claimed. Successful runs below describe their historical ordinary-container profile. See [current evidence and explicit VM option](SECURITY_REVIEW_FOLLOWUP.md).
+gVisor is required by default and the base image is digest-pinned. Both isolation
+profiles run in the [GitHub release validation workflow](https://github.com/ak2dev/agentguard/actions/workflows/runtime-validation.yml).
+Use a completed run for the exact commit being deployed; a successful
+disposable-VM job alone does not establish gVisor compatibility. Older runs
+below describe their historical ordinary-container profile.
 
 The September remediation adds `.github/workflows/runtime-validation.yml` as an
 explicit Linux Docker gate. It records image inspection, kernel and Docker
-versions, scanner commit/file digests and smoke output. No successful remote CI
-run has been observed from this workspace. The updated smoke also checks actual
+versions, scanner commit/file digests and smoke output. The updated smoke checks actual
 seccomp state, daemon-confirmed container removal after detached-child timeout,
 and JSON-RPC workloads with vendored and excluded package dependencies. See
 [the remediation record](REVIEW_REMEDIATION.md) for coverage and remaining work.
+
+On 21 September 2026, the full local release gate passed on Docker Desktop
+4.91.0 / Engine 29.8.0, Linux amd64 kernel
+`6.18.33.2-microsoft-standard-WSL2`, using the explicit ordinary-container
+profile for scanner-owned fixtures. There were 498 passing JavaScript tests,
+one Windows symlink skip, and 22 passing Python tests. The rebuilt image
+`sha256:20456d5364f07147d88e6927a27e6c9dcc846b1c3e104ee3d155d9fea6bf2c90`
+passed all twelve smoke fixtures, including MCP discovery and malformed output
+rejection. Docker Desktop on this host has no `runsc` runtime; gVisor is tested
+on the disposable Linux CI runner. Local evidence is retained under
+`reports/local-docker-validation/2026-09-21T15-13-49-095Z/`.
 
 The previous observer and target shared a user identity and writable trace location. Observer v2 creates an explicit identity and file-permission boundary. **The real smoke suite passed on the Windows Docker Desktop / WSL2 Linux amd64 platform recorded below.** The implementation remains experimental; this result does not establish compatibility or isolation on other deployment platforms. Mocked tests alone are not evidence that a host's kernel, seccomp policy or container configuration permits the required tracing.
 
