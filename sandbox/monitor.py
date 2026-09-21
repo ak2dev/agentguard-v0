@@ -146,6 +146,20 @@ def traced_command(runtime, entry, proof_fd, event_fd=-1, probe=False):
             "/opt/agentguard/target_launcher.py", runtime, entry, str(proof_fd), str(event_fd)]
 
 
+def stop_tracer(process):
+    """Reap the trusted tracer; the host must still remove the whole container."""
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except PermissionError:
+        # Without CAP_KILL, group signalling may report EPERM for the target UID
+        # even after signalling the root-owned tracer (notably under gVisor).
+        # Kill only our trusted child directly; never grant broader privilege.
+        process.kill()
+    except ProcessLookupError:
+        pass  # The process group exited between the deadline and the signal.
+    process.wait(timeout=3)
+
+
 def main():
     if len(sys.argv) != 4:
         return 2
@@ -208,8 +222,7 @@ def main():
                 record["status"] = "ok" if record["exitCode"] == 0 else "failed"
             except subprocess.TimeoutExpired:
                 record["status"] = "timeout"
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait(timeout=3)
+                stop_tracer(process)
                 record["exitCode"] = 124
         proof_bytes, proof_truncated = proof.finish()
         captures.remove(proof)
@@ -239,8 +252,7 @@ def main():
     finally:
         if process is not None and process.poll() is None:
             try:
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait(timeout=3)
+                stop_tracer(process)
             except (OSError, subprocess.SubprocessError):
                 pass
         for capture in captures:

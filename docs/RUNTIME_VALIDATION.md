@@ -34,6 +34,13 @@ Root-only trace storage is in an 8 MiB, mode-0700 `/run/agentguard` tmpfs. Targe
 
 The launcher closes unexpected inherited file descriptors, so a root-opened trace descriptor cannot accidentally pass into target code. A dedicated proof pipe is closed before target exec. The framing token is placed only in the root monitor's environment, absent from monitor command-line arguments and the target environment. Target stdout and stderr remain discarded. UID separation protects root process environment, file descriptors and signal permissions under the normal Linux permission model; these properties must pass the integration assertions below.
 
+At the deadline the monitor stops its trusted tracer. If signalling the mixed
+UID process group reports a permission error, it kills and reaps the tracer
+directly without adding `CAP_KILL`. Host-side Docker container removal remains
+mandatory for all descendants, including children that detached into a new
+session. The smoke fixture requires proof that such a child started, a timeout
+result with verified target isolation, and daemon-confirmed container removal.
+
 Python hook events are distinct from the protected syscall trace. A root-owned pipe receiver prevents rewriting prior collected bytes, but the writing interpreter is untrusted and can forge events or bypass hooks. The report retains `environmentTrust: "target-instrumented"`. A valid hook completion record proves protocol completion only. Native environment reads, child interpreters and other memory-only behavior remain outside coverage.
 
 ## Required real integration run

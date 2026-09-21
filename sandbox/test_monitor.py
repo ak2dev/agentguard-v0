@@ -47,7 +47,7 @@ EVENTS = event_bytes({"type": "start"}, {"type": "access", "operation": "read", 
 
 
 class MonitorTests(unittest.TestCase):
-    def invoke(self, trace=TRACE, events=EVENTS, probe_ok=True, timeout=False, proof_ok=True, private_directory=True, runtime="python", discovery=None, seccomp_ok=True):
+    def invoke(self, trace=TRACE, events=EVENTS, probe_ok=True, timeout=False, proof_ok=True, private_directory=True, runtime="python", discovery=None, seccomp_ok=True, group_signal_error=None, tracer_signal_error=None):
         streams = []
 
         class FakePipe:
@@ -81,6 +81,7 @@ class MonitorTests(unittest.TestCase):
         child = MagicMock(pid=4242)
         child.wait.side_effect = [subprocess.TimeoutExpired("strace", 1), 0] if timeout else None
         child.wait.return_value = 0
+        child.kill.side_effect = tracer_signal_error
         child.poll.return_value = 0
         captured = io.StringIO()
         with contextlib.ExitStack() as stack:
@@ -93,7 +94,7 @@ class MonitorTests(unittest.TestCase):
             stack.enter_context(patch.object(monitor, "install_clone3_fallback", side_effect=None if seccomp_ok else OSError("denied")))
             stack.enter_context(patch.object(monitor.os, "unlink"))
             stack.enter_context(patch.dict(os.environ, {"AGENTGUARD_MONITOR_TOKEN": TOKEN}))
-            kill = stack.enter_context(patch.object(monitor.os, "killpg", create=True))
+            kill = stack.enter_context(patch.object(monitor.os, "killpg", side_effect=group_signal_error, create=True))
             stack.enter_context(patch.object(monitor.signal, "SIGKILL", 9, create=True))
             stack.enter_context(patch.object(monitor.resource, "setrlimit"))
             stack.enter_context(patch.object(monitor.subprocess, "run", return_value=types.SimpleNamespace(returncode=0 if probe_ok else 1)))
@@ -173,6 +174,31 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(record["status"], "timeout")
         self.assertEqual(record["exitCode"], 124)
         kill.assert_called_once()
+
+    def test_mixed_uid_signal_denial_reaps_tracer_and_preserves_timeout_evidence(self):
+        code, record, popen, kill, _ = self.invoke(timeout=True, group_signal_error=PermissionError(errno.EPERM, "denied"))
+        self.assertEqual(code, 2)
+        self.assertEqual(record["status"], "timeout")
+        self.assertEqual(record["exitCode"], 124)
+        self.assertTrue(record["isolation"]["verified"])
+        self.assertEqual(record["trace"], TRACE.decode())
+        kill.assert_called_once()
+        popen.return_value.kill.assert_called_once()
+        popen.return_value.wait.assert_called_with(timeout=3)
+
+    def test_unrecoverable_tracer_signal_denial_still_fails_closed(self):
+        code, record, popen, _, _ = self.invoke(timeout=True, group_signal_error=PermissionError(errno.EPERM, "denied"), tracer_signal_error=PermissionError(errno.EPERM, "denied"))
+        self.assertEqual(code, 2)
+        self.assertEqual(record["status"], "failed")
+        self.assertFalse(record["isolation"]["verified"])
+        popen.return_value.kill.assert_called_once()
+
+    def test_exited_process_group_is_reaped_without_signalling_unrelated_processes(self):
+        code, record, popen, _, _ = self.invoke(timeout=True, group_signal_error=ProcessLookupError(errno.ESRCH, "gone"))
+        self.assertEqual(code, 2)
+        self.assertEqual(record["status"], "timeout")
+        popen.return_value.kill.assert_not_called()
+        popen.return_value.wait.assert_called_with(timeout=3)
 
     def test_missing_isolation_proof_or_public_observer_directory_never_starts_target(self):
         for options in ({"proof_ok": False}, {"private_directory": False}):
