@@ -1,0 +1,82 @@
+{
+  "snapshot_id": "67d003bdab6cbae6754942708fa2df096fa01b873e82784cb3f754179b55941b",
+  "manifest": {
+    "counts": {
+      "PyPI": {
+        "records": 25711,
+        "withdrawn": 578
+      },
+      "cisa-kev": {
+        "catalog_version": "2026.09.24",
+        "date_released": "2026-09-24T19:00:55.0481Z",
+        "records": 1723
+      },
+      "npm": {
+        "records": 229387,
+        "withdrawn": 684
+      }
+    },
+    "database_sha256": "b1e5fee6820634eb7766a013d19872c43a7ae6a3766d575847bce1bf6df6d2fc",
+    "ecosystems": [
+      "npm",
+      "PyPI"
+    ],
+    "fetched_at": "2026-09-24T19:47:10.335863+00:00",
+    "license_notice": "OSV aggregates sources under their respective licenses, including CC-BY 4.0; CISA KEV is CC0. See docs/THREAT_DATABASE.md.",
+    "schema_version": 1,
+    "sources": {
+      "PyPI": {
+        "bytes": 34621459,
+        "etag": "\"b2c0d9f5ea6e430114414ba551323eed\"",
+        "last_modified": "Thu, 24 Sep 2026 19:19:48 GMT",
+        "sha256": "f2bef495b08e0d169ae2a3c9e15a5857243764787e33a297895f87c352bc6655",
+        "url": "https://storage.googleapis.com/osv-vulnerabilities/PyPI/all.zip"
+      },
+      "cisa-kev": {
+        "bytes": 1747749,
+        "etag": "\"1aab25-65c3f38275608\"",
+        "last_modified": "Thu, 24 Sep 2026 19:00:55 GMT",
+        "sha256": "39099ffcf82c3f183fa6f7326900a6d82731517b2edb5cecde06dee6e04289d1",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      "npm": {
+        "bytes": 216579140,
+        "etag": "\"f26beaa2851ecdaf8264db210d8e2f60\"",
+        "last_modified": "Thu, 24 Sep 2026 19:21:24 GMT",
+        "sha256": "0a7b02650fbec671a56ac8f02d9fc09407ba6171942995a5f2348586348f384a",
+        "url": "https://storage.googleapis.com/osv-vulnerabilities/npm/all.zip"
+      }
+    }
+  },
+  "verification": [
+    {
+      "name": "known-vulnerable",
+      "scan_id": "c61a1e03-307e-4ae2-ada6-29ec2ef02e34",
+      "status": "partial",
+      "packages_checked": 2,
+      "findings": 15,
+      "limitations": [
+        "An advisory range could not be evaluated; GIT/custom ranges and malformed versions are not assumed safe.",
+        "Only npm and PyPI exact locked versions are matched. No source or package inventory is transmitted.",
+        "Unknown or unpublished threats and non-package agent behavior require the other analyzers. Advisory matches do not prove runtime exploitation.",
+        "CISA KEV increases priority only after an exact OSV package/version and CVE alias match; absence from KEV does not mean unexploitable.",
+        "Missing severity labels use medium review priority, not an invented CVSS score."
+      ]
+    },
+    {
+      "name": "agentguard-dependencies",
+      "scan_id": "3eb0d9a3-f609-4058-8c4a-0e3594ef0fd1",
+      "status": "partial",
+      "packages_checked": 140,
+      "findings": 0,
+      "limitations": [
+        "Dependency inventory is incomplete; unpinned, unsupported or omitted dependencies were not fully checked.",
+        "An advisory range could not be evaluated; GIT/custom ranges and malformed versions are not assumed safe.",
+        "Only npm and PyPI exact locked versions are matched. No source or package inventory is transmitted.",
+        "Unknown or unpublished threats and non-package agent behavior require the other analyzers. Advisory matches do not prove runtime exploitation.",
+        "CISA KEV increases priority only after an exact OSV package/version and CVE alias match; absence from KEV does not mean unexploitable.",
+        "Missing severity labels use medium review priority, not an invented CVSS score."
+      ]
+    }
+  ]
+}

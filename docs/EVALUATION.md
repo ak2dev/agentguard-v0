@@ -1,5 +1,37 @@
 # Evaluation and reproducibility
 
+## Document-body regressions
+
+`dataset/document-body-v1` is a separate 44-case corpus whose only scanned file
+is an actual `SKILL.md` or `README.md`. It includes 28 suspicious instruction
+cases across credential access, environment access, execution, wrappers,
+override/concealment paraphrases and defense-scope boundaries, plus 16 benign
+controls. File hashes and rule-specific expectations were frozen before changing
+the document analyzer. The original 200-fixture generator and labels remain
+unchanged; its benign SKILL.md boilerplate does not measure this behavior.
+
+Run `npm run evaluate:documents -- --out work/document-body.json`.
+The [preserved baseline](../dataset/document-body-v1/baseline.json) reports
+**15/44 case passes, 0/28 positive detections (100% miss rate), one false positive
+among 16 controls, and no incomplete scans**. After the change: **44/44 case
+passes, 28/28 detections, zero false positives, seven incomplete execution
+assessments**. Source/manifest fingerprints, exact matched rules, categories,
+scores, completeness and per-family counts are retained by the runner.
+
+Positive cases require every labelled rule in the correct document, regardless
+of score. Negative controls require zero findings. All requested positives stay
+in the miss-rate denominator, including failed and incomplete scans. Detection
+in an incomplete scan does not count as completed assessment: the separate
+`incomplete` and `errors` counts remain visible. The runner rejects changed
+fixture bytes and duplicate or escaping paths; it never runs payloads or makes
+network requests. Every URL uses `.invalid`.
+
+These are developer-authored regression cases with correlated technique
+families, **not an independent holdout, representative benign corpus, or a
+measurement of semantic understanding**. There is deliberately no cosmetic
+train/test split. Documentation still receives narrower rule coverage than
+parsed code; unknown wording can evade these bounded checks.
+
 ## Prompt-transfer phrasing regressions
 
 `dataset/prompt-phrasing-v1` measures the `PROMPT_EXFILTRATION` rule directly on

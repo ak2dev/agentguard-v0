@@ -1,5 +1,16 @@
 # AgentGuard
 
+**Core application:** The repository now also includes a Python/FastAPI shared
+core, React dashboard, durable static and sandbox job queues, immutable scan
+history, policies, approvals, and a separate OPA-backed runtime gateway.
+[Run the application and review its architecture, integrations and deployment limits](docs/CORE_APPLICATION.md).
+The existing Node CLI and local scanner below remain available.
+
+**Offline threat database:** Core scans now use a versioned OSV npm/PyPI snapshot
+with CISA exploited-vulnerability enrichment. Run **Update Threat Database.cmd**
+to refresh, then **Start AgentGuard Core.cmd** to open the dashboard.
+[Sources, verified snapshot, matching scope and refresh instructions](docs/THREAT_DATABASE.md).
+
 **New ecosystem capabilities:** Combine external scanner reports, inspect skills,
 MCP tools, source and locked packages in one explainable graph, compare risk across
 versions, review least privilege and potential cross-skill interactions, and run
@@ -8,12 +19,25 @@ bounded MCP discovery inside the restricted sandbox.
 
 **A research prototype for static security screening of AI agent skills and MCP servers, with optional experimental Docker runtime analysis.**
 
+**SKILL.md coverage is limited:** Document bodies receive materially narrower
+analysis than parsed JavaScript/TypeScript or Python source. They now receive
+credential-path, credential-environment, bulk-environment and execution-indicator
+checks as well as prompt-wording checks, including text inside comments and code
+fences. These remain bounded patterns, not semantic interpretation of prose or
+data-flow analysis of embedded code. Unfamiliar paraphrases and indirect
+references can still pass unmatched. Every report with documents explicitly
+shows the checks applied and the analyses not performed, even with zero findings.
+Recognized dynamic, encoded or remote execution instructions make coverage
+incomplete. [Document scope and regression results](docs/STATIC_HARDENING.md#document-body-instructions).
+
 **No clean bill of health:** A zero score with completed supported checks means
 **No known patterns matched**. Incomplete assessments below 30 points are
 **Unassessed**. Neither state rules out dynamic code, unfamiliar prompt wording,
 uninspected dependencies or compiled behavior. The current runtime defaults to
-gVisor and refuses execution when it is unavailable. Historical Docker smoke
-results do not validate this new default. [Current changes, tests and limits](docs/SECURITY_REVIEW_FOLLOWUP.md).
+gVisor and refuses execution when it is unavailable. Both gVisor and disposable-VM
+profiles passed real Linux CI validation for commit `f8d2b93`; this does not
+establish isolation on every deployment host. [Runtime evidence](docs/RUNTIME_VALIDATION.md#latest-verified-ci-run)
+and [current changes, tests and limits](docs/SECURITY_REVIEW_FOLLOWUP.md).
 
 AI Review is optional and advisory. Malicious source can still influence either
 model pass; exact quotes and structured output do not solve prompt injection.
@@ -29,6 +53,7 @@ wording probes. These examples were developed with the fixes, not held out.
 | Evaluation | Current observation | What it establishes |
 | --- | --- | --- |
 | Review probes | 21/21 expected rules; four additional abstention cases; 6/6 benign controls; 15 partial scans overall | Regression behavior only; [case results](reports/security-probes.json) |
+| Document-body regressions | 28/28 required-rule detections, 16/16 benign controls; 7 incomplete execution assessments | Before this fix: 0/28 detections, one false positive. Authored regressions, not semantic accuracy or a holdout; [method and baseline](dataset/document-body-v1/README.md) |
 | Synthetic screening | 190/200 completed: 90 TP, 100 TN; 10 incomplete | Correlated, developer-authored template checks; [results](reports/security-screening.json) |
 | Historical cross-tool benchmark | 48/48 completed; 30 TP, 18 TN | Its narrow cross-tool criterion only; same-tool regressions are measured above; [results](reports/security-composition.json) |
 | Published advisory snapshots | 1/4 known issues detected; all 6 scans partial across 3 projects | Important misses remain; completed-case accuracy is undefined; [results](reports/security-real-world.json) |
@@ -36,6 +61,11 @@ wording probes. These examples were developed with the fixes, not held out.
 Run `npm run evaluate:probes` to reproduce the review suite. No model, sample
 execution or outbound data transfer is used. There is no new independent
 holdout, and score weights remain uncalibrated.
+
+Run `npm run evaluate:documents -- --out work/document-body.json` for the
+separate SKILL.md/README.md corpus. Its expected rule IDs prevent an unrelated
+prompt or aggregate score from satisfying a credential/execution test; incomplete
+cases remain in the detection denominator.
 
 The September review fixes cover executable discovery, cross-file secret redaction,
 runtime parser completeness, required dependency edges, literal reflection and
@@ -196,7 +226,7 @@ The runner separates the trusted observer from the target identity. Target execu
 
 The selected Python entry has best-effort hooks for `os.environ` / `os.getenv` access that record key names, never values. Native access, bypassed hooks, child interpreters, and Node/shell environment reads are not covered. These hooks are not a tamper-resistant security boundary. The supplied image uses Node 22; pin reviewed image digests for reproducible deployments.
 
-**A fresh build and real Docker smoke suite passed locally on 13 September 2026** with Docker Desktop 4.90.0 and Engine 29.7.2 using a Linux amd64 WSL2 backend. It verified the asserted isolation controls, runtime observations, credential detection after 30,000 trace lines, and cleanup. The JSON-RPC workload with a vendored helper completed; the workload requiring excluded `node_modules` failed as expected. See the [smoke output](reports/review-fixes/runtime-20260913/smoke.txt) and [runtime validation record](docs/RUNTIME_VALIDATION.md). Remote CI and other platform combinations remain unverified. Read [sandbox details](sandbox/README.md) for monitoring gaps and image setup.
+**Both gVisor and disposable-VM release gates passed on Linux CI on 22 September 2026 (UTC)** for commit `f8d2b937fcf359822486c7b955c1db4a41c6ef43`. Each job passed 499 JavaScript tests, 25 Python tests, a fresh image build and all 12 real smoke cases, including asserted isolation controls, MCP discovery, credential detection after 30,000 trace lines and container cleanup. The runners used Ubuntu 24.04 x86_64 with Docker Engine 28.0.4. See the [completed CI run](https://github.com/ak2dev/agentguard/actions/runs/35778937798) and [runtime validation record](docs/RUNTIME_VALIDATION.md#latest-verified-ci-run) for image identities and limits. Local Docker Desktop was reachable but lacked gVisor, so its default smoke invocation refused execution. Other platform combinations still need validation. Read [sandbox details](sandbox/README.md) for monitoring gaps and image setup.
 
 Rebuild older sandbox images: observer v2 deliberately rejects the v1 compatibility
 label. The explicit smoke command fails when Docker or an assertion is unavailable;

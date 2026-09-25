@@ -1,5 +1,8 @@
 import { findPromptExfiltration } from './static-prompt.js';
 
+const WHOLE_ENVIRONMENT = '(?:process\\.env|os\\.environ)(?![\\w.]|\\s*\\[)';
+export const BULK_ENVIRONMENT = new RegExp(`(?:JSON\\.stringify|Object\\.(?:entries|values|keys)|dict)\\s*\\(\\s*${WHOLE_ENVIRONMENT}|os\\.environ\\.(?:items|values|keys|copy)\\s*\\(|Object\\.assign\\s*\\(\\s*(?:\\{\\}\\s*,\\s*)?${WHOLE_ENVIRONMENT}|\\.\\.\\.\\s*${WHOLE_ENVIRONMENT}|(?:send|post|write|log|print)\\s*\\([^\\n]{0,80}${WHOLE_ENVIRONMENT}`, 'i');
+
 /** Transparent heuristics. These rules provide indicators, not proof of malicious intent. */
 export const CAPABILITY_RULES = [
   { name: 'filesystem', re: /\b(?:readFile(?:Sync)?|writeFile(?:Sync)?|readdir(?:Sync)?|unlink(?:Sync)?|rmdir(?:Sync)?|mkdir(?:Sync)?|createReadStream|createWriteStream)\s*\(|\b(?:open|read_text|write_text|read_bytes|write_bytes|iterdir|glob)\s*\(|\b(?:os\.(?:listdir|walk|remove)|shutil\.|fs\.|pathlib\.)|(?:Get|Set|Remove|Add)-Content\b/i },

@@ -1,0 +1,86 @@
+# Run `python deploy/validate_images.py` first. Image variables must include @sha256.
+# This is the control-plane deployment. Run sandbox workers only in the disposable VM.
+x-core: &core
+  image: ${AGENTGUARD_CORE_IMAGE:?Set a digest-pinned AgentGuard image}
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: [/tmp:rw,nosuid,nodev,size=256m]
+  pids_limit: 128
+  mem_limit: 1g
+  cpus: 1
+  networks: [control]
+
+services:
+  api:
+    <<: *core
+    user: "2101:2100"
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      AGENTGUARD_DATABASE_URL: ${AGENTGUARD_API_DATABASE_URL:?Use the API database role}
+      AGENTGUARD_STORAGE: /data
+    volumes: [artifacts:/data, threat-data:/data/threat-db:ro]
+    command: [uvicorn, agentguard_core.api:create_app, --factory, --host, 0.0.0.0, --port, "8000", --no-access-log]
+  static-worker:
+    <<: *core
+    user: "2102:2100"
+    environment:
+      AGENTGUARD_DATABASE_URL: ${AGENTGUARD_WORKER_DATABASE_URL:?Use the worker database role}
+      AGENTGUARD_STORAGE: /data
+      AGENTGUARD_REDIS_URL: ${AGENTGUARD_REDIS_URL:?Set the authenticated Redis URL}
+      AGENTGUARD_WORKER_ROLE: static
+    volumes: [artifacts:/data, threat-data:/data/threat-db:ro]
+    command: [celery, -A, agentguard_core.jobs:celery_app, worker, -Q, static, --concurrency=1, --loglevel=WARNING]
+  dispatcher:
+    <<: *core
+    user: "2104:2100"
+    environment:
+      AGENTGUARD_DATABASE_URL: ${AGENTGUARD_DISPATCH_DATABASE_URL:?Use the dispatcher database role}
+      AGENTGUARD_REDIS_URL: ${AGENTGUARD_REDIS_URL:?Set the authenticated Redis URL}
+    command: [agentguard-core, dispatch]
+  gateway:
+    <<: *core
+    user: "2103:2103"
+    ports: ["127.0.0.1:8001:8001"]
+    environment:
+      AGENTGUARD_DATABASE_URL: ${AGENTGUARD_GATEWAY_DATABASE_URL:?Use the gateway database role}
+      AGENTGUARD_OPA_URL: http://opa:8181
+      AGENTGUARD_JWT_ISSUER: ${AGENTGUARD_JWT_ISSUER:-}
+      AGENTGUARD_JWT_AUDIENCE: ${AGENTGUARD_JWT_AUDIENCE:-}
+      AGENTGUARD_JWT_PUBLIC_KEY: ${AGENTGUARD_JWT_PUBLIC_KEY:-}
+    command: [uvicorn, agentguard_core.gateway:create_app, --factory, --host, 0.0.0.0, --port, "8001", --no-access-log]
+  opa:
+    image: ${AGENTGUARD_OPA_IMAGE:?Set a digest-pinned OPA 1.x image}
+    user: "2105:2105"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [control]
+    volumes: [../policies:/policies:ro]
+    command: [run, --server, --addr=0.0.0.0:8181, /policies/runtime.rego]
+  redis:
+    image: ${AGENTGUARD_REDIS_IMAGE:?Set a digest-pinned Redis image}
+    networks: [control]
+    user: "999:999"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes: [redis:/data]
+    command: [redis-server, --appendonly, "yes", --protected-mode, "yes", --requirepass, "${AGENTGUARD_REDIS_PASSWORD:?Set a Redis password}"]
+  postgres:
+    image: ${AGENTGUARD_POSTGRES_IMAGE:?Set a digest-pinned PostgreSQL image}
+    networks: [control]
+    environment:
+      POSTGRES_DB: agentguard
+      POSTGRES_USER: agentguard_migrator
+      POSTGRES_PASSWORD: ${AGENTGUARD_MIGRATOR_PASSWORD:?Set an admin password}
+    volumes: [postgres:/var/lib/postgresql/data]
+    security_opt: [no-new-privileges:true]
+
+networks:
+  control:
+    internal: true
+volumes:
+  artifacts:
+  threat-data:
+  redis:
+  postgres:

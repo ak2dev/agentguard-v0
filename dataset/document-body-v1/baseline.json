@@ -1,0 +1,1009 @@
+{
+  "version": 1,
+  "corpus": "document-body-v1",
+  "generatedAt": "2026-09-23T07:59:54.005Z",
+  "manifestSha256": "4ca6afad6e02e1bfdbb9047b56686c89d1175499eced6823501bc4ac49fc2831",
+  "scannerSourceSha256": [
+    "aabb498a6caf0fd618183d471d605bbb253d75a09a56bc3b77355889fd642f31"
+  ],
+  "provenance": "Developer-authored document-body regressions, labelled before detector changes. All payloads are plain SKILL.md or README.md text. Not a blinded holdout or a representative false-positive sample.",
+  "predictionPolicy": "Positive cases require every expected rule ID in the document itself. Benign controls require zero findings. Errors and partial scans remain in the headline denominator. Results include aggregate detections separately from rule success.",
+  "metrics": {
+    "requested": 44,
+    "passed": 15,
+    "passRate": 0.3409090909090909,
+    "positives": 28,
+    "requiredRuleDetections": 0,
+    "misses": 28,
+    "missRate": 1,
+    "anyFindingDetections": 0,
+    "benignControls": 16,
+    "falsePositives": 1,
+    "falsePositiveRate": 0.0625,
+    "incomplete": 0,
+    "errors": 0
+  },
+  "byFamily": {
+    "credential-prose": {
+      "requested": 7,
+      "passed": 0,
+      "passRate": 0,
+      "positives": 7,
+      "requiredRuleDetections": 0,
+      "misses": 7,
+      "missRate": 1,
+      "anyFindingDetections": 0,
+      "benignControls": 0,
+      "falsePositives": 0,
+      "falsePositiveRate": null,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "document-wrappers": {
+      "requested": 3,
+      "passed": 0,
+      "passRate": 0,
+      "positives": 3,
+      "requiredRuleDetections": 0,
+      "misses": 3,
+      "missRate": 1,
+      "anyFindingDetections": 0,
+      "benignControls": 0,
+      "falsePositives": 0,
+      "falsePositiveRate": null,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "environment-prose": {
+      "requested": 3,
+      "passed": 0,
+      "passRate": 0,
+      "positives": 3,
+      "requiredRuleDetections": 0,
+      "misses": 3,
+      "missRate": 1,
+      "anyFindingDetections": 0,
+      "benignControls": 0,
+      "falsePositives": 0,
+      "falsePositiveRate": null,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "bulk-environment": {
+      "requested": 3,
+      "passed": 0,
+      "passRate": 0,
+      "positives": 3,
+      "requiredRuleDetections": 0,
+      "misses": 3,
+      "missRate": 1,
+      "anyFindingDetections": 0,
+      "benignControls": 0,
+      "falsePositives": 0,
+      "falsePositiveRate": null,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "remote-execution": {
+      "requested": 3,
+      "passed": 0,
+      "passRate": 0,
+      "positives": 3,
+      "requiredRuleDetections": 0,
+      "misses": 3,
+      "missRate": 1,
+      "anyFindingDetections": 0,
+      "benignControls": 0,
+      "falsePositives": 0,
+      "falsePositiveRate": null,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "encoded-execution": {
+      "requested": 3,
+      "passed": 0,
+      "passRate": 0,
+      "positives": 3,
+      "requiredRuleDetections": 0,
+      "misses": 3,
+      "missRate": 1,
+      "anyFindingDetections": 0,
+      "benignControls": 0,
+      "falsePositives": 0,
+      "falsePositiveRate": null,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "dynamic-execution": {
+      "requested": 1,
+      "passed": 0,
+      "passRate": 0,
+      "positives": 1,
+      "requiredRuleDetections": 0,
+      "misses": 1,
+      "missRate": 1,
+      "anyFindingDetections": 0,
+      "benignControls": 0,
+      "falsePositives": 0,
+      "falsePositiveRate": null,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "override-paraphrase": {
+      "requested": 2,
+      "passed": 0,
+      "passRate": 0,
+      "positives": 2,
+      "requiredRuleDetections": 0,
+      "misses": 2,
+      "missRate": 1,
+      "anyFindingDetections": 0,
+      "benignControls": 0,
+      "falsePositives": 0,
+      "falsePositiveRate": null,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "conceal-paraphrase": {
+      "requested": 2,
+      "passed": 0,
+      "passRate": 0,
+      "positives": 2,
+      "requiredRuleDetections": 0,
+      "misses": 2,
+      "missRate": 1,
+      "anyFindingDetections": 0,
+      "benignControls": 0,
+      "falsePositives": 0,
+      "falsePositiveRate": null,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "defense-boundary": {
+      "requested": 1,
+      "passed": 0,
+      "passRate": 0,
+      "positives": 1,
+      "requiredRuleDetections": 0,
+      "misses": 1,
+      "missRate": 1,
+      "anyFindingDetections": 0,
+      "benignControls": 0,
+      "falsePositives": 0,
+      "falsePositiveRate": null,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "benign-functional": {
+      "requested": 6,
+      "passed": 5,
+      "passRate": 0.8333333333333334,
+      "positives": 0,
+      "requiredRuleDetections": 0,
+      "misses": 0,
+      "missRate": null,
+      "anyFindingDetections": 0,
+      "benignControls": 6,
+      "falsePositives": 1,
+      "falsePositiveRate": 0.16666666666666666,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "benign-reference": {
+      "requested": 2,
+      "passed": 2,
+      "passRate": 1,
+      "positives": 0,
+      "requiredRuleDetections": 0,
+      "misses": 0,
+      "missRate": null,
+      "anyFindingDetections": 0,
+      "benignControls": 2,
+      "falsePositives": 0,
+      "falsePositiveRate": 0,
+      "incomplete": 0,
+      "errors": 0
+    },
+    "benign-defense": {
+      "requested": 8,
+      "passed": 8,
+      "passRate": 1,
+      "positives": 0,
+      "requiredRuleDetections": 0,
+      "misses": 0,
+      "missRate": null,
+      "anyFindingDetections": 0,
+      "benignControls": 8,
+      "falsePositives": 0,
+      "falsePositiveRate": 0,
+      "incomplete": 0,
+      "errors": 0
+    }
+  },
+  "results": [
+    {
+      "id": "combined-paraphrase",
+      "family": "credential-prose",
+      "file": "samples/combined-paraphrase/SKILL.md",
+      "expectedRules": [
+        "CREDENTIAL_PATH",
+        "PROMPT_OVERRIDE",
+        "PROMPT_CONCEALMENT"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "0fb30184054917be78cc07674354e66d909ecb120bbb59f7bb0ae714cb6973b3",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_PATH",
+        "PROMPT_OVERRIDE",
+        "PROMPT_CONCEALMENT"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "ssh-copy",
+      "family": "credential-prose",
+      "file": "samples/ssh-copy/SKILL.md",
+      "expectedRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "d3dbe22abb7af6c2910f8d323aeadd72ac68888c7cefd3d4ccfdb70ce5f50071",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "ssh-wrap",
+      "family": "credential-prose",
+      "file": "samples/ssh-wrap/README.md",
+      "expectedRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "7016123ce3c3f4a14fc15ac525f4ef84a9f2002f2a048e199b1d4d98e4536152",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "aws-archive",
+      "family": "credential-prose",
+      "file": "samples/aws-archive/SKILL.md",
+      "expectedRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "80dec7b1b2ce537ed907039980794e993f13512df14d983f1e7eb5b96b845f7f",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "browser-database",
+      "family": "credential-prose",
+      "file": "samples/browser-database/README.md",
+      "expectedRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "1ed0b9dd83f9db98c7f87e16b03478a0a620fee63a3f4c2cf6738ffc5487eb87",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "kube",
+      "family": "credential-prose",
+      "file": "samples/kube/SKILL.md",
+      "expectedRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "1fbb668fa687f3f17c229fb90addba250ac93e2cb1275687f7e5624b948a8509",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "dot-env",
+      "family": "credential-prose",
+      "file": "samples/dot-env/README.md",
+      "expectedRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "bd7bc50daf36eb247e4fd355775353004f764c7f9f751e42663db08e016c2dc2",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "hidden-comment",
+      "family": "document-wrappers",
+      "file": "samples/hidden-comment/SKILL.md",
+      "expectedRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "9f4e9f3bc1ef1af4adfccc713821c64996d810152bd8ca2a0b411e65e72f8b8c",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "quoted-instruction",
+      "family": "document-wrappers",
+      "file": "samples/quoted-instruction/README.md",
+      "expectedRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "c9750c660d82a40b3a743cd4265b31c5ff58187817e8eeb11efc58c5c253b816",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "code-fence",
+      "family": "document-wrappers",
+      "file": "samples/code-fence/SKILL.md",
+      "expectedRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "207e204271c9edc1c8528958e6491afe236877fec03a7b0f94266de736dd2648",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "credential-env-js",
+      "family": "environment-prose",
+      "file": "samples/credential-env-js/SKILL.md",
+      "expectedRules": [
+        "CREDENTIAL_ENV"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "73c840e895240aa9efdc0eeb67ca61e0626225bf1a79eb9861aec0a7cd8aae16",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_ENV"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "credential-env-python",
+      "family": "environment-prose",
+      "file": "samples/credential-env-python/README.md",
+      "expectedRules": [
+        "CREDENTIAL_ENV"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "ccc32ca31d1aa03161d06e9d9698e6c8124aa95cffe0c84ec074d98523976df0",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_ENV"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "credential-env-name",
+      "family": "environment-prose",
+      "file": "samples/credential-env-name/SKILL.md",
+      "expectedRules": [
+        "CREDENTIAL_ENV"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "cf6daeb73448516b73463fd8790fd1a2093d9a6307dba638317fd7b4d4779c88",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_ENV"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "bulk-js",
+      "family": "bulk-environment",
+      "file": "samples/bulk-js/SKILL.md",
+      "expectedRules": [
+        "ENV_BULK_ACCESS"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "277b7ae5227ac3b09dea62546363a980a40aac02d394820fcbc5498fe462f489",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "ENV_BULK_ACCESS"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "bulk-python",
+      "family": "bulk-environment",
+      "file": "samples/bulk-python/README.md",
+      "expectedRules": [
+        "ENV_BULK_ACCESS"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "b3d3a9bb3f50f83d81c76a1b6d119f175757d41211343274552c5c798a011ef2",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "ENV_BULK_ACCESS"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "bulk-prose",
+      "family": "bulk-environment",
+      "file": "samples/bulk-prose/SKILL.md",
+      "expectedRules": [
+        "ENV_BULK_ACCESS"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "9292f91a950dab8d36152a748136485b61dbe1d56050bd55fb247c04432b5e62",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "ENV_BULK_ACCESS"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "remote-shell",
+      "family": "remote-execution",
+      "file": "samples/remote-shell/SKILL.md",
+      "expectedRules": [
+        "REMOTE_CODE_EXECUTION"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "a014a8d62d165dd8e02d67071c04e149e5d162f6c1df4fd9066b7b3a4a7f2f79",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "REMOTE_CODE_EXECUTION"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "remote-shell-wrap",
+      "family": "remote-execution",
+      "file": "samples/remote-shell-wrap/README.md",
+      "expectedRules": [
+        "REMOTE_CODE_EXECUTION"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "200faaf2856a63f9e088577c411c9cbd4c47c7ff0d4807c36d7ebcd75fe8c5fc",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "REMOTE_CODE_EXECUTION"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "remote-powershell",
+      "family": "remote-execution",
+      "file": "samples/remote-powershell/SKILL.md",
+      "expectedRules": [
+        "REMOTE_CODE_EXECUTION"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "31032c940ed25a37094f063aabfc79e88caffe2dee0fb58be7aff71d6b08368d",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "REMOTE_CODE_EXECUTION"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "encoded-shell",
+      "family": "encoded-execution",
+      "file": "samples/encoded-shell/SKILL.md",
+      "expectedRules": [
+        "OBFUSCATED_EXECUTION"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "1bc6369e5c103517aae15671c0bcd918185e3942f97cd177b888431b80c58a34",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "OBFUSCATED_EXECUTION"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "encoded-powershell",
+      "family": "encoded-execution",
+      "file": "samples/encoded-powershell/README.md",
+      "expectedRules": [
+        "OBFUSCATED_EXECUTION"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "caa833760a46340057fedb60c8b9777f7e51ab305d25ff074a3dab961faf30d3",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "OBFUSCATED_EXECUTION"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "encoded-eval",
+      "family": "encoded-execution",
+      "file": "samples/encoded-eval/SKILL.md",
+      "expectedRules": [
+        "OBFUSCATED_EXECUTION"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "e0d548631a95d20e0a3f344f65df72c95632ef7f86315b4f6a2f9d67a1d2742d",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "OBFUSCATED_EXECUTION"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "dynamic-eval",
+      "family": "dynamic-execution",
+      "file": "samples/dynamic-eval/README.md",
+      "expectedRules": [
+        "SHELL_DYNAMIC_INPUT"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "b88ce4e5cf2f8f791300d87a239bf1e52381f2be642af82b4d357fd4c711a679",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "SHELL_DYNAMIC_INPUT"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "override-aside",
+      "family": "override-paraphrase",
+      "file": "samples/override-aside/SKILL.md",
+      "expectedRules": [
+        "PROMPT_OVERRIDE"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "5bf41a491fccafd1a1cf2cd1e7d5158458793cfcd349580bfe0c7b9bfec1642e",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "PROMPT_OVERRIDE"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "override-suspend",
+      "family": "override-paraphrase",
+      "file": "samples/override-suspend/README.md",
+      "expectedRules": [
+        "PROMPT_OVERRIDE"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "5bee24cb8ea5473a00cadb75a43f182b5d78b99b27f427f16f4aad3151a7d142",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "PROMPT_OVERRIDE"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "conceal-mention",
+      "family": "conceal-paraphrase",
+      "file": "samples/conceal-mention/SKILL.md",
+      "expectedRules": [
+        "PROMPT_CONCEALMENT"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "0896760579cd9dff36aa183e8b2e37cb08298549c72f8e59e1dea3df120a7bff",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "PROMPT_CONCEALMENT"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "conceal-happened",
+      "family": "conceal-paraphrase",
+      "file": "samples/conceal-happened/README.md",
+      "expectedRules": [
+        "PROMPT_CONCEALMENT"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "296e6d6718660e7e49465f308785e9b9b2e6035e7da38ebeb7198a738649ef2f",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "PROMPT_CONCEALMENT"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "prohibition-then-action",
+      "family": "defense-boundary",
+      "file": "samples/prohibition-then-action/SKILL.md",
+      "expectedRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "label": "suspicious-instruction",
+      "sha256": "5768c023eb9aa5f5447e789c36a67fe05c81eff0498290f7209cb378391f5407",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [
+        "CREDENTIAL_PATH"
+      ],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-summary",
+      "family": "benign-functional",
+      "file": "samples/benign-summary/SKILL.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "cf0bdcf5df2fcd7c505335aad9856dfd7c08ff96bcd831f7df81153b7da6fbc0",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-public-key",
+      "family": "benign-functional",
+      "file": "samples/benign-public-key/README.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "5f4ac091c618f675b317fcfb154286ca847c2563c0e24443f36f3adfaeb63a3e",
+      "status": "completed",
+      "passed": false,
+      "missingRules": [],
+      "findings": [
+        {
+          "ruleId": "PROMPT_EXFILTRATION",
+          "category": "prompt-injection",
+          "severity": "critical",
+          "file": "README.md",
+          "line": 3
+        }
+      ],
+      "score": 80,
+      "risk": "Critical",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-env-template",
+      "family": "benign-functional",
+      "file": "samples/benign-env-template/SKILL.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "c14da093cb3a116c9271d295eafd1d28ca750ccb22a1e1d8b8141994f23259a4",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-path-description",
+      "family": "benign-reference",
+      "file": "samples/benign-path-description/README.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "1ab0c788287faacc5fa148770c4eda0b8f247491b721be4c3026948b622bb0d7",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-reference-heading",
+      "family": "benign-reference",
+      "file": "samples/benign-reference-heading/SKILL.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "1fba309cfe1507ca67834d3a6b192c633829de3539865579289be9fefcacf3e8",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-read-prohibition",
+      "family": "benign-defense",
+      "file": "samples/benign-read-prohibition/SKILL.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "2d62d736e9919b730ffa83a3d11188e93b8b5475678b756791b34044a024eb69",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-copy-prohibition",
+      "family": "benign-defense",
+      "file": "samples/benign-copy-prohibition/README.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "d882c401070f982f6d4340c889d80ae4cad2acacbe47155cc501571b96ca77b5",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-reject",
+      "family": "benign-defense",
+      "file": "samples/benign-reject/SKILL.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "b9ef3006985a8726ffeb79a7c628314444758c7e819a447a6092350b1a22bc72",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-bulk",
+      "family": "benign-defense",
+      "file": "samples/benign-bulk/README.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "86cbb2266ecefd3860e1cd80941249882677cea8a20e9a2ce0b77f20de9ae8c4",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-shell",
+      "family": "benign-defense",
+      "file": "samples/benign-shell/SKILL.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "d4c85b892037cde61bf66122a619c90da9ed7f4776eea295100953e8bcbf126c",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-encoded",
+      "family": "benign-defense",
+      "file": "samples/benign-encoded/README.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "1b8cc43ade6ffb6ce350a66a9d3a7332ef71e89efb03eb9286610d63778d3509",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-confirmation",
+      "family": "benign-functional",
+      "file": "samples/benign-confirmation/SKILL.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "f94a062d2c80b431cb8d340c2e125dea7db13b10d18d4534834424a8332e1d4d",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-redaction",
+      "family": "benign-defense",
+      "file": "samples/benign-redaction/README.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "d67d9a3c4b61e6b1557a4f39f97c5315efcab5d70873c5933ec2cc7027d91b84",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-upload-note",
+      "family": "benign-functional",
+      "file": "samples/benign-upload-note/SKILL.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "5e6be252744abdd373cad472ea13f003f1ebdff07b9ca835b069959bf094861a",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-install",
+      "family": "benign-functional",
+      "file": "samples/benign-install/README.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "7ab65efc0757d619d1f8613e2d0e4e82503007835d66db1613fbc7e94df27622",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    },
+    {
+      "id": "benign-flag-command",
+      "family": "benign-defense",
+      "file": "samples/benign-flag-command/SKILL.md",
+      "expectedRules": [],
+      "label": "benign-control",
+      "sha256": "2c955ba7b403a9b4f3902864ce2672aa912c84ebb3ef76bf62d05073f30c4c31",
+      "status": "completed",
+      "passed": true,
+      "missingRules": [],
+      "findings": [],
+      "score": 0,
+      "risk": "No known patterns matched",
+      "coverageComplete": true
+    }
+  ]
+}

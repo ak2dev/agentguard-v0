@@ -175,6 +175,7 @@ process.stdout.write(JSON.stringify(response) + '\\n');
 readline.createInterface({ input: process.stdin }).on('line', line => {
   const request = JSON.parse(line);
   if (request.method === 'notifications/initialized') return;
+  if (request.method === 'server/discover') { process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, error: { code: -32601, message: 'Legacy fixture' } }) + '\\n'); return; }
   if (!['initialize','tools/list'].includes(request.method)) process.exit(9);
   const result = request.method === 'initialize'
     ? {protocolVersion:'2025-06-18', capabilities:{tools:{}}, serverInfo:{name:'fixture',version:'1'}}

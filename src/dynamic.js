@@ -291,7 +291,7 @@ export async function runDynamic(root, options = {}) {
     const sandbox = await checkSandbox({ image: options.image || DEFAULT_IMAGE, execute, sandboxIsolation });
     if (!sandbox.available) return result('unavailable', sandbox.message);
     if (options.mcpProbe && !sandbox.mcpProbe) return result('unavailable', 'Rebuild the trusted sandbox image to enable MCP discovery. No target was executed.');
-    if (options.mcpProbe) limitations.push('MCP discovery exercises initialize and bounded tools/list only, using protocol 2025-06-18 over stdio. No tool is called. Metadata is untrusted target output; Python environment hooks are not active for this workload.');
+    if (options.mcpProbe) limitations.push('MCP discovery probes stateless protocol 2026-07-28 and supports a separate 2025-06-18 legacy handshake after a non-modern protocol error. Bounded tools/list only; no tool is called. Metadata is untrusted target output; Python environment hooks are not active for this workload.');
     imageId = sandbox.imageId;
     staging = await fs.mkdtemp(path.join(os.tmpdir(), 'agentguard-sandbox-'));
     const sourceDir = path.join(staging, 'source'), controlDir = path.join(staging, 'control');
@@ -321,8 +321,8 @@ export async function runDynamic(root, options = {}) {
           const parsed = parseTrace(record.trace, { entry, environmentReads: record.environmentReads });
           if (options.mcpProbe) {
             const discovery = record.mcpDiscovery;
-            const valid = discovery?.status === 'completed' && discovery.protocolVersion === '2025-06-18' && discovery.toolsCalled === 0 && Array.isArray(discovery.tools) && discovery.tools.length <= 100 && discovery.tools.every(tool => tool && typeof tool.name === 'string' && tool.name.length > 0 && tool.name.length <= 128) && new Set(discovery.tools.map(tool => tool.name)).size === discovery.tools.length;
-            parsed.mcpDiscovery = { status: valid ? 'completed' : 'failed', trust: 'target-originated', toolsCalled: 0, tools: valid ? discovery.tools.map(tool => ({ name: safe(tool.name, 128) })) : [], protocolVersion: '2025-06-18' };
+            const valid = discovery?.status === 'completed' && ['2026-07-28', '2025-11-25', '2025-06-18'].includes(discovery.protocolVersion) && discovery.toolsCalled === 0 && Array.isArray(discovery.tools) && discovery.tools.length <= 100 && discovery.tools.every(tool => tool && typeof tool.name === 'string' && tool.name.length > 0 && tool.name.length <= 128) && new Set(discovery.tools.map(tool => tool.name)).size === discovery.tools.length;
+            parsed.mcpDiscovery = { status: valid ? 'completed' : 'failed', trust: 'target-originated', toolsCalled: 0, tools: valid ? discovery.tools.map(tool => ({ name: safe(tool.name, 128) })) : [], protocolVersion: valid ? discovery.protocolVersion : null };
             if (!valid) { parsed.analysisComplete = false; parsed.analysisIssues.push('MCP negotiation or bounded tool discovery did not complete.'); }
           }
           if (record.truncated) { parsed.analysisComplete = false; parsed.analysisIssues.push('The bounded system-call trace was truncated; additional runtime activity may be missing.'); }

@@ -19,3 +19,9 @@ reports/*.sarif
 .agentguard-ai.json
 .agentguard-runtime/
 __pycache__/
+.venv/
+.pytest_cache/
+*.egg-info/
+dashboard/node_modules/
+dashboard/dist/
+.agentguard-core/

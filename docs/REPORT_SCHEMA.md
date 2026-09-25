@@ -26,6 +26,23 @@ Reports use schema version `1.1`. The [coverage JSON schema](../schemas/report.s
 | `coverage.issues` | Central source ledger with code, file and reason | Every cutoff, failed parser and unresolved entry remains incomplete until that exact omission is resolved. |
 | `coverage.omittedIssueDetails` | Number of source issues beyond the 1,000-detail display limit | Truncating the report never removes an incomplete verdict. |
 | `assessmentCoverage.issues` | Phase and reasons for each failed required gate | Diagnose dependency, composition, runtime and GPT failures alongside source issues. |
+| `scope.documentation` | Document-specific checks and unsupported analyses | Distinguish no pattern matches from semantic/embedded-code analysis that was never performed. |
+
+`scope.documentation.status` is `not_present`, `pattern_checks_only`, or
+`incomplete`. `filesInspected` and `files` identify every read document with its
+`matchedRules` and `patternChecksComplete`. `supportedChecks` lists the applied
+rule families. `semanticAnalysis` and `embeddedCodeDataFlow` are explicitly
+`not_supported`. These additive fields are optional when reading older reports;
+their absence means unrecorded document scope, not comprehensive coverage.
+
+The visible HTML document-coverage panel and text output show this distinction
+even when the finding list is empty. A known dynamic, encoded or remote execution
+instruction adds `document-behavior-unassessed` to `coverage.issues`, causing the
+ordinary incomplete verdict and CLI exit 2. No parallel coverage flag overrides
+that ledger. Otherwise `pattern_checks_only` can coexist with complete processing
+of supported checks; it never asserts that arbitrary prose semantics were
+assessed. Findings carry `evidenceContext` and capability evidence carries
+`context` to distinguish documentation from implementation/configuration.
 
 The source scanner and acquisition layer share `src/coverage.js`. Reopening a generated executable resolves only its original exclusion, preserving unrelated parse failures and output limits. The report, scoring and all three evaluation runners use the same required-phase contract. An optimistic legacy flag cannot override an explicitly failed assessment gate.
 

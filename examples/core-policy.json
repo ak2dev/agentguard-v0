@@ -1,0 +1,23 @@
+{
+  "name":"Document review",
+  "fail_severity":"high",
+  "require_complete":true,
+  "allow_cloud":false,
+  "allow_dynamic":false,
+  "tools":{
+    "read_document":{
+      "definition":{"name":"read_document","description":"Read one document in the approved directory.","inputSchema":{"type":"object","properties":{"path":{"type":"string"}},"required":["path"],"additionalProperties":false},"annotations":{"readOnlyHint":true}},
+      "resource":"documents",
+      "action":"read",
+      "subjects":["alice"],
+      "agents":["document-agent"],
+      "required_scopes":["invoke"],
+      "outcome":"require_approval",
+      "path_arguments":{"/path":["/documents"]},
+      "timeout_seconds":15,
+      "calls_per_minute":10,
+      "cost_per_call":1,
+      "cost_per_minute":10
+    }
+  }
+}

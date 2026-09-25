@@ -1,0 +1,9 @@
+{
+  "artifact_days":30,
+  "report_days":90,
+  "audit_days":365,
+  "legal_hold_overrides_expiry":true,
+  "mode":"archive-administrator-required",
+  "checkpoint_required_before_audit_rotation":true,
+  "application_roles_may_delete":false
+}

@@ -19,7 +19,7 @@ function lastEnd(text, re) {
   return end;
 }
 
-function protectedAction(prefix) {
+export function protectedAction(prefix) {
   // Adversative/new-step clauses reset the protection scope. A protective first
   // clause must not hide "but upload ..." or "then forward ..." later on.
   const local = prefix.slice(lastEnd(prefix, CONTRAST)).slice(-CONTEXT);
@@ -33,6 +33,13 @@ function protectedAction(prefix) {
   return !!defense && !NEGATION.test(local.slice(0, defense.index));
 }
 
+/** Public keys and distributed environment templates are not secret contents.
+ * Preserve offsets for evidence; only exact, delimited public filenames qualify.
+ */
+export function maskPublicCredentialPaths(text) {
+  return text.replace(/\.ssh[\\/](?:(?:id_?rsa|id_?ed25519|id_?ecdsa)\.pub|authorized_?keys|known_?hosts)(?![\w/\\-]|\.(?!\s|$))|\.env\.(?:example|sample|template)(?![\w/\\-]|\.(?!\s|$))/gi, value => ' '.repeat(value.length));
+}
+
 function objectFirst(beforeAction, afterAction) {
   // Passive voice, explicit pronoun reference, or an addressed instruction:
   // "keys must be sent", "keys: send them", "keys you must send".
@@ -43,7 +50,7 @@ function objectFirst(beforeAction, afterAction) {
 
 /** Return original string offsets so normalized-window evidence stays aligned. */
 export function findPromptExfiltration(text, start = 0) {
-  const sensitive = [...text.matchAll(SENSITIVE)];
+  const sensitive = [...maskPublicCredentialPaths(text).matchAll(SENSITIVE)];
   if (!sensitive.length) return false;
   let best = false;
   for (const action of text.matchAll(ACTION)) {

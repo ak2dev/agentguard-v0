@@ -12,8 +12,19 @@ export function assessmentScope(analysis, dependencyReview, dynamic, ai) {
   const count = kind => files.filter(file => file.kind === kind).length;
   const references = analysis.implementationReferences || [];
   const implementationFiles = count('implementation');
+  const documents = files.filter(file => file.kind === 'documentation').map(({ file }) => ({
+    file, patternChecksComplete: !analysis.coverage.omittedIssueDetails && !(analysis.coverage.issues || []).some(issue => issue.file === file || issue.file === '(analysis)'),
+    matchedRules: [...new Set(analysis.findings.filter(finding => finding.file === file).map(finding => finding.ruleId))]
+  }));
   const scope = {
     configuration: { status: count('configuration') ? 'inspected' : 'not_present', filesInspected: count('configuration') },
+    documentation: {
+      status: !documents.length ? 'not_present' : documents.every(file => file.patternChecksComplete) ? 'pattern_checks_only' : 'incomplete',
+      filesInspected: documents.length, files: documents,
+      supportedChecks: ['sensitive-path instructions', 'credential environment references', 'bulk environment access', 'remote/encoded/dynamic execution indicators', 'prompt-injection wording', 'literal secrets and Unicode controls'],
+      semanticAnalysis: 'not_supported', embeddedCodeDataFlow: 'not_supported',
+      detail: 'Document bodies (including SKILL.md and README.md) receive bounded pattern checks. Semantic instruction interpretation and embedded-code data flow are not assessed. Paraphrases and indirect references can evade these checks; no matches is not a clean bill of health. Capability evidence from documentation describes instructions or references, not observed execution.'
+    },
     implementation: {
       status: references.length ? 'incomplete' : implementationFiles ? (analysis.coverage.complete ? 'inspected' : 'incomplete') : 'not_inspected',
       filesInspected: implementationFiles, unresolvedReferences: references,

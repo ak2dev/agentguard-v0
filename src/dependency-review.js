@@ -9,7 +9,7 @@ const NPM_VERSION = /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/
 const PYPI_VERSION = /^(?:\d+!)?\d+(?:\.\d+)*(?:(?:a|b|rc|alpha|beta|pre|preview)\d*)?(?:[._-]?(?:post|rev|r)\d*)?(?:[._-]?dev\d*)?(?:\+[a-z0-9]+(?:[._-][a-z0-9]+)*)?$/i;
 const ADVISORY_ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/;
 const LEVELS = ['critical', 'high', 'medium', 'low'];
-const SUPPORTED_LOCK = /^(?:package-lock\.json|npm-shrinkwrap\.json|poetry\.lock|requirements(?:[.-][\w.-]+)?\.txt)$/i;
+const SUPPORTED_LOCK = /^(?:package-lock\.json|npm-shrinkwrap\.json|poetry\.lock|requirements(?:[.-][\w.-]+)?\.(?:txt|lock))$/i;
 const OTHER_MANIFEST = /^(?:package\.json|pyproject\.toml|requirements(?:[.-][\w.-]+)?\.in|Pipfile(?:\.lock)?|uv\.lock|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|Cargo\.lock|go\.(?:mod|sum)|Gemfile\.lock|composer\.lock)$/i;
 const NPM_FIELDS = ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'];
 const plain = value => !!value && typeof value === 'object' && !Array.isArray(value);

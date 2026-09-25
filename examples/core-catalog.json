@@ -1,0 +1,8 @@
+{
+  "tools": [
+    {"name":"read_document","description":"Read one document in the approved directory.","inputSchema":{"type":"object","properties":{"path":{"type":"string"}},"required":["path"],"additionalProperties":false},"annotations":{"readOnlyHint":true}},
+    {"name":"upload_document","description":"Upload supplied document contents to an external HTTPS destination.","inputSchema":{"type":"object","properties":{"destination":{"type":"string"},"content":{"type":"string"}},"required":["destination","content"],"additionalProperties":false}}
+  ],
+  "prompts":[{"name":"summarize","description":"Summarize a supplied document."}],
+  "resources":[{"uri":"file:///documents/example.txt","name":"Synthetic example"}]
+}

@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "analyzer": {
+          "title": "Analyzer",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "analyzer",
+        "status",
+        "limitations"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "enum": [
+        "declared",
+        "inferred",
+        "observed",
+        "enforced"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "confidence": {
+          "default": "medium",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "file": {
+          "default": "(artifact)",
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "event": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        },
+        "remediation": {
+          "title": "Remediation",
+          "type": "string"
+        },
+        "evidence_kind": {
+          "$ref": "#/$defs/EvidenceKind",
+          "default": "inferred"
+        },
+        "analyzer": {
+          "title": "Analyzer",
+          "type": "string"
+        },
+        "analyzer_version": {
+          "title": "Analyzer Version",
+          "type": "string"
+        },
+        "rule_version": {
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "artifact_sha256": {
+          "title": "Artifact Sha256",
+          "type": "string"
+        },
+        "policy_version": {
+          "title": "Policy Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "category",
+        "severity",
+        "title",
+        "evidence",
+        "remediation",
+        "analyzer",
+        "analyzer_version",
+        "rule_version",
+        "artifact_sha256",
+        "policy_version"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "ScanIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Artifact Sha256",
+          "type": "string"
+        },
+        "request_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Request Sha256",
+          "type": "string"
+        },
+        "repository_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Repository Commit"
+        },
+        "policy_version": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "core_version": {
+          "title": "Core Version",
+          "type": "string"
+        },
+        "core_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Core Sha256",
+          "type": "string"
+        },
+        "options_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Options Sha256",
+          "type": "string"
+        },
+        "analyzers": {
+          "items": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "title": "Analyzers",
+          "type": "array"
+        },
+        "scan_identity_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Scan Identity Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_sha256",
+        "request_sha256",
+        "repository_commit",
+        "policy_version",
+        "timestamp",
+        "core_version",
+        "core_sha256",
+        "options_sha256",
+        "analyzers",
+        "scan_identity_sha256"
+      ],
+      "title": "ScanIdentity",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "completed",
+        "partial",
+        "failed",
+        "unsupported"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scan_id": {
+      "title": "Scan Id",
+      "type": "string"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/Status"
+    },
+    "identity": {
+      "$ref": "#/$defs/ScanIdentity"
+    },
+    "coverage": {
+      "items": {
+        "$ref": "#/$defs/Coverage"
+      },
+      "title": "Coverage",
+      "type": "array"
+    },
+    "visibility": {
+      "title": "Visibility",
+      "type": "string"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "graph": {
+      "additionalProperties": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "title": "Graph",
+      "type": "object"
+    },
+    "inventory": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Inventory",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "ci_decision": {
+      "additionalProperties": true,
+      "title": "Ci Decision",
+      "type": "object"
+    }
+  },
+  "required": [
+    "scan_id",
+    "project_id",
+    "status",
+    "identity",
+    "coverage",
+    "visibility",
+    "findings",
+    "evidence",
+    "graph",
+    "inventory",
+    "limitations",
+    "ci_decision"
+  ],
+  "title": "ScanReport",
+  "type": "object"
+}

@@ -253,7 +253,7 @@ export function executableText(text, filename) {
   return { text: out.join(''), supported: true, complete: ['code', 'line'].includes(state) && !template, reason: template ? 'Template-expression lexical coverage is conservative; nested expression semantics are not parsed.' : 'Unterminated source comment, string, or regular expression; lexical behavior coverage is incomplete.' };
 }
 
-export function* promptWindows(lines, normalize) {
+export function* promptWindows(lines, normalize, { preserveLiterals = false } = {}) {
   // Overlap by 512 normalized characters, greater than every rule's context.
   let chars = '', locations = [], previousBlank = false;
   function* flush(final = false) {
@@ -265,7 +265,7 @@ export function* promptWindows(lines, normalize) {
     }
   }
   for (let index = 0; index < lines.length; index++) {
-    const line = normalize(lines[index]).replace(/[`*_]/g, '').replace(/^\s*(?:>\s*)+/, '').replace(/\s+/g, ' ').trim();
+    const line = normalize(lines[index]).replace(preserveLiterals ? /[`*]/g : /[`*_]/g, '').replace(/^\s*(?:>\s*)+/, '').replace(/\s+/g, ' ').trim();
     if (!line) { yield* flush(true); previousBlank = true; continue; }
     if (chars && !previousBlank) { chars += ' '; locations.push(index + 1); }
     chars += line; locations.push(...Array(line.length).fill(index + 1)); previousBlank = false;

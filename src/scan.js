@@ -83,6 +83,7 @@ export async function scanTarget(target, options = {}) {
         'This prototype uses heuristic rules, not a proof of safety or a probability of compromise.',
         'Only observed files and executed paths are covered. Supported lockfiles inventory exact direct and transitive versions; dependency source is not installed or fully inspected.',
         scope.implementation.detail,
+        ...(scope.documentation.filesInspected ? [scope.documentation.detail] : []),
         ...(analysis.coverage.issues || []).map(issue => `${issue.file}: ${issue.reason}`),
         ...(overallCoverage.issues || []).flatMap(issue => issue.reasons.map(reason => `${issue.phase}: ${reason}`)),
         ...(analysis.limitations || []), ...(analysis.ecosystem?.limitations || []), ...unified.limitations, ...(dependencyReview.limitations || []), ...(dynamic.limitations || []), ...(ai.limitations || [])

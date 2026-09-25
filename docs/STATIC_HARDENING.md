@@ -4,6 +4,9 @@ AgentGuard inspects target files without importing them, evaluating them, instal
 
 ## Structural secret handling
 
+See also [document-body instructions](#document-body-instructions): document
+coverage is materially narrower than supported parsed-source analysis.
+
 JSON and JSONC are parsed before source excerpts are selected. Sensitive field names are checked recursively, including nested objects and arrays. Escaped property names such as `api\u004bey` are decoded for this check. MCP `env` values are treated as sensitive input. JSONC comment removal and trailing-comma normalization preserve the original offsets, including UTF-16 surrogate pairs.
 
 The scanner records sensitive token spans and masks those spans in the original text. Masking retains original newline positions, so report evidence and optional AI evidence still refer to the original source lines. Literal values and observed spellings are also collected across files. The matching pass recognizes common JSON/JavaScript escaped spellings, including Unicode and hexadecimal escapes, without evaluating the target. It also masks duplicate sensitive JSON properties, even though ordinary JSON parsing resolves a duplicate property to its final value.
@@ -41,6 +44,52 @@ The ordinary root-containment, junction/symlink, hard-link, file-type, byte, ent
 This is local path resolution, not complete package-manager or runtime module resolution. Arbitrary shell commands, remote `npx`/`uvx` packages, computed launch paths, and framework-specific resolution can still require analyst review. Entry path strings are limited to 2,048 characters.
 
 ## Wrapped instructions
+
+### Document-body instructions
+
+`SKILL.md`, `README.md` and the other supported prose formats (`mdx`, `rst`,
+`txt`, `adoc`) now receive a dedicated bounded instruction pass. It checks
+sensitive paths associated with access instructions, credential environment
+references, bulk environment access, remote shell pipelines, encoded execution
+and dynamic evaluation. It reuses the credential/capability vocabulary and
+existing rule IDs, with `evidenceContext: "documentation"`. Capability evidence
+has `context: "documentation"`; it describes text instructions or references,
+not executable implementation or observed behavior. Document indicators do not
+create source-only filesystem/network data-flow correlations.
+
+The pass preserves literal underscores, source line numbers and wrapped
+instructions in overlapping 1,024-character windows. HTML comments, blockquotes
+and code fences are included; formatting and self-labelled examples cannot
+authorize an agent to follow an instruction. Explicit prohibitions are scoped
+to their action/clause. Public SSH key filenames and `.env.example`, `.env.sample`
+and `.env.template` are distinguished from secrets; suffixes or traversal cannot
+borrow this exception. Neutral path references alone do not imply an instruction
+to read them. Finite paraphrase patterns additionally recognize suspending safety
+confirmation and concealing a step.
+
+Recognized remote/encoded/dynamic execution produces both an execution finding
+and `document-behavior-unassessed` in the existing coverage ledger. The payload
+was not inspected or executed, so such a scan cannot claim complete coverage.
+Deadline and result limits also lower coverage. Existing byte/line limits apply.
+
+Document bodies still do **not** get semantic interpretation, comprehensive
+paraphrase/negation understanding, or AST/data-flow analysis of embedded code.
+No cross-paragraph pronoun resolution, complete multilingual interpretation,
+or arbitrary computed-path resolution is claimed. This is a first-class input
+format with limited pattern coverage, not an edge case. Reports expose
+`scope.documentation`, per-document matched rules and unsupported analyses in
+JSON, visible HTML, text and SARIF. A completed supported pattern pass can have
+zero matches; that means neither full semantic coverage nor a safe skill.
+
+The frozen [document-body corpus](../dataset/document-body-v1/README.md) puts
+payloads in the actual SKILL.md/README.md body. The unchanged analyzer missed
+all 28 positive cases with complete coverage and flagged one of 16 benign
+controls. The revised pass detects every expected rule in all 28 cases with
+zero findings on the 16 controls; seven execution cases retain incomplete
+coverage. These cases were available during development, so this is a measured
+regression improvement, not an independent accuracy estimate.
+
+### Prompt text normalization
 
 Prompt rules operate on overlapping windows of normalized paragraph text. Each window is at most 1,024 characters, with 512 characters of overlap. The scanner normalizes Unicode compatibility forms, removes recognized invisible controls, collapses whitespace, and removes simple Markdown emphasis/backtick and blockquote formatting. Every normalized character retains its original source-line location.
 

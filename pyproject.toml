@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentguard-core"
+version = "0.2.0"
+description = "AgentGuard scan control plane and runtime authorization"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.141.1", "pydantic==2.11.7", "SQLAlchemy==2.0.43",
+  "celery[redis]==5.5.3", "typer==0.17.3", "httpx==0.28.1",
+  "PyJWT[crypto]==2.15.0", "jsonschema==4.25.1", "uvicorn==0.35.0",
+  "psycopg[binary]==3.2.10", "opentelemetry-api==1.36.0",
+  "opentelemetry-sdk==1.36.0", "packaging==26.3"
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+
+[project.scripts]
+agentguard-core = "agentguard_core.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["platform"]
+
+[tool.pytest.ini_options]
+testpaths = ["platform_tests"]
+pythonpath = ["platform"]

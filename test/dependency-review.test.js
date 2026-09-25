@@ -59,6 +59,12 @@ test('exact Python pins and Poetry package records are inventoried without resol
   assert.equal(result.packages[3].version, '3.1.2');
 });
 
+test('Python requirements lock files supply exact pins to offline threat matching', async () => {
+  const result = await reviewDependencies([record('requirements.lock', 'requests==2.20.0\n'), record('requirements-dev.lock', 'Flask_Session==1.2.3\n')]);
+  assert.equal(result.coverage.inventoryComplete, true);
+  assert.deepEqual(result.packages.map(item => [item.ecosystem, item.name, item.version]), [['PyPI', 'requests', '2.20.0'], ['PyPI', 'flask-session', '1.2.3']]);
+});
+
 test('malformed lockfiles, links, wildcard pins and unsupported manifests have incomplete inventory', async () => {
   for (const input of [
     record('package-lock.json', '{'),

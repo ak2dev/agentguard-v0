@@ -11,6 +11,36 @@
     "summary"
   ],
   "properties": {
+    "scope": {
+      "type": "object",
+      "properties": {
+        "documentation": {
+          "type": "object",
+          "description": "Document-specific rule scope. Supported pattern processing never implies semantic interpretation of instructions or analysis of embedded-code data flow.",
+          "required": ["status", "filesInspected", "files", "supportedChecks", "semanticAnalysis", "embeddedCodeDataFlow", "detail"],
+          "properties": {
+            "status": { "enum": ["not_present", "pattern_checks_only", "incomplete"] },
+            "filesInspected": { "type": "integer", "minimum": 0 },
+            "semanticAnalysis": { "const": "not_supported" },
+            "embeddedCodeDataFlow": { "const": "not_supported" },
+            "supportedChecks": { "type": "array", "items": { "type": "string" } },
+            "detail": { "type": "string" },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["file", "patternChecksComplete", "matchedRules"],
+                "properties": {
+                  "file": { "type": "string" },
+                  "patternChecksComplete": { "type": "boolean" },
+                  "matchedRules": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "schemaVersion": {
       "const": "1.1"
     },

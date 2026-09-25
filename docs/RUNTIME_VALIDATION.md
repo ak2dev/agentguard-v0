@@ -6,6 +6,51 @@ Use a completed run for the exact commit being deployed; a successful
 disposable-VM job alone does not establish gVisor compatibility. Older runs
 below describe their historical ordinary-container profile.
 
+## Latest verified CI run
+
+On 22 September 2026 at 20:16 UTC (23 September in Asia/Calcutta),
+[release validation run 35778937798](https://github.com/ak2dev/agentguard/actions/runs/35778937798)
+passed for commit `f8d2b937fcf359822486c7b955c1db4a41c6ef43`, matching the
+unchanged scanner checkout tested in this task. Both `gvisor` and
+`disposable-vm` jobs completed all seven release-gate steps: **499 JavaScript
+tests, 25 Python tests, Docker version/platform checks, a fresh trusted image
+build, immutable image inspection, and all 12 live smoke cases per profile**.
+Neither Linux test suite skipped a test. Each job verified removal of all twelve
+fixture containers and unchanged hashes for 137 release inputs.
+
+Both jobs ran on GitHub-hosted Ubuntu 24.04 x86_64 runners with Docker Engine
+28.0.4, kernel `6.17.0-1022-azure` and cgroup v2. Node was v24.21.0 in the
+gVisor job and v24.20.0 in the disposable-VM job. Their independently built
+images were:
+
+| Isolation profile | Image used by every smoke case |
+| --- | --- |
+| gVisor | `sha256:85f24fea5724c73a1bfe01c4195e436d6fb02d56cf16f32ab0b3c8fe49709b9a` |
+| Disposable VM | `sha256:c0b422e55ba40a4961d4526f72189d48459c550a47fdfa4b19269e237f9cdb42` |
+
+Both profiles detected `DYN_CREDENTIAL_ACCESS` after 30,635 trace lines.
+Expected failed workloads (missing hook completion, excluded dependency and
+malformed MCP output) and the detached-child timeout satisfied their negative
+assertions; they were not skipped smoke cases. The run's two
+`release-validation-linux-amd64-*` artifacts retain platform details, source
+hashes, test logs, image inspection and individual smoke results under the
+workflow's 30-day artifact retention policy.
+
+The local Windows recheck found Docker Desktop 4.92.0 / Engine 29.8.0 reachable
+with the Linux WSL2 backend, but without a configured `runsc` runtime. The default
+smoke invocation therefore correctly refused target execution. No local
+isolation fallback was selected. Local JavaScript tests passed 498/499 with one
+host-restricted file-symlink skip; all 25 Python tests passed after granting
+access to the existing Python installation. The first sandboxed `npm test`
+attempt had stopped at Python discovery, not at a failing test assertion.
+
+These CI results validate the asserted integration behavior for the recorded
+commit and platforms. They do not establish absence of container escapes,
+complete runtime coverage, or gVisor compatibility on the local Docker Desktop
+host. No scanner code or test expectations were changed for this run.
+
+## Historical validation
+
 The September remediation adds `.github/workflows/runtime-validation.yml` as an
 explicit Linux Docker gate. It records image inspection, kernel and Docker
 versions, scanner commit/file digests and smoke output. The updated smoke checks actual
@@ -90,8 +135,8 @@ remote CI has passed.
 
 This gate is mandatory release policy. Configure `Release validation / linux-docker`
 as a required check in the hosting repository and make any publishing job depend
-on its success. This extracted workspace has no Git remote or publishing job;
-it cannot establish remote branch protection. Missing Docker or a failed smoke
+on its success. Branch-protection and publishing policy were not checked by
+the validation above. Missing Docker or a failed smoke
 check always fails the local gate and the configured workflow job.
 
 For a focused runtime check, build only the scanner-owned Dockerfile on a

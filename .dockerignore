@@ -1,0 +1,14 @@
+.git
+.venv
+node_modules
+dashboard/node_modules
+dashboard/dist
+work
+reports
+dataset
+.agentguard-core
+.agentguard-runtime
+.env*
+*.log
+__pycache__
+agentguard

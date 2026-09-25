@@ -17,6 +17,7 @@
     "test:js": "node scripts/test.mjs --javascript",
     "test:python": "node scripts/test.mjs --python",
     "evaluate:probes": "node scripts/evaluate-security-probes.mjs",
+    "evaluate:documents": "node scripts/document-body.mjs",
     "test:docker": "node sandbox/smoke.mjs --run-docker",
     "release:gate": "node scripts/release-gate.mjs --run-docker",
     "demo": "node src/cli.js demo",

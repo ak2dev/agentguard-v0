@@ -58,6 +58,12 @@ export function renderText(report) {
     ...(report.scope ? [
       `Implementation: ${report.scope.implementation.status} | ${report.scope.implementation.filesInspected} source files`,
       report.scope.implementation.detail,
+      ...(report.scope.documentation?.filesInspected ? [
+        `Documentation: ${report.scope.documentation.status} | ${report.scope.documentation.filesInspected} files`,
+        report.scope.documentation.detail,
+        `Document checks: ${report.scope.documentation.supportedChecks.join(', ')}`,
+        ...report.scope.documentation.files.map(file => `  ${file.file}: ${file.patternChecksComplete ? 'supported pattern checks processed' : 'incomplete pattern checks'}; matched rules: ${file.matchedRules.join(', ') || 'none'}; semantics and embedded-code data flow not assessed`)
+      ] : []),
       `Configuration: ${report.scope.configuration.status} | Dependency inventory: ${report.scope.dependencyInventory.status} | Advisory lookup: ${report.scope.advisoryLookup.status} | AI excerpts: ${report.scope.aiExcerpts.status} | Runtime workload: ${report.scope.runtimeWorkload.status}`
     ] : []),
     ...(report.manifest ? [`Inspected content SHA-256: ${report.manifest.inspectedContentSha256}`, `Repository commit: ${report.manifest.repository.resolvedCommit || 'unavailable'} | Scanner source SHA-256: ${report.manifest.scanner.sourceSha256}`] : []),
@@ -113,7 +119,7 @@ export function renderSarif(report) {
         message: { text: `${f.title}: ${f.description}\nAction: ${f.recommendation}` },
         ...(f.file && !f.file.startsWith('(') ? { locations: [{ physicalLocation: { artifactLocation: { uri: f.file.replace(/\\/g,'/').split('/').map(encodeURIComponent).join('/') }, region: { startLine: Math.max(1, f.line || 1) } } }] } : {}),
         ...(f.category === 'cross-tool-composition' ? { relatedLocations: related(f) } : {}),
-        properties: { severity: f.severity, confidence: f.confidence, source: f.source, evidence: f.evidence, ...(f.provenance ? { provenance: f.provenance } : {}), ...(f.serverId ? { serverId: f.serverId, toolIds: f.toolIds, policyStatus: f.policyStatus, acceptanceReason: f.acceptanceReason, bindingStrength: f.bindingStrength, sharedBindings: f.sharedBindings, declarationStatus: f.declarationStatus, declarationNote: f.declarationNote } : {}), ...(f.advisoryId ? { advisoryId: f.advisoryId, advisoryUrl: f.advisoryUrl, advisorySeverity: f.advisorySeverity, package: f.package } : {}) }
+        properties: { severity: f.severity, confidence: f.confidence, source: f.source, evidence: f.evidence, ...(f.evidenceContext ? { evidenceContext: f.evidenceContext } : {}), ...(f.provenance ? { provenance: f.provenance } : {}), ...(f.serverId ? { serverId: f.serverId, toolIds: f.toolIds, policyStatus: f.policyStatus, acceptanceReason: f.acceptanceReason, bindingStrength: f.bindingStrength, sharedBindings: f.sharedBindings, declarationStatus: f.declarationStatus, declarationNote: f.declarationNote } : {}), ...(f.advisoryId ? { advisoryId: f.advisoryId, advisoryUrl: f.advisoryUrl, advisorySeverity: f.advisorySeverity, package: f.package } : {}) }
       }))
     }]
   };

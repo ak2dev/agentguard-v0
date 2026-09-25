@@ -1,0 +1,7 @@
+[
+  {"name":"benign-document-helper","path":"examples/benign-document-helper","kind":"skill"},
+  {"name":"malicious-pattern-demo","path":"examples/malicious-pattern-demo","kind":"skill"},
+  {"name":"cross-tool-composition","path":"examples/cross-tool-composition","kind":"skill"},
+  {"name":"saved-catalog","path":"examples/core-catalog.json","kind":"mcp_catalog"},
+  {"name":"python-expression","path":"examples/core-scanner-fixture","kind":"skill"}
+]

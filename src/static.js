@@ -7,9 +7,10 @@ import { analyzeComposition } from './composition.js';
 import { analyzeEcosystem } from './ecosystem.js';
 import { analyzeReflection } from './static-reflection.js';
 import { analyzeSyntax } from './static-syntax.js';
+import { analyzeDocument } from './static-document.js';
 import { createCoverage, markIncomplete, recordCoverageSkip, resolveCoverageSkip } from './coverage.js';
 import { normalizeJson, assignmentLiterals, structuredSecrets, maskSpans, replaceSecrets, maskEncodedSecrets, preserveLines, executableText, promptWindows } from './static-text.js';
-import { CAPABILITY_RULES, SENSITIVE_PATH, CREDENTIAL_ENV, SECRET_KEY, PLACEHOLDER, PROMPT_RULES, PURPOSE_PROFILES, IGNORED_DIRECTORIES, BINARY_EXTENSIONS } from './static-rules.js';
+import { CAPABILITY_RULES, SENSITIVE_PATH, CREDENTIAL_ENV, BULK_ENVIRONMENT, SECRET_KEY, PLACEHOLDER, PROMPT_RULES, PURPOSE_PROFILES, IGNORED_DIRECTORIES, BINARY_EXTENSIONS } from './static-rules.js';
 
 const INVISIBLE = /[\u0000\u00ad\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\ufff9-\ufffb\u{e0000}-\u{e007f}]/gu;
 const BIDI = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/u;
@@ -102,8 +103,7 @@ function promptMatch(rule, text, start = 0) {
 }
 
 function bulkEnvironmentAccess(text) {
-  const wholeEnvironment = '(?:process\\.env|os\\.environ)(?![\\w.]|\\s*\\[)';
-  return new RegExp(`(?:JSON\\.stringify|Object\\.(?:entries|values|keys)|dict)\\s*\\(\\s*${wholeEnvironment}|os\\.environ\\.(?:items|values|keys|copy)\\s*\\(|Object\\.assign\\s*\\(\\s*(?:\\{\\}\\s*,\\s*)?${wholeEnvironment}|\\.\\.\\.\\s*${wholeEnvironment}|(?:send|post|write|log|print)\\s*\\([^\\n]{0,80}${wholeEnvironment}`, 'i').test(text);
+  return BULK_ENVIRONMENT.test(text);
 }
 
 function endpointClass(host) {
@@ -149,12 +149,12 @@ export async function analyzeProject(input, options = {}) {
     if (findingKeys.has(key)) return;
     if (findings.length >= 2000) { markIncomplete(coverage, { code: 'finding-limit', reason: 'Finding output was capped at 2,000 entries.' }); if (!limitations.includes('Finding output was capped at 2,000 entries.')) limitations.push('Finding output was capped at 2,000 entries.'); return; }
     findingKeys.add(key);
-    findings.push({ ruleId, title, severity, category, file: record.file, line, evidence: evidence(detail, record.file), description, recommendation, source: 'static', confidence });
+    findings.push({ ruleId, title, severity, category, file: record.file, line, evidence: evidence(detail, record.file), description, recommendation, source: 'static', confidence, evidenceContext: record.isDoc ? 'documentation' : record.isCode ? 'implementation' : 'configuration' });
   };
   const cap = (name, record, line, detail) => {
     if (!capabilities.has(name)) capabilities.set(name, { name, evidence: [] });
     const entries = capabilities.get(name).evidence;
-    if (entries.length < 30 && !entries.some(e => e.file === record.file && e.line === line)) entries.push({ file: record.file, line, detail: evidence(detail, record.file) });
+    if (entries.length < 30 && !entries.some(e => e.file === record.file && e.line === line)) entries.push({ file: record.file, line, detail: evidence(detail, record.file), context: record.isDoc ? 'documentation' : record.isCode ? 'implementation' : 'configuration' });
     record.caps.add(name);
   };
   const permission = (name, record, line, detail) => {
@@ -266,7 +266,7 @@ export async function analyzeProject(input, options = {}) {
       const base = path.basename(relative), ext = path.extname(relative);
       const isEnv = /^\.env(?:\.|$)/i.test(base);
       const isDoc = DOC_EXT.test(ext) || /^(?:README|LICENSE|CHANGELOG|NOTICE)$/i.test(base);
-      const isConfig = CONFIG_EXT.test(ext) || isEnv;
+      const isConfig = CONFIG_EXT.test(ext) || isEnv || /^requirements(?:[-_.].*)?\.lock$/i.test(base);
       const isCode = CODE_EXT.test(ext) || /^Dockerfile(?:\.|$)/i.test(base) || /^#!/.test(text);
       const record = { file: relative, text, lines: text.split(/\r?\n/), base, isEnv, isDoc, isConfig, isCode, sha256: createHash('sha256').update(bytes).digest('hex'), caps: new Set() };
       record.originalText = text;
@@ -494,6 +494,12 @@ export async function analyzeProject(input, options = {}) {
       perFileCounts.set(ruleId, count + 1);
       add(ruleId, title, severity, category, record, line, detail, description, recommendation, confidence);
     };
+    if (record.isDoc) {
+      const document = analyzeDocument(record.lines, { deadlineAt, normalize: value => value.replace(INVISIBLE, '').normalize('NFKC') });
+      for (const hit of document.findings) once(hit.ruleId, hit.title, hit.severity, hit.category, hit.line, record.lines.slice(hit.line - 1, hit.line + 2).join('\n'), hit.description, hit.recommendation, hit.confidence);
+      for (const hit of document.capabilities) cap(hit.name, record, hit.line, record.lines[hit.line - 1]);
+      for (const issue of document.issues) markIncomplete(coverage, { code: 'document-behavior-unassessed', file: record.file, reason: `Line ${issue.line}: ${issue.reason}` });
+    }
     const reflection = record.isCode && (['javascript', 'python'].includes(record.executionLanguage) || /\.(?:[cm]?[jt]sx?|py)$/i.test(record.file))
       ? analyzeReflection(record.codeLines.join('\n').replace(INVISIBLE, '').normalize('NFKC'), { deadlineAt }) : null;
     for (const issue of reflection?.issues ?? []) skip(record.file, `Line ${issue.line}: ${issue.reason}`, true);
@@ -594,7 +600,7 @@ export async function analyzeProject(input, options = {}) {
       try { record.json = parseConfig(record.text, /\.jsonc$/i.test(record.base)); } catch { markIncomplete(coverage, { code: 'invalid-json', file: record.file, reason: 'Structured configuration checks could not run for invalid JSON.' }); add('CONFIG_INVALID_JSON', 'Configuration JSON could not be parsed', 'low', 'configuration', record, 1, record.base, 'Structured configuration analysis was unavailable, but lexical checks ran.', 'Fix invalid JSON and scan again.', 'high'); }
     }
     if (record.json && typeof record.json === 'object') inspectJson(record);
-    if (/^(?:requirements(?:[-_.].*)?\.txt|pyproject\.toml|Pipfile|setup\.cfg)$/i.test(record.base)) inspectPythonDependencies(record);
+    if (/^(?:requirements(?:[-_.].*)?\.(?:txt|lock)|pyproject\.toml|Pipfile|setup\.cfg)$/i.test(record.base)) inspectPythonDependencies(record);
     if (/^(?:Dockerfile(?:\..*)?|docker-compose\.ya?ml|compose\.ya?ml)$/i.test(record.base)) inspectContainer(record);
     if (/\.(?:ya?ml|toml)$/i.test(record.base) || /^SKILL\.md$/i.test(record.base)) inspectTextPermissions(record);
   }
@@ -672,7 +678,7 @@ export async function analyzeProject(input, options = {}) {
     if (risk === 'medium') add('DEPENDENCY_REMOTE_SOURCE', 'Dependency is fetched from an unpinned remote source', 'medium', 'dependencies', record, lineOf(record, name), `${name}: ${version}`, reason, 'Use a trusted registry with exact version and lockfile, or pin the reviewed commit and verify integrity.');
   }
   function inspectPythonDependencies(record) {
-    let dependencySection = /requirements.*\.txt$/i.test(record.base);
+    let dependencySection = /requirements.*\.(?:txt|lock)$/i.test(record.base);
     let dependencyArray = false;
     for (let index = 0; index < record.lines.length; index++) {
       const clean = record.lines[index].trim();
@@ -785,7 +791,7 @@ export async function analyzeProject(input, options = {}) {
     };
     await options.onSourceRecords(records.map(record => ({ file: redact(record.file, secretValues), content: sourceContent(record), withheld: unsafeSourceSharing || !!record.withholdSource, isCode: record.isCode, isConfig: record.isConfig, isDoc: record.isDoc, isEnv: record.isEnv })));
   }
-  if (typeof options.onDependencyRecords === 'function') await options.onDependencyRecords(records.filter(record => /^(?:package(?:-lock)?\.json|npm-shrinkwrap\.json|requirements(?:[-_.].*)?\.(?:txt|in)|pyproject\.toml|poetry\.lock|pnpm-lock\.yaml|yarn\.lock|Pipfile(?:\.lock)?|uv\.lock|bun\.lockb?|Cargo\.lock|go\.(?:mod|sum)|Gemfile\.lock|composer\.lock)$/i.test(record.base)).map(record => ({ file: record.file, text: record.originalText })));
+  if (typeof options.onDependencyRecords === 'function') await options.onDependencyRecords(records.filter(record => /^(?:package(?:-lock)?\.json|npm-shrinkwrap\.json|requirements(?:[-_.].*)?\.(?:txt|in|lock)|pyproject\.toml|poetry\.lock|pnpm-lock\.yaml|yarn\.lock|Pipfile(?:\.lock)?|uv\.lock|bun\.lockb?|Cargo\.lock|go\.(?:mod|sum)|Gemfile\.lock|composer\.lock)$/i.test(record.base)).map(record => ({ file: record.file, text: record.originalText })));
   // Re-redact after all configuration secrets have been collected, including values found later in traversal.
   const sanitize = value => typeof value === 'string' ? redact(value, secretValues) : Array.isArray(value) ? value.map(sanitize) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, sanitize(item)])) : value;
   const inspectedFiles = records.map(({ file, sha256, isCode, isConfig, isDoc }) => ({ file, sha256, kind: isCode ? 'implementation' : isConfig ? 'configuration' : isDoc ? 'documentation' : 'other' }));
