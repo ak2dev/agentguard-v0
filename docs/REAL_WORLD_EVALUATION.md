@@ -1,5 +1,9 @@
 # Commit-pinned real-world evaluation
 
+> Scoring note: numeric scores and floors in historical results below belong to the
+> recorded older method. Current scans use [assurance scoring v2](SCORING_MODEL.md),
+> with higher scores meaning stronger evidence. Do not compare the two numerically.
+
 The real-world runner evaluates **specific vulnerabilities in immutable source snapshots**. It keeps those measurements separate from the synthetic 200-fixture screening corpus and the 48-case composition benchmark. A high overall score, a nearby unrelated finding, and a known-fix revision are not substitutes for a correctly localized vulnerability finding.
 
 ## Original case-study provenance

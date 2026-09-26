@@ -45,7 +45,8 @@ test('opted-in scan uses both review passes and retains no source snapshots in t
   assert.equal(report.ai.coverage.filesReviewed, 1);
   assert.equal(report.summary.coverageComplete, true);
   assert.equal(report.staticSummary.coverageComplete, true);
-  assert.equal(report.summary.score, 0);
+  assert.equal(report.summary.score, 31);
+  assert.equal(report.summary.highestFindingSeverity, 'none');
   assert.equal('sources' in report, false);
   assert.ok(!JSON.stringify(report).includes('Summarize text provided by the user.'));
   assert.ok(!JSON.stringify(report).includes(config.apiKey));

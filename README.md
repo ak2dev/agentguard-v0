@@ -30,9 +30,10 @@ shows the checks applied and the analyses not performed, even with zero findings
 Recognized dynamic, encoded or remote execution instructions make coverage
 incomplete. [Document scope and regression results](docs/STATIC_HARDENING.md#document-body-instructions).
 
-**No clean bill of health:** A zero score with completed supported checks means
-**No known patterns matched**. Incomplete assessments below 30 points are
-**Unassessed**. Neither state rules out dynamic code, unfamiliar prompt wording,
+**Scoring v2:** Higher is better. Security assurance is the fraction of a fixed
+evidence case that is supported, constrained by unresolved-risk gates. Missing
+evidence withholds credit. Finding severity is shown separately. Neither low
+nor high assurance certifies safety. The scanner cannot rule out dynamic code, unfamiliar prompt wording,
 uninspected dependencies or compiled behavior. The current runtime defaults to
 gVisor and refuses execution when it is unavailable. Both gVisor and disposable-VM
 profiles passed real Linux CI validation for commit `f8d2b93`; this does not
@@ -41,7 +42,7 @@ and [current changes, tests and limits](docs/SECURITY_REVIEW_FOLLOWUP.md).
 
 AI Review is optional and advisory. Malicious source can still influence either
 model pass; exact quotes and structured output do not solve prompt injection.
-AI output cannot remove static findings, lower their score or complete a missing
+AI output cannot change deterministic assurance scores, remove findings or complete a missing
 analysis phase. [Review its trust boundary](docs/AI_REVIEW.md).
 
 AgentGuard scans a local project, a single text file, or a public GitHub repository. It explains what resources the extension appears able to access, flags risky patterns, compares capabilities with its declared purpose, and produces interactive HTML, JSON, and SARIF security reports.
@@ -60,7 +61,7 @@ wording probes. These examples were developed with the fixes, not held out.
 
 Run `npm run evaluate:probes` to reproduce the review suite. No model, sample
 execution or outbound data transfer is used. There is no new independent
-holdout, and score weights remain uncalibrated.
+holdout, and the assurance index remains uncalibrated against independent outcomes.
 
 Run `npm run evaluate:documents -- --out work/document-body.json` for the
 separate SKILL.md/README.md corpus. Its expected rule IDs prevent an unrelated
@@ -122,12 +123,12 @@ The new web application includes private browser sessions, one-hour scan history
 | Input or operation | Browser / web API | CLI |
 | --- | --- | --- |
 | Public GitHub repository | Yes | Yes |
-| One supported skill/configuration/text file | Upload or paste, up to 1 MiB | Local file |
+| One supported skill/configuration/text file | Upload or paste, up to 32 MiB | Local file |
 | Local repository folder or source file | **Upload files** → **Choose folder** / **Choose files**, or drag and drop; nested paths preserved | `node src/cli.js scan ./my-extension` |
 | ZIP archive | Extract first, then **Choose folder**; no CLI needed | Extract first, then scan the extracted folder; no direct ZIP ingestion |
 | Docker runtime workload | Not exposed | Explicit `--dynamic --entry ...` |
 
-Folder uploads support **5,000 files, 1 MiB per file, and 32 MiB total**. Oversized selections are rejected; unsupported files remain visible in report coverage.
+Folder uploads support **25,000 files, 32 MiB per file, and 256 MiB total** in both interfaces. Core ZIP uploads allow **256 MiB compressed / 512 MiB extracted**. Oversized selections are rejected; unsupported files remain visible in report coverage.
 Repository downloads support up to **100 MiB compressed / 512 MiB expanded**.
 The web scanner has five minutes to complete, with up to 5,000 text files and
 32 MiB of text input per scan. Reports explain any skipped files or incomplete
@@ -185,7 +186,7 @@ Use a commit SHA for a reproducible remote scan. Public GitHub acquisition downl
 | Purpose comparison | Explainable keyword profiles compared with source capabilities; unmatched purposes are reported as a limitation |
 | Cross-tool composition (Outcome 6a) | Server-scoped capability graph with bounded same-file and relative-import helper tracing; data-access plus egress/write paths remain scored regardless of purpose declarations; exact analyst acceptances are audited |
 | Runtime sandbox | Explicit Python, Node, or shell entry points inside a restricted, prebuilt Docker image; traced process/file/network activity |
-| Scoring and reports | 0–100 heuristic score, per-rule contributions, severity floors, installation guidance, HTML/JSON/SARIF |
+| Scoring and reports | Versioned evidence-based assurance, noncompensatory risk gates, coverage, exact ledger, replay evidence, HTML/JSON/SARIF |
 | Evaluation | Separate review probes, correlated synthetic regressions and small published-advisory snapshots; explicit misses and abstentions |
 | Composition benchmark | Separately labelled server-level fixtures and metrics based on composition findings, independent of the overall score, prompt injection and single-tool purpose mismatch |
 
@@ -249,7 +250,7 @@ node src/cli.js evaluate work/dataset/manifest.json --split test --out reports/e
 
 The dataset contains 100 benign, 50 suspicious, and 50 malicious-pattern fixtures. They are synthetic, inert examples made from documented template families. They contain fake values and non-routable reserved example destinations. They are not 200 independently collected real-world extensions. Family-held-out splits reduce template leakage, but results remain a controlled smoke benchmark; high accuracy is not evidence of real-world generalization.
 
-Binary evaluation treats suspicious and malicious-pattern labels as positives at the chosen risk threshold. Errors are counted and excluded from scored denominators. Optional static-versus-runtime comparisons only claim paired results when runtime actually completes. See the evaluation guide for the manifest format and limitations.
+Binary evaluation treats suspicious and malicious-pattern labels as positives. V2 flags non-advisory medium-or-higher findings, independently of the assurance score; historical reports use their recorded risk threshold. Errors are counted and excluded from scored denominators. Optional static-versus-runtime comparisons only claim paired results when runtime actually completes. See the evaluation guide for the manifest format and limitations.
 
 The historical hardened baseline completed **190/200** fixtures; ten remote-dependency
 fixtures now have incomplete exact-version inventory and are excluded. Reported
@@ -289,26 +290,44 @@ See [split policy, provenance and label uncertainties](docs/REAL_WORLD_EVALUATIO
 
 ## Scoring and installation guidance
 
-| Severity | Points per distinct rule |
-| --- | ---: |
-| Informational | 0 |
-| Low | 4 |
-| Medium | 12 |
-| High | 28 |
-| Critical | 45 |
+Scoring **2.0.0** replaces severity-point addition with a fixed assurance case:
 
-Scoring version 1.3 uses the maximum weight per rule, with three explicit refinements: Medium data/network composition contributes 30; credential references at additional source locations add 4 each, capped at 12 breadth points; isolated credential-path and broad-permission findings set a floor of 30. Other High findings set 60 and Critical findings set 80. The score is capped at 100. Breadth counts source locations, not proven distinct resources. Scores are uncalibrated priorities for review.
+`score = floor(min(100 × verified obligations / 48, unresolved-risk ceiling))`.
 
-Numeric bands are **Low 1–29; Medium 30–59; High 60–79; Critical 80–100**. Zero with complete supported checks is **No known patterns matched**. Incomplete scores below 30 are **Unassessed**, while higher observed scores retain their band and incomplete coverage. High/Critical reports recommend **Do Not Install** until resolved; other results recommend **Review Before Installation**.
+The 12 domains each require scope, completed analysis, independently verified
+controls, and qualified adversarial validation. No matches alone can earn at
+most 50. A demonstrated critical exploit caps the score at 25, regardless of
+clean checks. Duplicate findings do not multiply deductions. Scanner failures,
+unsupported checks and unexecuted checks remain explicit.
 
-Ordinary Medium rules still contribute 12 points each. Same-tool and cross-tool capability pairs contribute at least 30 independently; a supported read-result-to-payload binding is High and sets a 60 floor. Use `--fail-on-severity medium` for a policy based on finding severity. Every incomplete assessment still exits 2, regardless of score.
+100 requires all 48 obligations, complete mandatory coverage, signed evidence
+bound to the artifact, policy and deployment, no material unresolved findings,
+and independently qualified control validation. It remains scoped and time-bound.
+The signing registry is operator-owned; repository content cannot provide trust.
 
-With incomplete coverage below 30 points, `summary.risk` is **Unassessed**;
-the report shows a dash when the observed score is zero. JSON retains observed points, alongside
-`coverageComplete: false` and `assessmentStatus: "incomplete"`. Consumers must
-check coverage, including dependency inventory and any requested advisory/GPT/runtime phase.
+| Score | Assurance band |
+| --- | --- |
+| 0–24 | Insufficient security evidence |
+| 25–49 | Basic assessed posture |
+| 50–74 | Partially verified posture |
+| 75–89 | Substantially verified posture |
+| 90–99 | Strong evaluated posture |
+| 100 | Fully evidenced posture within scope |
 
-Purpose descriptions and declared permissions are untrusted. A declaration does not grant permission or suppress independent credential, injection, or obfuscation findings. Capability-to-purpose comparison is a context heuristic and may be wrong for complex multipurpose tools.
+The score is **not empirically calibrated** and is not a breach probability.
+Assessment confidence is unavailable; mandatory scan coverage and validated
+evidence have explicit measured denominators. Historical v1 scores retain their
+opposite direction and cannot be compared numerically with v2.
+
+Use `--fail-on medium` (or `--fail-on-severity medium`) for finding severity;
+use `--min-security-score 75` for a minimum assurance requirement. Missing
+requested coverage still exits 2. Core policies accept `min_security_score`.
+LLM advice cannot change the deterministic score or severity CI gate.
+
+Read the [complete mathematical model, assumptions, thresholds and evidence protocol](docs/SCORING_MODEL.md).
+Run `node scripts/scoring-sensitivity.mjs` for the synthetic sensitivity study.
+`node scripts/evaluate-assurance.mjs holdout.json result.json` evaluates supplied
+independent audit data without treating assurance/100 as a probability.
 
 ## Automation and library use
 

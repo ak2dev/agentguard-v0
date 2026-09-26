@@ -1,5 +1,9 @@
 # Validation record — AgentGuard 0.1.0
 
+> Scoring note: numeric scores and floors in historical results below belong to the
+> recorded older method. Current scans use [assurance scoring v2](SCORING_MODEL.md),
+> with higher scores meaning stronger evidence. Do not compare the two numerically.
+
 ## Reflection, class-handler and report-contract follow-up — 12 September 2026
 
 The current follow-up adds bounded literal reflection and aliases, local bound

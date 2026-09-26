@@ -63,12 +63,23 @@ test('uploads reject malformed content and unknown nested fields before staging'
 });
 
 test('client and server reject oversized selections whole, including too many empty files', () => {
-  assert.throws(() => selectionFromFiles([file('a', new Uint8Array(WEB_UPLOAD_LIMITS.maxFileBytes + 1))]), /1 MiB/);
+  assert.throws(() => selectionFromFiles([file('a', new Uint8Array(WEB_UPLOAD_LIMITS.maxFileBytes + 1))]), /32 MiB/);
   assert.throws(() => validateScanInput(bundle([encoded('a', Buffer.alloc(WEB_UPLOAD_LIMITS.maxFileBytes + 1))])), error => error.statusCode === 413);
   const oneMiB = encoded('a', Buffer.alloc(WEB_UPLOAD_LIMITS.maxFileBytes));
-  assert.throws(() => validateScanInput(bundle(Array.from({ length: 33 }, (_, i) => ({ ...oneMiB, path: `${i}.txt` })))), error => error.statusCode === 413);
-  assert.throws(() => validateScanInput(bundle(Array.from({ length: 5001 }, (_, i) => encoded(`${i}.txt`, '')))), error => error.statusCode === 413);
-  assert.throws(() => validateUploadPaths(Array.from({ length: 4000 }, (_, i) => `${i}/nested/file.txt`)), /too many/);
+  assert.throws(() => validateScanInput(bundle(Array.from({ length: WEB_UPLOAD_LIMITS.maxTotalBytes / WEB_UPLOAD_LIMITS.maxFileBytes + 1 }, (_, i) => ({ ...oneMiB, path: `${i}.txt` })))), error => error.statusCode === 413);
+  assert.throws(() => validateScanInput(bundle(Array.from({ length: WEB_UPLOAD_LIMITS.maxFiles + 1 }, (_, i) => encoded(`${i}.txt`, '')))), error => error.statusCode === 413);
+  assert.throws(() => validateUploadPaths(Array.from({ length: Math.floor(WEB_UPLOAD_LIMITS.maxEntries / 3) + 1 }, (_, i) => `${i}/nested/file.txt`)), /too many/);
+});
+
+test('larger selections reach the published file, folder and count boundaries', () => {
+  const atFileLimit = encoded('SKILL.md', Buffer.alloc(WEB_UPLOAD_LIMITS.maxFileBytes, 32));
+  assert.equal(validateScanInput(bundle([atFileLimit])).files.length, 1);
+  // Metadata-only browser files prove aggregate preflight without allocating 256 MiB.
+  const files = Array.from({ length: 8 }, (_, i) => ({ name: `${i}.bin`, size: WEB_UPLOAD_LIMITS.maxFileBytes }));
+  assert.equal(selectionFromFiles(files).totalBytes, WEB_UPLOAD_LIMITS.maxTotalBytes);
+  assert.throws(() => selectionFromFiles([...files, { name: 'extra', size: 1 }]), /256 MiB/);
+  const emptyFiles = Array.from({ length: WEB_UPLOAD_LIMITS.maxFiles }, (_, i) => encoded(`${i}.txt`, ''));
+  assert.equal(validateScanInput(bundle(emptyFiles)).files.length, WEB_UPLOAD_LIMITS.maxFiles);
 });
 
 function entry(name, value) {

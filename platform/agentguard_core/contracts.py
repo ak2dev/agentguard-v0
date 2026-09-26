@@ -64,6 +64,7 @@ class Finding(StrictModel):
     rule_version: str
     artifact_sha256: str
     policy_version: str
+    risk_context: dict[str, Any] = Field(default_factory=dict)
 
 
 class AnalyzerResult(StrictModel):
@@ -140,6 +141,7 @@ class Policy(StrictModel):
     tools: dict[str, ToolGrant] = Field(default_factory=dict)
     fail_severity: Literal["low", "medium", "high", "critical"] = "high"
     require_complete: bool = True
+    min_security_score: int | None = Field(default=None, ge=0, le=100)
     allow_cloud: bool = False
     allow_dynamic: bool = False
 
@@ -162,6 +164,7 @@ class ScanIdentity(StrictModel):
     core_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     options_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     analyzers: list[dict[str, str]]
+    scoring_methodology: dict[str, str] | None = None
     scan_identity_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
 
 
@@ -186,3 +189,4 @@ class ScanReport(StrictModel):
     inventory: list[dict[str, Any]]
     limitations: list[str]
     ci_decision: dict[str, Any]
+    scoring: dict[str, Any] | None = None

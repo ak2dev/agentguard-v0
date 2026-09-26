@@ -71,8 +71,8 @@ test('content keeps Unicode evidence and whitespace but rejects empty, binary, o
   for (const content of ['', ' \r\n\t', 'a\0b', '\ud800', '\udfff', Buffer.from('hello'), ['hello'], {}, null, 123]) invalid({ ...text, content });
 });
 
-test('content limit is exactly one MiB measured in UTF-8 bytes', () => {
-  assert.equal(MAX_UPLOAD_BYTES, 1048576);
+test('content limit is exactly 32 MiB measured in UTF-8 bytes', () => {
+  assert.equal(MAX_UPLOAD_BYTES, 32 * 1048576);
   const atLimit = 'a'.repeat(MAX_UPLOAD_BYTES);
   assert.equal(validateScanInput({ ...text, content: atLimit }).content.length, MAX_UPLOAD_BYTES);
   invalid({ ...text, content: `${atLimit}a` }, 413);

@@ -30,19 +30,21 @@ function snapshot(job) {
 }
 
 /** In-memory, session-owned static scan queue. Submitted source is never executed. */
-export async function createJobManager({ concurrency = 2, maxQueued = 8, timeoutMs = WEB_SCAN_LIMITS.timeoutMs, aiTimeoutMs = WEB_SCAN_LIMITS.aiTimeoutMs, retentionMs = 3600000, maxJobs = 100, tempParent = os.tmpdir(), workerUrl = new URL('./web-worker.js', import.meta.url) } = {}) {
+export async function createJobManager({ concurrency = 2, maxQueued = 8, maxInputBytes = 512 * 1024 * 1024, timeoutMs = WEB_SCAN_LIMITS.timeoutMs, aiTimeoutMs = WEB_SCAN_LIMITS.aiTimeoutMs, retentionMs = 3600000, maxJobs = 100, tempParent = os.tmpdir(), workerUrl = new URL('./web-worker.js', import.meta.url) } = {}) {
   bounded(concurrency, 'concurrency', 16);
   bounded(maxQueued, 'maxQueued', 100);
   bounded(timeoutMs, 'timeoutMs', 600000);
   bounded(aiTimeoutMs, 'aiTimeoutMs', 600000);
   bounded(retentionMs, 'retentionMs', 86400000);
   bounded(maxJobs, 'maxJobs', 1000);
+  bounded(maxInputBytes, 'maxInputBytes', 512 * 1024 * 1024);
   const root = await fs.mkdtemp(path.join(path.resolve(tempParent), 'agentguard-web-'));
   await fs.chmod(root, 0o700);
   const jobs = new Map();
   const waiting = [];
   const runningTasks = new Set();
-  let active = 0, closed = false, closePromise;
+  let active = 0, inputBytes = 0, closed = false, closePromise;
+  function releaseInput(job) { inputBytes -= job.inputBytes; job.inputBytes = 0; }
 
   function owned(owner, id) {
     const job = jobs.get(id);
@@ -123,6 +125,7 @@ export async function createJobManager({ concurrency = 2, maxQueued = 8, timeout
       job.cancel = undefined;
       job.input = undefined;
       if (worker) await worker.terminate().catch(() => {});
+      releaseInput(job);
       try { await cleanDirectory(job.directory); }
       catch { outcome = { error: 'scan' }; }
       if (!job.removed && !closed) {
@@ -130,9 +133,9 @@ export async function createJobManager({ concurrency = 2, maxQueued = 8, timeout
         job.updatedAt = new Date(now).toISOString();
         job.expiresAt = new Date(now + retentionMs).toISOString();
         if (outcome?.report) {
-          const { score, risk, totalFindings, coverageComplete, aiStatus } = outcome.report.summary;
+          const { score, risk, totalFindings, coverageComplete, aiStatus, band, scoreDirection, scoringVersion, highestFindingSeverity, scanCoverage } = outcome.report.summary;
           job.report = outcome.report;
-          job.summary = { score, risk, totalFindings, coverageComplete, aiStatus: aiStatus || 'not_requested', dependencyStatus: outcome.report.dependencyReview?.status || 'not_requested' };
+          job.summary = { score, risk, band, scoreDirection, scoringVersion, highestFindingSeverity, scanCoverage, totalFindings, coverageComplete, aiStatus: aiStatus || 'not_requested', dependencyStatus: outcome.report.dependencyReview?.status || 'not_requested' };
           const diagnostic = aiDiagnostic(outcome.report.ai?.errorCode);
           if (diagnostic && ['failed', 'unavailable', 'partial'].includes(job.summary.aiStatus)) {
             job.summary.aiErrorCode = outcome.report.ai.errorCode;
@@ -169,8 +172,15 @@ export async function createJobManager({ concurrency = 2, maxQueued = 8, timeout
       validateAttachments(input.externalReports, input.baseline);
       if (input.externalReports !== undefined) copied.externalReports = input.externalReports.map(report => ({ name: report.name, content: report.content }));
       if (input.baseline !== undefined) copied.baseline = input.baseline;
+      // Count encoded bytes without allocating another whole-request JSON string.
+      const bytes = Buffer.byteLength(copied.content || '') + Buffer.byteLength(copied.baseline || '')
+        + (copied.files || []).reduce((sum, file) => sum + Buffer.byteLength(file.path) + Buffer.byteLength(file.contentBase64), 0)
+        + (copied.externalReports || []).reduce((sum, report) => sum + Buffer.byteLength(report.content), 0);
+      if (inputBytes + bytes > maxInputBytes) throw failure('The scan queue has reached its upload memory budget. Retry after another scan finishes.', 429);
+      inputBytes += bytes;
       const id = randomUUID(), now = Date.now();
       const job = {
+        inputBytes: bytes,
         id, owner, input: copied, label: redact(input.kind === 'github' ? input.url : input.filename),
         status: 'queued', stage: 'queued', aiReview: copied.aiReview, dependencyReview: copied.dependencyReview, createdAt: new Date(now).toISOString(), updatedAt: new Date(now).toISOString(),
         expiresAt: new Date(now + retentionMs + (copied.aiReview ? aiTimeoutMs : timeoutMs)).toISOString(), directory: path.join(root, id), removed: false
@@ -197,7 +207,7 @@ export async function createJobManager({ concurrency = 2, maxQueued = 8, timeout
       job.removed = true;
       job.input = job.report = undefined;
       const index = waiting.indexOf(job);
-      if (index >= 0) waiting.splice(index, 1);
+      if (index >= 0) { waiting.splice(index, 1); releaseInput(job); }
       job.cancel?.();
       await job.running;
       return true;
@@ -211,6 +221,7 @@ export async function createJobManager({ concurrency = 2, maxQueued = 8, timeout
           job.removed = true;
           job.input = job.report = undefined;
           job.cancel?.();
+          if (!job.running) releaseInput(job);
         }
         jobs.clear();
         waiting.length = 0;

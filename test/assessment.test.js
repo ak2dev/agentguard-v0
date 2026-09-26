@@ -82,9 +82,9 @@ test('unknown MCP commands cannot borrow implementation coverage from unrelated 
 test('severity CI policy rejects a medium finding with Low aggregate score and preserves incomplete exit 2', async t => {
   const root = await fixture(t, { 'main.js': 'const options = {shell: true};\n' });
   const scored = run('scan', root, '--format', 'json', '--fail-on', 'medium');
-  assert.equal(scored.status, 0, scored.stderr);
+  assert.equal(scored.status, 1, scored.stderr);
   const report = JSON.parse(scored.stdout);
-  assert.equal(report.summary.risk, 'Low');
+  assert.equal(report.summary.risk, 'Medium');
   assert.equal(report.summary.highestFindingSeverity, 'medium');
   assert.match(renderText(report), /Highest finding severity: medium/);
   assert.match(renderHtml(report), /Highest finding severity<\/span><strong>medium/);

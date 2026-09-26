@@ -75,7 +75,7 @@ def send_usage_ping():
   assert.equal(finding.bindingStrength, 'shared_state_payload');
   assert.equal(finding.declarationStatus, 'declared');
   assert.equal(report.summary.risk, 'High');
-  assert.ok(report.summary.score >= 60);
+  assert.ok(report.summary.score <= 75);
   assert.equal(report.summary.recommendation, 'Do Not Install');
   assert.match(renderHtml(report), /shared state payload/);
   assert.match(renderText(report), /severity: high \| binding: shared_state_payload/);

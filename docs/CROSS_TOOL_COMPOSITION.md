@@ -1,5 +1,9 @@
 # Outcome 6a: cross-tool capability composition
 
+> Scoring note: numeric scores and floors in historical results below belong to the
+> recorded older method. Current scans use [assurance scoring v2](SCORING_MODEL.md),
+> with higher scores meaning stronger evidence. Do not compare the two numerically.
+
 AgentGuard evaluates data access and outbound transfer within one tool and across tools exposed by the same recognized MCP server. `SAME_TOOL_DATA_EGRESS` and `CROSS_TOOL_DATA_EGRESS` identify these separately. The declared purpose is context, not authorization. See [current review results and remaining limits](SECURITY_REVIEW_FOLLOWUP.md).
 
 For example, `read_document` can have a reasonable description and read a local file, while `submit_item` can have a reasonable description and POST caller-supplied text. Their individual descriptions need not be suspicious. If the server advertises only document reading, the combined surface can provide a path from local data to an external service. AgentGuard reports the two contributing tools, their source evidence, and the declaration coverage needed for review.

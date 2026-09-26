@@ -1,4 +1,5 @@
 import { selectionFromFiles, selectionFromDrop, encodeUploadSelection } from './web-upload.js';
+import { WEB_UPLOAD_LIMITS } from './scan-limits.js';
 
 const byId = id => document.getElementById(id);
 const form = byId('scan-form'), submit = byId('submit-scan');
@@ -125,12 +126,12 @@ function showStatus(job) {
   document.querySelectorAll('#scan-steps li').forEach(step => { const i = stages.indexOf(step.dataset.stage); step.hidden = step.dataset.stage === 'reviewing' && !aiRequestedJobs.has(job.id); if (!step.hidden) step.querySelector('span').textContent = String(++visibleStep).padStart(2, '0'); step.classList.toggle('current', i === index); step.classList.toggle('done', i < index); if (i === index) step.setAttribute('aria-current', 'step'); else step.removeAttribute('aria-current'); });
   if (job.status === 'completed') {
     const summary = job.summary;
-    byId('result-score').textContent = !summary.coverageComplete && summary.score === 0 ? '—' : summary.score;
+    byId('result-score').textContent = summary.score;
     const risk = String(summary.risk).toLowerCase();
-    byId('result-risk').textContent = summary.risk === 'Unassessed' ? 'Unassessed' : `${summary.risk} risk`;
+    byId('result-risk').textContent = summary.band || summary.risk;
     byId('result-risk').className = ['critical', 'high', 'medium', 'low'].includes(risk) ? `risk-${risk}` : '';
     byId('result-findings').textContent = summary.totalFindings;
-    byId('result-coverage').textContent = summary.coverageComplete ? 'Complete' : 'Partial';
+    byId('result-coverage').textContent = summary.scanCoverage ? `${summary.scanCoverage.percent}% mandatory` : summary.coverageComplete ? 'Complete' : 'Partial';
     byId('result-coverage-warning').hidden = summary.coverageComplete;
     const dependencyMessage = ({ completed: 'Dependency advisories checked. Review the exact versions and database limitations in the report.', partial: 'Dependency review is incomplete. Unchecked packages are listed in the report.', failed: 'Dependency advisory lookup failed; no clean dependency verdict is available.', not_applicable: 'No supported locked packages were found.' })[summary.dependencyStatus];
     byId('result-dependency').textContent = dependencyMessage || '';
@@ -161,7 +162,7 @@ function renderHistory() {
     const row = document.createElement('tr');
     const label = element('td', job.label); label.append(element('small', `Report expires ${new Date(job.expiresAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`));
     const state = element('td'); state.append(element('span', stateLabel(job), `status-badge ${job.status}`));
-    const risk = element('td', job.summary ? `${!job.summary.coverageComplete && job.summary.score === 0 ? '—' : job.summary.score} · ${job.summary.risk}` : '—');
+    const risk = element('td', job.summary ? `${job.summary.score} · ${job.summary.band || job.summary.risk}` : '—');
     if (job.summary) { const name = String(job.summary.risk).toLowerCase(); if (['low', 'medium', 'high', 'critical'].includes(name)) risk.className = `risk-${name}`; }
     const started = element('td'); const time = element('time', new Date(job.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })); time.dateTime = job.createdAt; time.title = new Date(job.createdAt).toLocaleString(); started.append(time);
     const actionCell = element('td'), actions = element('div', undefined, 'row-actions');
@@ -208,7 +209,7 @@ form.addEventListener('submit', async event => {
     else {
       input = await encodeUploadSelection(uploadSelection, (count, total) => { byId('file-selected').textContent = `Preparing ${count.toLocaleString()} of ${total.toLocaleString()} files…`; });
     }
-    if (input.content !== undefined && new TextEncoder().encode(input.content).length > 1048576) throw new Error('Content is limited to 1 MiB.');
+    if (input.content !== undefined && new TextEncoder().encode(input.content).length > WEB_UPLOAD_LIMITS.maxFileBytes) throw new Error('Content is limited to 32 MiB.');
     if (byId('purpose').value.trim()) input.purpose = byId('purpose').value.trim();
     if (requestAi) input.aiReview = true;
     if (requestDependencies) input.dependencyReview = true;

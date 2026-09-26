@@ -1,0 +1,879 @@
+{
+  "methodology": {
+    "version": "2.0.0",
+    "profileId": "agentguard-assurance-2.0.0",
+    "profileHash": "c4af791cc51075221002d4e8370810fe3999448d4731533a1d897fd84dcbd1d0",
+    "implementationHash": "4a823ef9b064be38507bf9d09997b61b18654ae8a1af9ceaac238601d3a8cf15"
+  },
+  "kind": "synthetic_sensitivity_not_empirical_calibration",
+  "scenarios": [
+    {
+      "name": "No evidence",
+      "score": 0,
+      "band": "Insufficient security evidence",
+      "highestFindingSeverity": "none",
+      "coverage": 0,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 0,
+        "withheldObligations": 48,
+        "evidenceScore": 0,
+        "riskCeiling": 100,
+        "gateDeduction": 0,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 0
+    },
+    {
+      "name": "Every scanner clean; controls unverified",
+      "score": 50,
+      "band": "Partially verified posture",
+      "highestFindingSeverity": "none",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 24,
+        "withheldObligations": 24,
+        "evidenceScore": 50,
+        "riskCeiling": 100,
+        "gateDeduction": 0,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 0
+    },
+    {
+      "name": "Full independently attested assurance (synthetic)",
+      "score": 100,
+      "band": "Fully evidenced posture within scope",
+      "highestFindingSeverity": "none",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 48,
+        "withheldObligations": 0,
+        "evidenceScore": 100,
+        "riskCeiling": 100,
+        "gateDeduction": 0,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 0
+    },
+    {
+      "name": "indicator info",
+      "score": 100,
+      "band": "Fully evidenced posture within scope",
+      "highestFindingSeverity": "info",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 48,
+        "withheldObligations": 0,
+        "evidenceScore": 100,
+        "riskCeiling": 100,
+        "gateDeduction": 0,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "indicator low",
+      "score": 97,
+      "band": "Strong evaluated posture",
+      "highestFindingSeverity": "low",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 47,
+        "withheldObligations": 1,
+        "evidenceScore": 97.91666666666667,
+        "riskCeiling": 99,
+        "gateDeduction": 0,
+        "roundingDeduction": 0.9166666666666714,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "indicator medium",
+      "score": 97,
+      "band": "Strong evaluated posture",
+      "highestFindingSeverity": "medium",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 47,
+        "withheldObligations": 1,
+        "evidenceScore": 97.91666666666667,
+        "riskCeiling": 99,
+        "gateDeduction": 0,
+        "roundingDeduction": 0.9166666666666714,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "indicator high",
+      "score": 97,
+      "band": "Strong evaluated posture",
+      "highestFindingSeverity": "high",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 47,
+        "withheldObligations": 1,
+        "evidenceScore": 97.91666666666667,
+        "riskCeiling": 99,
+        "gateDeduction": 0,
+        "roundingDeduction": 0.9166666666666714,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "indicator critical",
+      "score": 75,
+      "band": "Substantially verified posture",
+      "highestFindingSeverity": "critical",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 47,
+        "withheldObligations": 1,
+        "evidenceScore": 97.91666666666667,
+        "riskCeiling": 75,
+        "gateDeduction": 22.91666666666667,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "substantiated info",
+      "score": 100,
+      "band": "Fully evidenced posture within scope",
+      "highestFindingSeverity": "info",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 48,
+        "withheldObligations": 0,
+        "evidenceScore": 100,
+        "riskCeiling": 100,
+        "gateDeduction": 0,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "substantiated low",
+      "score": 95,
+      "band": "Strong evaluated posture",
+      "highestFindingSeverity": "low",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 99,
+        "gateDeduction": 0,
+        "roundingDeduction": 0.8333333333333286,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "substantiated medium",
+      "score": 95,
+      "band": "Strong evaluated posture",
+      "highestFindingSeverity": "medium",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 99,
+        "gateDeduction": 0,
+        "roundingDeduction": 0.8333333333333286,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "substantiated high",
+      "score": 75,
+      "band": "Substantially verified posture",
+      "highestFindingSeverity": "high",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 75,
+        "gateDeduction": 20.83333333333333,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "substantiated critical",
+      "score": 50,
+      "band": "Partially verified posture",
+      "highestFindingSeverity": "critical",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 50,
+        "gateDeduction": 45.83333333333333,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "demonstrated info",
+      "score": 100,
+      "band": "Fully evidenced posture within scope",
+      "highestFindingSeverity": "info",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 48,
+        "withheldObligations": 0,
+        "evidenceScore": 100,
+        "riskCeiling": 100,
+        "gateDeduction": 0,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "demonstrated low",
+      "score": 95,
+      "band": "Strong evaluated posture",
+      "highestFindingSeverity": "low",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 99,
+        "gateDeduction": 0,
+        "roundingDeduction": 0.8333333333333286,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "demonstrated medium",
+      "score": 75,
+      "band": "Substantially verified posture",
+      "highestFindingSeverity": "medium",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 75,
+        "gateDeduction": 20.83333333333333,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "demonstrated high",
+      "score": 50,
+      "band": "Partially verified posture",
+      "highestFindingSeverity": "high",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 50,
+        "gateDeduction": 45.83333333333333,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "demonstrated critical",
+      "score": 25,
+      "band": "Basic assessed posture",
+      "highestFindingSeverity": "critical",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 25,
+        "gateDeduction": 70.83333333333333,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "Gitleaks completed",
+      "score": 100,
+      "band": "Fully evidenced posture within scope",
+      "highestFindingSeverity": "none",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 48,
+        "withheldObligations": 0,
+        "evidenceScore": 100,
+        "riskCeiling": 100,
+        "gateDeduction": 0,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 0
+    },
+    {
+      "name": "Gitleaks not_executed",
+      "score": 93,
+      "band": "Strong evaluated posture",
+      "highestFindingSeverity": "none",
+      "coverage": 95,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 45,
+        "withheldObligations": 3,
+        "evidenceScore": 93.75,
+        "riskCeiling": 99,
+        "gateDeduction": 0,
+        "roundingDeduction": 0.75,
+        "administrativeGates": [
+          {
+            "id": "incomplete-requested-checks",
+            "ceiling": 99,
+            "reason": "Requested non-advisory analyzer did not complete",
+            "analyzers": [
+              "gitleaks"
+            ]
+          }
+        ],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 0
+    },
+    {
+      "name": "Gitleaks partial",
+      "score": 93,
+      "band": "Strong evaluated posture",
+      "highestFindingSeverity": "none",
+      "coverage": 95,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 45,
+        "withheldObligations": 3,
+        "evidenceScore": 93.75,
+        "riskCeiling": 99,
+        "gateDeduction": 0,
+        "roundingDeduction": 0.75,
+        "administrativeGates": [
+          {
+            "id": "incomplete-requested-checks",
+            "ceiling": 99,
+            "reason": "Requested non-advisory analyzer did not complete",
+            "analyzers": [
+              "gitleaks"
+            ]
+          }
+        ],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 0
+    },
+    {
+      "name": "Gitleaks failed",
+      "score": 93,
+      "band": "Strong evaluated posture",
+      "highestFindingSeverity": "none",
+      "coverage": 95,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 45,
+        "withheldObligations": 3,
+        "evidenceScore": 93.75,
+        "riskCeiling": 99,
+        "gateDeduction": 0,
+        "roundingDeduction": 0.75,
+        "administrativeGates": [
+          {
+            "id": "incomplete-requested-checks",
+            "ceiling": 99,
+            "reason": "Requested non-advisory analyzer did not complete",
+            "analyzers": [
+              "gitleaks"
+            ]
+          }
+        ],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 0
+    },
+    {
+      "name": "Gitleaks unsupported",
+      "score": 93,
+      "band": "Strong evaluated posture",
+      "highestFindingSeverity": "none",
+      "coverage": 95,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 45,
+        "withheldObligations": 3,
+        "evidenceScore": 93.75,
+        "riskCeiling": 99,
+        "gateDeduction": 0,
+        "roundingDeduction": 0.75,
+        "administrativeGates": [
+          {
+            "id": "incomplete-requested-checks",
+            "ceiling": 99,
+            "reason": "Requested non-advisory analyzer did not complete",
+            "analyzers": [
+              "gitleaks"
+            ]
+          }
+        ],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 0
+    },
+    {
+      "name": "1 duplicate high findings",
+      "score": 75,
+      "band": "Substantially verified posture",
+      "highestFindingSeverity": "high",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 75,
+        "gateDeduction": 20.83333333333333,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "10 duplicate high findings",
+      "score": 75,
+      "band": "Substantially verified posture",
+      "highestFindingSeverity": "high",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 75,
+        "gateDeduction": 20.83333333333333,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "100 duplicate high findings",
+      "score": 75,
+      "band": "Substantially verified posture",
+      "highestFindingSeverity": "high",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 75,
+        "gateDeduction": 20.83333333333333,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "1000 duplicate high findings",
+      "score": 75,
+      "band": "Substantially verified posture",
+      "highestFindingSeverity": "high",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 75,
+        "gateDeduction": 20.83333333333333,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "Clean repository, 1 files",
+      "score": 100,
+      "band": "Fully evidenced posture within scope",
+      "highestFindingSeverity": "none",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 48,
+        "withheldObligations": 0,
+        "evidenceScore": 100,
+        "riskCeiling": 100,
+        "gateDeduction": 0,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 0
+    },
+    {
+      "name": "Clean repository, 10000 files",
+      "score": 100,
+      "band": "Fully evidenced posture within scope",
+      "highestFindingSeverity": "none",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 48,
+        "withheldObligations": 0,
+        "evidenceScore": 100,
+        "riskCeiling": 100,
+        "gateDeduction": 0,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 0
+    },
+    {
+      "name": "Several high findings in separate domains",
+      "score": 75,
+      "band": "Substantially verified posture",
+      "highestFindingSeverity": "high",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 40,
+        "withheldObligations": 8,
+        "evidenceScore": 83.33333333333333,
+        "riskCeiling": 75,
+        "gateDeduction": 8.333333333333329,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "12afbc72f55dbd3af70e61b8bc3d336a0aeb6bf0cd79c185d46d0ddc1c203536",
+          "242f396df3c44d6126ac14b6cb3c6a7eae49c16dd734f36b587130de89c0e2ab",
+          "31fdb331580b3c943101e12a0d641aa036b164d59587b00a4d2fdc4824c73510",
+          "e9fd5e05e3775203fc2d64860db2071105823cfb998d357a3d798ed121444f18"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 4
+    },
+    {
+      "name": "Many independent low findings",
+      "score": 95,
+      "band": "Strong evaluated posture",
+      "highestFindingSeverity": "low",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 99,
+        "gateDeduction": 0,
+        "roundingDeduction": 0.8333333333333286,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "01b5a3f8ad29da1c2fb41daad6d87ca5e214fd59bda826a002830364e72bd197",
+          "054043926dccefa084c1e052dbd70f9ad9b26a8057fabf47fbe29a225df2b137",
+          "1534d4fd715c93714bae65be784fc6cf613c57fb67b7f9e9195ecd946d36b279",
+          "16215056e9d3b1f4cd4bd3917fa57591539a600f69e84f560a140430b04cd84e",
+          "1781c0288d39033fd41a81b0de039a3f000e9f033f9a0dedf27f62a0f67d644e",
+          "182e3a94082deb115357e2dfc69e8c01b685b8d16d3e657f9b4a35f9eb20e265",
+          "1a5a9655be14796cb1a8bb82f03fde47c1d25e8350aa77fae17d784ecabf8a6c",
+          "22725e60fc2aa206adc773eb43bd7b3ea253d0f3554dfe6ec970dabf806c7f64",
+          "260237944ccfb1281874554978ac57971d32d50a8b8f2c01f54b79fde5ee1493",
+          "26ad3243f9ba9f23f3aeb016fd825b22692ff91e5adb54f0d2da56a775a25a32",
+          "277f65a13cb89129678866d7a8019a1819d4ee9cb4a6ca70ab0bd6bebc376d7c",
+          "27859bc4190c839b0b079c39862b6f4dde0aa0c64774ea4b868eea6aa0ed8fd7",
+          "2872c055b08f00afd15d30e0cd8e2f417b94c138db6e0272e9e7a5ff5653c874",
+          "2b3ffe5fa59089ee96ecdc3d16324b00affaa77d52683c4ba4b3fe19dbf7e565",
+          "301475e45db426d2d267c28dcba85d77303eb13844485492ed31a546bb91a4f7",
+          "3307fdef6cb55c91faf4c000505c0317df281cdde643040c71a7ae60d500bf98",
+          "3351925c79d6c47de3550e638a4a0f641b27c5118e15fb2d858bf7e70b742c7e",
+          "3578ea0a8fee0ceefbe48d93b7da69aa79fa1aa8b0d918256e954c0e1ff18dc6",
+          "3f16685fa5f417737db3f7dbc5343a5e263a53b20ff0825caafdf8d317e069b4",
+          "42838f875c384c4cef6ca3beba8977c9c148dde731cc8340b90078089bcfcc41",
+          "42caf613386ed60ea4451c1c2f48419b7e994d3ee6613957b21ed887dfb558dc",
+          "4786dd1f95241698538623ef9190f05e55f2ef4d8cd075566b47dbfd1afd40a1",
+          "490b3b13de7dcf42ecd4a696d6cc25e462704e3e987cc1498ed5c921fd72a6d2",
+          "4c5abcecad544a7a6592fe531d54ee3d584101f51844b9ee7247cb95890fee9d",
+          "4cb9cd971e1600b9ea8cfa7f8279434844113feb7d7c0582d31d7fdaec75bf7b",
+          "5210a16e30945562608a0d761f0ba4ba759a78699f8a42637b98d7aca18ad584",
+          "5361db08ac7f6813aa5508a66a2c5fa654b139cbfef719986f57bed1b2a03216",
+          "53894c78666502364cbc4f3a5f969441ad1995a361df7d1118fd8b61efa3c396",
+          "597f600b27fe97f2f8f94d6a288707a0fba12dcb4c19bf0aa74b32d20ffbc281",
+          "5c2ce79907268f4bc0abb081aca2e603013b41ee114f5c28514dfc8a19708e4d",
+          "6210945c6a74654f9f7d2f46d0805cc83f2642aa8cae380ac1c9c71a274c8457",
+          "63390662e3a1944af25b2e9edbff1d899907db2ae475fdbe023e6f2de5183c0a",
+          "6340ee0c8857118f53c32fbcf7888067d2c79b87e132714e66c93156e1b4359c",
+          "68faa86d182f8b90d1067b1207440db3d5bcb733ebad22f304b4084a73b420c6",
+          "6afc80e3aa2c3596f9eafd8c7117984c18773dc0fbcb137063c9dd2522d8e3e3",
+          "6d4a30c0579e7666180084bbcadc1f6e043947a2857df08d79c8e8a552dfe3ca",
+          "6dd0fa702846a0871273b18d42f8ed520a3e260f497681105705af7d70648ebb",
+          "6ebbeb72373d0d7f768227bb1fabe91c2be02f72b26defc36623938a1a896bce",
+          "71e7a31222ae90d7e84c4acce4f22155d6514830cd0bd2ddb384f31fea9e30e1",
+          "72a2fc7d3fe6f40f725ee349735d3d73173717f5edbc5d98a82e1ba8e4a87093",
+          "7487ed62b52f9d3c9cf0f10fecddb432fd00a080bb73519ed44b3bf5aeefca48",
+          "769fea837ad4d0bd6bfa6b116179051994f957c11cd12fa18a0f54e01d76ffce",
+          "7a14066cddce16e7abea1dbbc9816398b24bb7875905805e5f237fa2f5ecf291",
+          "7b441394062bc164deb32a58dab3d3700e6be290e5b7cac2c189239a14be2fc6",
+          "7daa8b510e24efb587207afb01fee386383c56825f2c01d38c9c6d965dd91e65",
+          "7e5b91bbc39053e1d8f10a50373521ba240e85db2fb4ee9ba038ce753883da4e",
+          "7fd579dee36a722589463cc0d8d40e3bf648320fa2013aeff82bf2b4d8bdb210",
+          "814adb53497a0666af29191fb4b59299281e1aaaa36e3a2e2fef5e168703e6a1",
+          "827af14cd4e09636ee9dafef7d3ef5e2ec98a7b84c824fff232cc98aee2a7700",
+          "83eea9cae332f1f8938a5a2eccb184dc599e71ac9ccf8f42d0e9d8aeb0fcd5ce",
+          "8560aaab4e50bc354b5460c59a250bbe332cb867c930f86bffdf4cb0ffc86ffa",
+          "89cf628b05fecaadbda092339dbf1597deadb63219c9134cb8c265545c8cc51c",
+          "8a9b1e0415f264c4b18970b5649580e6d2a2bb8dae00da2ecce190b4d1ee9617",
+          "8ed2bbed4529af917b4e92f3de5fa800c5ab861e78285da429ee6a5b8e429edf",
+          "9020241d809aa796a8cc674bad7bfa3dd0d896884a3cdcb8e2ffdf2aa78819a5",
+          "97de0262002738d9b4861a691c4d046f00cd78f413aea7592ae8e9c6312be48d",
+          "9995dfb33cf3211f3e8b6af3fbe585e4ec3d6609cf3cfe596b2a39010197af02",
+          "9bc20a009b59a618503fe1ee158c8ba4760dc7c8c9fcd774289d3c096c1d0ace",
+          "9ebabd0c122487e2ac4ef36b704431eb37efe4d48e37b676c6cfbbb7422f7a03",
+          "9ebf416cc4674e55cfd57fc2718206f6e7c62202d2365eb0cd67f8b27d311cac",
+          "9f51e36a402fb0cbc650cd4c4ca210e3506e40e59f2706eb1ab1bd5179910347",
+          "a04b56c27503a0c5931570369b4b88be415de634ca44edbf077c026150917abb",
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232",
+          "a49f91d46e96f3815c899427aa2fb2b3c57602631d1c0b696344026c292507bf",
+          "a544239f5c27839e16677b1cbe476ca2aff0f840391872f3d5b835d53e89bd55",
+          "a6a7c0e3338461e8919fa23a680cf1195f66bb37458a93af149ec2bd4e8ed810",
+          "a75b9a657eaadcc1004244b636f03a385467c20ad71e4e084bc83c9b30ff2c03",
+          "ab43cb94fca0fce81fb8019ee87449a2a5661af22e370472a91240ce83056274",
+          "ae6e42e6c847fd768ec6d8829f610f1f02fbac3288d048af04362fb9a6204432",
+          "b151af2ce255f0d3ea86a23e03f387a4222dd52544fde02a1a9f62fe9e5ec3d2",
+          "b605b510245477438345aed79cacfc089bda51edfa676814758e83ef8b30bf5d",
+          "b7d9f60bc639a7cd6c0e1b8863c8ac036b4e3331a3e8b18e4bc097ba84063197",
+          "b8f0204baf9bb02546cfee0d5b4251fd68f639b2e3d2a16aae0b2954c08d2c2d",
+          "badffca012c9f89de6896eb96bd168b8f0cb7d224a85381fec175e3db8ea1bec",
+          "bc0751b2296d54b3f0512700248dc5488171388106e7324d621ba6b6fdf822d7",
+          "bc848dd1ba9d47a1bd02129fe881e4fbf19af884a05aeedf83cb569799dab01a",
+          "c112aecf3ee93b4e27a0f197591f3fe7dde4cc36b64c840eee804d184763b17c",
+          "c1a124011201088df335a87e0bf549e050cd5553a2646f6859904f552ba9de3e",
+          "c2a8084e87c35b21e1ca2b56f8a774d49d72775e957fc4d505c3262cb5763a72",
+          "c7490d81fe0628506367c723790d97c91467e5890a6b187d6b63fdff1b46ad8f",
+          "c8fd169cb2e04f24db5ab70f7fbf68034b364e8d9d527f6dea54bc64ce251cd2",
+          "cea92fc8e8284dea0ebf266ea85996c396781f230083b38dcb7524d01a044eae",
+          "cf1be690df4e75f7a15adcf90c334b43f419bba0e6706ca5c746a517c3f477a8",
+          "d4fcf308e71b0d37129e6c1b23c7c3dafd9e51dea598c9e6d4911cf132a92439",
+          "d8f2b9f6b64001ab5b857a2689bb5b8e50cab764a6a3d1f62e56c31fb27706a3",
+          "dc18ae1dabc3391df3f15f2e2a5610c906dd179d19783f4eae0765990882265c",
+          "e0807e64e83a741807941bddee0ed8bc1ff957447277d90d9bdffe3cbbeefe9d",
+          "e5e63bab5778336be59e022262fec6ff32d16c75867b445b9b6c0eff3f05542b",
+          "eb7f3bcfc31def5c6d41e7e5b2355c75ea120404c4ab7a947c59b30749fb1f11",
+          "ec842fc71afca129e4aba9cb7a3fa98512cbdfb5673a686f0e4055df149595f7",
+          "ee7207c5e6100abc06f925b29e3acd2584399896cb1303cff5af51bce6eaddda",
+          "ef9b0b132c736e560ac68ef9ee80d3cdeecb1af60f04694d4825141a0ae9ee6f",
+          "f243f812237d2c4bc9e356bcff55e5e4fdb936146eb297f538566403f01ceda8",
+          "f2a05f1f488298d0744ed08e11bd98da49efe763db0ed816b5043fdad841059f",
+          "f2cda7d9fe91af12011d96f07aafa95c3e35d0e721b393b6db7c04913bee0819",
+          "f3f3966cea98ec9a890b59cda611b98de79419f816cd0cb226447c6a5b355075",
+          "f8b879e9d6b9908c2c33955b4f2cfe5969b427dcccba1e4a2a544f9c05dcc52b",
+          "fbb2190ff618e00cc1873565c04a16d4e14de9d473df10e98a5c4cbf6d5cfe9d",
+          "fce8115211e51a64fd26812318c5c3fe2e4dff6732739121f9f87f525fd16b87",
+          "fe45366d37a3fa971ec8f54a14e1597544f2f9ad6bde1476ffc2d7883ef155a9"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 100
+    },
+    {
+      "name": "Dangerous MCP permissions",
+      "score": 75,
+      "band": "Substantially verified posture",
+      "highestFindingSeverity": "high",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 75,
+        "gateDeduction": 20.83333333333333,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "df36142360029259061b2e0a16dd8078a704bfe5f59a56e60ef0e30390ce746f"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "Prompt injection indicator",
+      "score": 75,
+      "band": "Substantially verified posture",
+      "highestFindingSeverity": "critical",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 47,
+        "withheldObligations": 1,
+        "evidenceScore": 97.91666666666667,
+        "riskCeiling": 75,
+        "gateDeduction": 22.91666666666667,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    },
+    {
+      "name": "Malicious skill with demonstrated critical execution",
+      "score": 25,
+      "band": "Basic assessed posture",
+      "highestFindingSeverity": "critical",
+      "coverage": 100,
+      "evidence": {
+        "availableObligations": 48,
+        "verifiedObligations": 46,
+        "withheldObligations": 2,
+        "evidenceScore": 95.83333333333333,
+        "riskCeiling": 25,
+        "gateDeduction": 70.83333333333333,
+        "roundingDeduction": 0,
+        "administrativeGates": [],
+        "bindingGroups": [
+          "a46822eb8bfee0e66b0561caa2294e5027eae73529f54eb047907e3cfacc4232"
+        ],
+        "formula": "floor(min(100 × verified obligations / 48, minimum unresolved-risk ceiling))"
+      },
+      "groups": 1
+    }
+  ],
+  "conclusions": [
+    "Severity and evidence-strength increases never improve scores. Confirmed critical behavior caps assurance at 25.",
+    "One missing mandatory check withholds analysis and subsequent control/validation credit in affected domains; failures remain visible.",
+    "Duplicate findings and benign file volume do not change the score.",
+    "Risk gates create intentional discontinuities. Scores are an ordinal assurance rubric, not linear expected loss.",
+    "Additional same-domain findings can leave the score unchanged; the evidence ledger and risk list must accompany the number.",
+    "Evidence-limited static scans can share a score despite different vulnerabilities. Highest severity and risk ceilings remain separate."
+  ]
+}

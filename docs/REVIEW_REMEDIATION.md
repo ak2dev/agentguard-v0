@@ -1,5 +1,9 @@
 # Review remediation and remaining work
 
+> Scoring note: numeric scores and floors in historical results below belong to the
+> recorded older method. Current scans use [assurance scoring v2](SCORING_MODEL.md),
+> with higher scores meaning stronger evidence. Do not compare the two numerically.
+
 This change responds to the 11 September 2026 review of AgentGuard 0.1.0. It changes the active project at the workspace root; the nested `agentguard/` archival copy and historical evaluation reports are unchanged. The scanner remains a heuristic research prototype. A completed assessment describes its stated scope, not installation safety.
 
 ## Correctness boundaries implemented

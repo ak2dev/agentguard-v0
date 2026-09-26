@@ -37,6 +37,32 @@ async function until(read, predicate, timeout = 10000) {
 }
 const finished = job => job && ['completed', 'failed'].includes(job.status);
 
+test('real worker stages uploads above the old folder and per-file limits with honest coverage', async t => {
+  const { manager } = await fixture(t);
+  const contentBase64 = Buffer.alloc(11 * 1024 * 1024, 32).toString('base64');
+  const job = manager.submit('alice', { kind: 'files', filename: 'large-skill', files: [
+    { path: 'SKILL.md', contentBase64: Buffer.from('# Summarize supplied text.').toString('base64') },
+    ...Array.from({ length: 3 }, (_, i) => ({ path: `${i}.bin`, contentBase64 }))
+  ] });
+  const result = await until(() => manager.get('alice', job.id), finished, 30000);
+  assert.equal(result.status, 'completed', result.error);
+  const report = manager.getReport('alice', job.id);
+  assert.equal(report.summary.coverageComplete, false, 'Accepting assets does not claim they were analyzed');
+});
+
+test('queue input memory budget rejects overload and recovers after queued and running cancellations', async t => {
+  const { manager } = await fixture(t, { concurrency: 1, maxInputBytes: 20, workerUrl: hangingWorker });
+  const input = { kind: 'text', filename: 'SKILL.md', content: '1234567890' };
+  const first = manager.submit('alice', input);
+  const second = manager.submit('alice', input);
+  assert.throws(() => manager.submit('alice', input), error => error.statusCode === 429 && /memory budget/.test(error.message));
+  await manager.remove('alice', second.id);
+  const third = manager.submit('alice', input);
+  await manager.remove('alice', first.id);
+  const fourth = manager.submit('alice', input);
+  assert.ok(third.id && fourth.id);
+});
+
 test('queue preserves independent scanner attachments and baseline through the real worker', async t => {
   const { manager } = await fixture(t);
   const initial = manager.submit('alice', { kind: 'text', filename: 'SKILL.md', content: '# Helper\nSummarize documents.' });

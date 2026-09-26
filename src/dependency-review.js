@@ -402,7 +402,8 @@ export async function reviewDependencies(records, options = {}) {
         description: `The exact declared package version matched ${id} in ${source.name}. ${advisory ? 'Advisory details were retrieved.' : 'Advisory details could not be retrieved.'} This identifies a known package advisory, not a demonstrated exploitable path in this extension.${severity.advisorySeverity === 'unknown' ? ' Advisory severity is unknown; medium is a review priority, not a CVSS estimate.' : ''}`,
         recommendation: `Review ${id}, confirm applicability, and update the locked dependency to a maintained version outside its affected range.`,
         source: 'dependency', confidence: advisory ? 'high' : 'medium', advisoryId: id, advisoryUrl: `https://osv.dev/vulnerability/${encodeURIComponent(id)}`,
-        package: { name: item.name, version: item.version, ecosystem: item.ecosystem, relationship: item.relationship }
+        package: { name: item.name, version: item.version, ecosystem: item.ecosystem, relationship: item.relationship },
+        risk_context: {aliases:[id,...(advisory?.aliases||[])], exposure:'unknown'}
       });
     }
   }

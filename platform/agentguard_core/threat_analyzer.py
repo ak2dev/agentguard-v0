@@ -67,7 +67,9 @@ class ThreatAnalyzer:
                             (" CISA lists " + ", ".join(item["cveID"] for item in kev) + " as exploited in the wild; this scan does not demonstrate exploitation here." if kev else " Package installation and runtime reachability are unverified.")),
                         remediation=f"Review https://osv.dev/vulnerability/{quote(advisory['id'],safe='')} and update to a maintained version outside the affected range.",
                         evidence_kind=EvidenceKind.inferred,analyzer=self.name,analyzer_version="offline-osv-v1:"+self.snapshot,
-                        rule_version=rules,artifact_sha256=context.artifact.sha256,policy_version=context.policy_version)
+                        rule_version=rules,artifact_sha256=context.artifact.sha256,policy_version=context.policy_version,
+                        risk_context={"aliases":aliases,"known_exploited":bool(kev),"package":{"name":package["name"],"version":package["version"],"ecosystem":ecosystem},
+                            "advisory_source":"OSV","snapshot_id":self.snapshot,"exposure":"unknown"})
                     findings.append(finding)
                     if len(findings)>=2000:
                         issues.append("Finding budget reached; additional results omitted.")

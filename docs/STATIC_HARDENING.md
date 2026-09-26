@@ -1,5 +1,9 @@
 # Static analysis and source-sharing safeguards
 
+> Scoring note: numeric scores and floors in historical results below belong to the
+> recorded older method. Current scans use [assurance scoring v2](SCORING_MODEL.md),
+> with higher scores meaning stronger evidence. Do not compare the two numerically.
+
 AgentGuard inspects target files without importing them, evaluating them, installing dependencies, or running their launch commands. The September 2026 hardening addresses five independently reproducible gaps: multiline configuration secrets, comment-marker confusion, excluded executable entry points, wrapped prompt instructions, and costly long-line matching.
 
 ## Structural secret handling

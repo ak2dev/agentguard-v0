@@ -123,13 +123,11 @@ The AI report tab records status, selected-file coverage, model, requests, token
 usage when returned, supported new findings, and advisory reviews of static
 findings. The JSON, HTML, text and SARIF exports retain that information.
 Static reviews can say supported, likely false positive, or uncertain. They do
-not erase a static finding or automatically lower its score. Scoring version 1.2
-avoids counting corroboration twice when a AI finding matches one compatible
-static rule at an overlapping source location. The shared contribution uses the
-higher weight; all evidence and finding provenance remain in the report.
-Any high finding sets a score floor of 60; any critical finding sets a floor of 80.
-Ambiguous matches and distinct issues remain separate. The score is a review
-priority, not a probability or independently validated detection rate.
+not erase a static finding. Scoring v2 treats model findings and verdicts as
+advisory: they cannot change the deterministic assurance score, create risk
+ceilings, earn control evidence or clear scanner findings. Corroborating records
+retain provenance without multiplying risk. See [the current model](SCORING_MODEL.md).
+Historical score floors and model severity weights apply only to historical reports.
 
 Partial source coverage, invalid model output, unavailable credentials, provider
 errors and timeouts remain visible. If requested AI Review is incomplete, the

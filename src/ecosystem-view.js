@@ -31,7 +31,7 @@ export function ecosystemPanels(report) {
     <ul class="limitations">${[...(unified?.coverage.issues || []), ...(unified?.limitations || [])].map(item => `<li>${e(item)}</li>`).join('')}</ul>`)
     + section('changes-panel', 'Risk change between versions', diff?.status === 'compared' ? `
     <p class="subtitle">Baseline: ${e(diff.baseline.target)} · ${e(diff.baseline.createdAt)}</p>
-    <div class="panel"><h3>Score ${diff.score.before} → ${diff.score.after} (${diff.score.change > 0 ? '+' : ''}${diff.score.change})</h3><p>${diff.comparable ? 'Assessment settings are comparable within the recorded scope.' : 'Comparison is limited by coverage or changed settings.'}</p></div>
+    <div class="panel"><h3>Score ${diff.score.before} → ${diff.score.after} (${diff.score.change===null?'methodologies differ':`${diff.score.change > 0 ? '+' : ''}${diff.score.change}`})</h3><p>${diff.comparable ? 'Assessment settings are comparable within the recorded scope.' : 'Comparison is limited by coverage or changed settings.'}</p></div>
     <ul class="limitations">${diff.reasons.map(item => `<li>${e(item)}</li>`).join('')}</ul>
     <h3>New findings (${diff.findings.added.length})</h3>${table(['Severity', 'Finding', 'Location'], diff.findings.added.map(row => [row.severity, row.title, `${row.file}:${row.line}`]))}
     <h3>Changed severity (${diff.findings.changed.length})</h3>${table(['Finding', 'Before', 'After'], diff.findings.changed.map(row => [row.after.title, row.before.severity, row.after.severity]))}

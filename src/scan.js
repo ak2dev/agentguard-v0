@@ -3,7 +3,7 @@ import { performance } from 'node:perf_hooks';
 import { acquireTarget } from './acquire.js';
 import { analyzeProject, redact } from './static.js';
 import { runDynamic } from './dynamic.js';
-import { scoreFindings } from './risk.js';
+import { scoreLegacyReport } from './scoring-adapters.js';
 import { getAiConfig, reviewWithAi } from './ai-review.js';
 import { analyzeWithDeadline } from './analysis-isolation.js';
 import { reviewDependencies } from './dependency-review.js';
@@ -60,21 +60,13 @@ export async function scanTarget(target, options = {}) {
     const overallCoverage = assessmentCoverage(analysis, dependencyReview, dynamic, ai, options);
     overallCoverage.gates.scannerImports = unified.status === 'not_requested' ? null : unified.coverage.complete;
     if (!unified.coverage.complete) { overallCoverage.complete = false; overallCoverage.issues.push({ phase: 'scannerImports', reasons: unified.coverage.issues }); }
-    const staticComplete = ['sourceAnalysis', 'composition', 'dependencyInventory', 'advisoryLookup', 'scannerImports'].every(phase => overallCoverage.gates[phase] !== false);
-    const staticSummary = scoreFindings(staticFindings, { complete: staticComplete });
-    const summary = scoreFindings(findings, {
-      complete: overallCoverage.complete,
-      dynamicStatus: dynamic.status
-    });
-    summary.aiStatus = ai.status;
-    summary.dependencyStatus = dependencyReview.status;
     const scope = assessmentScope(analysis, dependencyReview, dynamic, ai);
     const manifest = await scanManifest(analysis, acquired, options, dynamic);
     const report = {
       schemaVersion: '1.1', tool: { name: 'AgentGuard', version: '0.1.0' }, id: randomUUID(),
       createdAt: new Date().toISOString(), target: acquired.label, acquisition: { kind: acquired.kind, ref: acquired.ref || null, resolvedCommit: acquired.resolvedCommit || null },
       durationMs: Math.round((performance.now() - started) * 100) / 100,
-      metadata: analysis.metadata, summary, staticSummary, findings,
+      metadata: analysis.metadata, findings,
       capabilities: analysis.capabilities, permissions: analysis.permissions,
       endpoints: analysis.endpoints, dependencies: analysis.dependencies,
       coverage: { ...analysis.coverage, sourceAnalysisComplete: analysis.coverage.complete, scope: 'source-analysis' },
@@ -94,9 +86,10 @@ export async function scanTarget(target, options = {}) {
     if (!report.capabilityGraph.coverage.complete) {
       report.assessmentCoverage.complete = false;
       report.assessmentCoverage.issues.push({ phase: 'capabilityGraph', reasons: ['Capability graph output was capped.'] });
-      report.summary = { ...scoreFindings(findings, { complete: false, dynamicStatus: dynamic.status }), aiStatus: ai.status, dependencyStatus: dependencyReview.status };
-      report.staticSummary = scoreFindings(staticFindings, { complete: false });
     }
+    const scored = scoreLegacyReport(report);
+    report.summary = {...scored.summary,aiStatus:ai.status,dependencyStatus:dependencyReview.status};
+    report.staticSummary = scored.staticSummary;
     report.riskDiff = baseline ? compareReports(baseline, report) : { status: 'not_requested' };
     // Final output boundary: neutralize control characters and apply a second redaction pass.
     function clean(value) {

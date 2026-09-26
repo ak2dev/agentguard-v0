@@ -4,7 +4,7 @@ import { validateUploadPath, validateUploadPaths } from './web-upload.js';
 import { validateAttachments } from './scanner-import.js';
 import { parseBaseline } from './risk-diff.js';
 
-export const MAX_UPLOAD_BYTES = 1024 * 1024;
+export const MAX_UPLOAD_BYTES = WEB_UPLOAD_LIMITS.maxFileBytes;
 export const SUPPORTED_FILE_TYPES = Object.freeze([
   '.md', '.txt', '.json', '.jsonc', '.yaml', '.yml', '.toml', '.ini', '.conf', '.config',
 ]);
@@ -68,7 +68,7 @@ export function validateFileBundle(value) {
   try { validateUploadPath(filename); } catch (error) { fail(error.message); }
   if (filename.includes('/')) fail('Use one folder name, without a local filesystem path.');
   if (!Array.isArray(value.files) || !value.files.length) fail('Choose files or a folder containing files.');
-  if (value.files.length > WEB_UPLOAD_LIMITS.maxFiles) throw new WebInputError('The selection exceeds the 5,000 file upload limit.', 413);
+  if (value.files.length > WEB_UPLOAD_LIMITS.maxFiles) throw new WebInputError(`The selection exceeds the ${WEB_UPLOAD_LIMITS.maxFiles.toLocaleString('en-US')} file upload limit.`, 413);
   const files = [];
   let totalBytes = 0;
   for (const file of value.files) {
@@ -76,11 +76,11 @@ export function validateFileBundle(value) {
     if (keys.length !== 2 || !keys.includes('path') || !keys.includes('contentBase64')) fail('Each uploaded file needs only a relative path and base64 content.');
     try { validateUploadPath(file.path); } catch (error) { fail(error.message); }
     if (typeof file.contentBase64 !== 'string') fail('Uploaded file content must be base64 encoded.');
-    if (file.contentBase64.length > Math.ceil(WEB_UPLOAD_LIMITS.maxFileBytes / 3) * 4) throw new WebInputError('Each uploaded file must be no larger than 1 MiB.', 413);
+    if (file.contentBase64.length > Math.ceil(WEB_UPLOAD_LIMITS.maxFileBytes / 3) * 4) throw new WebInputError('Each uploaded file must be no larger than 32 MiB.', 413);
     const bytes = Buffer.from(file.contentBase64, 'base64');
     if (bytes.toString('base64') !== file.contentBase64) fail('Uploaded file content must be valid base64.');
     totalBytes += bytes.length;
-    if (bytes.length > WEB_UPLOAD_LIMITS.maxFileBytes || totalBytes > WEB_UPLOAD_LIMITS.maxTotalBytes) throw new WebInputError('Uploads are limited to 1 MiB per file and 32 MiB total.', 413);
+    if (bytes.length > WEB_UPLOAD_LIMITS.maxFileBytes || totalBytes > WEB_UPLOAD_LIMITS.maxTotalBytes) throw new WebInputError('Uploads are limited to 32 MiB per file and 256 MiB total.', 413);
     files.push({ path: file.path, contentBase64: file.contentBase64 });
   }
   try { validateUploadPaths(files.map(file => file.path)); } catch (error) { fail(error.message); }
@@ -136,7 +136,7 @@ export function validateScanInput(value) {
   if (!own(value, 'content') || typeof value.content !== 'string') fail('File content must be UTF-8 text.');
   // Count bytes, not characters: non-ASCII text can occupy several UTF-8 bytes.
   if (Buffer.byteLength(value.content, 'utf8') > MAX_UPLOAD_BYTES) {
-    throw new WebInputError('The file exceeds the 1 MiB text limit.', 413);
+    throw new WebInputError('The file exceeds the 32 MiB text limit.', 413);
   }
   if (!value.content.isWellFormed() || value.content.includes('\0')) fail('File content must be valid UTF-8 text without NUL bytes.');
   if (!value.content.trim()) fail('Add some content to scan.');

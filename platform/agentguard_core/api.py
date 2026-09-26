@@ -3,6 +3,8 @@ from __future__ import annotations
 import asyncio
 import base64
 import json
+import re
+from collections import deque
 from pathlib import Path
 from typing import Literal
 from fastapi import FastAPI, Depends, HTTPException, Request
@@ -14,20 +16,45 @@ from sqlalchemy import select, insert, update
 from .auth import authenticate
 from .contracts import StrictModel, Principal, ScanOptions, Policy, Artifact, canonical, digest
 from .database import Store, projects, members, scans, policies, reports, audit, approvals
-from .ingestion import ArtifactStore, MAX_ARCHIVE
+from .ingestion import ArtifactStore
+from .upload_limits import MAX_ARCHIVE, MAX_UPLOAD, MAX_FILE, MAX_FILES, MAX_REQUEST, UPLOAD_TIMEOUT, public_limits
 from .policy import PolicyEngine, OPAClient
 from .reports import sarif, cyclonedx, compare
 from .settings import Settings
 
 
 class RequestBudget:
-    def __init__(self, app, maximum=MAX_ARCHIVE):
+    def __init__(self, app, maximum=None, authorize_upload=None):
         self.app, self.maximum = app, maximum
+        self.authorize_upload = authorize_upload
+        self.active_uploads = 0
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
-        chunks, size = [], 0
+        upload = scope.get("method") == "POST" and bool(re.fullmatch(r"/api/projects/[^/]+/scans(?:/archive)?", scope.get("path", "")))
+        maximum = self.maximum if self.maximum is not None else (
+            MAX_ARCHIVE if upload and scope["path"].endswith("/archive") else MAX_REQUEST if upload else 32 * 1024 * 1024)
+        lengths = [value for key, value in scope.get("headers", []) if key.lower() == b"content-length"]
+        if lengths and (len(lengths) != 1 or len(lengths[0]) > 12 or not lengths[0].isdigit() or int(lengths[0]) > maximum):
+            return await JSONResponse({"detail": "Request body exceeds the upload limit"}, status_code=413)(scope, receive, send)
+        if upload and self.active_uploads:
+            return await JSONResponse({"detail": "Another upload is being processed; retry shortly"}, status_code=429, headers={"Retry-After": "5"})(scope, receive, send)
+        if upload:
+            self.active_uploads += 1
+        try:
+            if upload and self.authorize_upload:
+                try:
+                    await asyncio.to_thread(self.authorize_upload, scope)
+                except HTTPException as exc:
+                    return await JSONResponse({"detail": exc.detail}, status_code=exc.status_code, headers=exc.headers)(scope, receive, send)
+            await self.bounded_request(scope, receive, send, maximum, UPLOAD_TIMEOUT if upload else 20)
+        finally:
+            if upload:
+                self.active_uploads -= 1
+
+    async def bounded_request(self, scope, receive, send, maximum, timeout):
+        chunks, size = deque(), 0
         async def read():
             nonlocal size
             while True:
@@ -36,21 +63,22 @@ class RequestBudget:
                     raise ConnectionError("Client disconnected")
                 part = message.get("body", b"")
                 size += len(part)
-                if size > self.maximum:
+                if size > maximum:
                     raise OverflowError()
                 chunks.append(part)
                 if not message.get("more_body", False):
                     return
         try:
-            await asyncio.wait_for(read(), timeout=20)
+            await asyncio.wait_for(read(), timeout=timeout)
         except (OverflowError, TimeoutError, ConnectionError):
             return await JSONResponse({"detail": "Request body exceeded its size or time budget"}, status_code=413)(scope, receive, send)
         delivered = False
         async def replay():
             nonlocal delivered
             if not delivered:
-                delivered = True
-                return {"type": "http.request", "body": b"".join(chunks), "more_body": False}
+                part = chunks.popleft() if chunks else b""
+                delivered = not chunks
+                return {"type": "http.request", "body": part, "more_body": not delivered}
             return await receive()
         await self.app(scope, replay, send)
 
@@ -66,12 +94,12 @@ class MemberInput(StrictModel):
 
 class FileInput(StrictModel):
     path: str = Field(max_length=512)
-    content_base64: str = Field(max_length=6 * 1024 * 1024)
+    content_base64: str = Field(max_length=((MAX_FILE + 2) // 3) * 4)
 
 
 class ScanInput(StrictModel):
     kind: Literal["skill", "mcp_config", "mcp_catalog", "repository", "live_mcp"]
-    files: list[FileInput] = Field(default_factory=list, max_length=5000)
+    files: list[FileInput] = Field(default_factory=list, max_length=MAX_FILES)
     document: dict | None = None
     url: str | None = Field(default=None, max_length=2048)
     commit: str | None = Field(default=None, pattern=r"^[a-f0-9]{40}$")
@@ -87,11 +115,32 @@ class ApprovalInput(StrictModel):
 def create_app(settings=None):
     settings = settings or Settings.load()
     app = FastAPI(title="AgentGuard Core", version="0.2.0")
-    app.add_middleware(RequestBudget)
     store = Store(settings.database_url, threat_root=settings.storage / "threat-db")
     storage = ArtifactStore(settings.storage)
     app.state.store, app.state.settings = store, settings
     security = HTTPBearer(auto_error=False)
+
+    def authorize_upload(scope):
+        # Reject unauthenticated/nonmember bodies before allocating the larger budget.
+        authorization = [value for key, value in scope.get("headers", []) if key.lower() == b"authorization"]
+        if len(authorization) != 1:
+            raise HTTPException(401, "Authentication required", headers={"WWW-Authenticate": "Bearer"})
+        scheme, _, token = authorization[0].decode("latin-1").partition(" ")
+        try:
+            if scheme.lower() != "bearer" or not token:
+                raise PermissionError()
+            identity = authenticate(token, settings, store)
+        except PermissionError:
+            raise HTTPException(401, "Invalid or expired token", headers={"WWW-Authenticate": "Bearer"}) from None
+        if "core" not in identity.scopes:
+            raise HTTPException(403, "Core scope required")
+        try:
+            with store.engine.connect() as conn:
+                store.require_member(conn, scope["path"].split("/")[3], identity.subject, ("owner", "admin"))
+        except PermissionError:
+            raise HTTPException(403, "Project owner or administrator access required") from None
+
+    app.add_middleware(RequestBudget, authorize_upload=authorize_upload)
 
     @app.exception_handler(PermissionError)
     async def forbidden(_, exc):
@@ -141,6 +190,10 @@ def create_app(settings=None):
     def me(identity: Principal = Depends(principal)):
         return identity
 
+    @app.get("/api/upload-limits")
+    def upload_limits(identity: Principal = Depends(principal)):
+        return public_limits()
+
     @app.get("/api/threat-database")
     def threat_database(identity: Principal = Depends(principal)):
         from .threat_db import database_status
@@ -189,7 +242,7 @@ def create_app(settings=None):
         elif body.kind in ("mcp_config", "mcp_catalog") and body.document is not None:
             artifact = storage.document(body.document, body.kind, name="mcp.json" if body.kind == "mcp_config" else "catalog.json")
         else:
-            artifact = storage.ingest(((file.path, base64.b64decode(file.content_base64, validate=True), False) for file in body.files), kind=body.kind)
+            artifact = storage.ingest(((file.path, base64.b64decode(file.content_base64, validate=True), False) for file in body.files), kind=body.kind, max_total=MAX_UPLOAD)
         return {"id": store.submit(project_id, identity.subject, artifact, body.options), "status": "queued", "artifact_sha256": artifact.sha256}
 
     @app.post("/api/projects/{project_id}/scans/archive", status_code=202)

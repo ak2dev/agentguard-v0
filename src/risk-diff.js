@@ -14,6 +14,8 @@ export function parseBaseline(content) {
 }
 export function compareReports(previous, current) {
   const reasons = [];
+  const sameModel = canonical(previous.summary.methodology)===canonical(current.summary.methodology) && previous.summary.scoringVersion===current.summary.scoringVersion && previous.summary.scoreDirection===current.summary.scoreDirection;
+  if(!sameModel)reasons.push('Scoring methodology or direction changed; numerical deltas are not comparable.');
   if (previous.assessmentCoverage?.complete !== true || current.assessmentCoverage?.complete !== true) reasons.push('One or both assessments are incomplete.');
   if (!previous.manifest?.scanner?.sourceSha256 || previous.manifest.scanner.sourceSha256 !== current.manifest?.scanner?.sourceSha256) reasons.push('Scanner implementation changed or its hash is unavailable.');
   for (const key of ['phases', 'limits', 'policySha256', 'advisorySnapshotSha256', 'runtime']) if (canonical(previous.manifest?.[key]) !== canonical(current.manifest?.[key])) reasons.push(`Assessment setting changed: ${key}.`);
@@ -38,10 +40,10 @@ export function compareReports(previous, current) {
     return { added: [...next].filter(([id]) => !old.has(id)).map(([, row]) => row), removed: [...old].filter(([id]) => !next.has(id)).map(([, row]) => row) };
   };
   return { version: '1.0', status: 'compared', baseline: { id: previous.id, createdAt: previous.createdAt, target: previous.target }, comparable: reasons.length === 0, reasons,
-    score: { before: previous.summary.score, after: current.summary.score, change: current.summary.score - previous.summary.score },
+    score: { before: previous.summary.score, after: current.summary.score, change: sameModel ? current.summary.score - previous.summary.score : null },
     findings: { added, removed, changed, unchanged, removedMeaning: reasons.length ? 'No longer reported; resolution cannot be inferred from non-comparable scans.' : 'No longer reported within comparable supported checks; this is not proof of remediation.' },
     capabilities: delta(previous.capabilities || [], current.capabilities || [], row => row.name),
     permissions: delta(previous.permissions || [], current.permissions || [], row => stableId(row.file, row.name, row.detail)),
     dependencies: delta(previous.dependencyReview?.packages || [], current.dependencyReview?.packages || [], row => stableId(row.file, row.ecosystem, row.name, row.version)),
-    limitations: ['The caller selects the baseline. Verify both reports describe versions of the intended project. Line movement is ignored; renamed files and changed evidence may appear as added/removed findings.', 'Scores are capped heuristic priorities; an unchanged score can conceal newly added findings.'] };
+    limitations: ['The caller selects the baseline. Verify both reports describe versions of the intended project. Line movement is ignored; renamed files and changed evidence may appear as added/removed findings.', 'Only scores from identical methodologies are numerically comparable. An unchanged assurance score can conceal new findings; inspect evidence changes.'] };
 }

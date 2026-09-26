@@ -19,7 +19,8 @@ test('CLI emits machine-readable reports and CI threshold exits',async t=>{
   const result = run('scan',root,'--format','json','--out',output,'--fail-on','high');
   assert.equal(result.status,1,result.stderr);
   const report = JSON.parse(result.stdout);
-  assert.ok(report.summary.score>=60);
+  assert.ok(report.summary.score<=75);
+  assert.equal(report.summary.scoreDirection,'higher-is-better');
   assert.equal(report.dynamic.status,'not_run');
   assert.ok((await fs.readFile(output+'.html','utf8')).includes('AGENTGUARD'));
   assert.equal(JSON.parse(await fs.readFile(output+'.sarif','utf8')).version,'2.1.0');
@@ -30,4 +31,11 @@ test('CLI reports incomplete scans with an error status',async t=>{
   const result = run('scan',root,'--max-files','1','--format','json');
   assert.equal(result.status,2,result.stderr);
   assert.equal(JSON.parse(result.stdout).summary.coverageComplete,false);
+});
+test('CLI minimum assurance is independent of severity and rejects invalid thresholds',async t=>{
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'ag-cli-assurance-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
+  await fs.writeFile(path.join(root,'SKILL.md'),'Summarize supplied documents.');
+  assert.equal(run('scan',root,'--min-security-score','30').status,0);
+  assert.equal(run('scan',root,'--min-security-score','75').status,1);
+  for(const value of ['101','-1','NaN','1.5'])assert.equal(run('scan',root,'--min-security-score',value).status,2);
 });

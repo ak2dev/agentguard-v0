@@ -14,15 +14,18 @@ export const WEB_SCAN_LIMITS = Object.freeze({
   maxTotalBytes: 32 * MIB,
   timeoutMs: 300000,
   aiTimeoutMs: 600000,
-  workerHeapMb: 256
+  workerHeapMb: 1024
 });
 
 // Shared by the browser and server. An oversized selection is rejected whole.
 export const WEB_UPLOAD_LIMITS = Object.freeze({
-  maxFiles: WEB_SCAN_LIMITS.maxFiles,
-  maxFileBytes: WEB_SCAN_LIMITS.maxFileBytes,
-  maxTotalBytes: WEB_SCAN_LIMITS.maxTotalBytes,
+  maxFiles: 25000,
+  maxFileBytes: 32 * MIB,
+  maxTotalBytes: 256 * MIB,
   maxPathLength: 512,
   maxDepth: 32,
-  maxEntries: 10000
+  maxEntries: 50000,
+  // Base64 plus worst-case escaped paths, JSON and optional report attachments.
+  maxRequestBytes: 448 * MIB,
+  timeoutMs: 300000
 });

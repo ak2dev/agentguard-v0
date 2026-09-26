@@ -30,8 +30,8 @@ export function validateUploadPaths(paths) {
 
 function checkSize(size, total, count) {
   if (count > limits.maxFiles) throw new Error(`Choose no more than ${limits.maxFiles.toLocaleString('en-US')} files.`);
-  if (!Number.isSafeInteger(size) || size < 0 || size > limits.maxFileBytes) throw new Error('Each uploaded file must be no larger than 1 MiB. Choose a smaller project folder.');
-  if (total > limits.maxTotalBytes) throw new Error('The selected files exceed the 32 MiB upload limit. Choose a smaller project folder.');
+  if (!Number.isSafeInteger(size) || size < 0 || size > limits.maxFileBytes) throw new Error('Each uploaded file must be no larger than 32 MiB. Choose a smaller project folder.');
+  if (total > limits.maxTotalBytes) throw new Error('The selected files exceed the 256 MiB upload limit. Choose a smaller project folder.');
 }
 
 export function prepareUploadSelection(items) {

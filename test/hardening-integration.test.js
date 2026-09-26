@@ -56,10 +56,10 @@ test('requested advisory failure and missing locks cannot yield a complete zero-
     const report = await scanTarget(root, { dependencyReview: true, dependencyFetchImpl: async () => new Response('{}', { status: 503 }) });
     assert.equal(report.summary.coverageComplete, false);
     assert.equal(report.summary.risk, 'Unassessed');
-    assert.match(renderText(report), /Unassessed \(coverage incomplete\)/);
+    assert.match(renderText(report), /Finding risk: Unassessed/);
     const html = renderHtml(report);
     assert.match(html, /Coverage is incomplete/);
-    assert.match(html, /<span class="score">—<\/span>/);
+    assert.match(html, /Security assurance/);
     assert.doesNotMatch(html, /<strong class="risk-level">Low risk/);
     assert.equal(renderSarif(report).runs[0].invocations[0].executionSuccessful, false);
   }

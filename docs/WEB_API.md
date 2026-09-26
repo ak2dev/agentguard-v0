@@ -41,7 +41,7 @@ there is no persistent report database or recovery mechanism.
 5. Reopen or remove scans in **Recent scans**. Active scans can be cancelled.
 
 Folder and file selections accept source code and arbitrary file types, up to
-5,000 files, 1 MiB per file, and 32 MiB total. The browser includes the files it can
+25,000 files, 32 MiB per file, and 256 MiB total. The browser includes the files it can
 provide; empty folders and filesystem link metadata are not represented. Oversized,
 unreadable, ambiguous, or invalid paths reject the whole selection. No client-side
 extension filter silently discards files. Unsupported binary artifacts and other
@@ -55,7 +55,7 @@ separate bounded repository-download flow. Runtime workloads remain CLI-only and
 require an explicit entry point. Local filesystem paths, private GitHub credentials,
 and runtime options cannot be submitted through the web API.
 
-Pasted text and the legacy `kind: "file"` API accept up to 1 MiB of UTF-8 text in
+Pasted text and the legacy `kind: "file"` API accept up to 32 MiB of UTF-8 text in
 `.md`, `.txt`, `.json`, `.jsonc`, `.yaml`, `.yml`, `.toml`, `.ini`, `.conf`, or `.config`.
 A single-file scan cannot examine related code that was not supplied.
 
@@ -174,8 +174,8 @@ selected folder, with `/` separators. Canonical base64 preserves bytes, includin
 non-text artifacts, for the existing scanner's coverage handling. The upload
 boundary rejects traversal, absolute paths, Windows device names, duplicate paths
 (case-insensitive and Unicode-normalized), and file/directory collisions. It limits
-paths to 512 characters, 120 per component, 32 components deep, and 10,000 combined
-file/directory entries. The JSON request limit is 64 MiB to allow encoding overhead;
+paths to 512 characters, 120 per component, 32 components deep, and 50,000 combined
+file/directory entries. The JSON request limit is 448 MiB to allow encoding overhead;
 decoded files still have the lower limits above. Session responses expose these
 limits under `limits.upload`.
 
@@ -274,13 +274,15 @@ filesystem paths.
 
 ## Limits and execution model
 
-- Two static-analysis worker threads; up to eight queued jobs.
-- Five-minute execution deadline; 256 MiB old-generation JavaScript heap per
+- Two static-analysis worker threads; up to eight queued jobs, subject to a shared
+  512 MiB budget for encoded input across running and queued jobs (429 when full).
+- Five-minute execution deadline; 1,024 MiB old-generation JavaScript heap per
   worker. Node's worker memory limits do not cover every native buffer allocation.
 - Explicit GPT jobs have a ten-minute deadline, including the bounded API phase.
 - One hundred retained jobs and one hundred sessions per server.
-- Ten submission attempts per minute per session; four simultaneous request bodies.
-- One MiB per submitted or scanned file; up to 5,000 scanned files and 32 MiB total
+- Ten submission attempts per minute per session; one simultaneous request body,
+  with a five-minute upload deadline.
+- 32 MiB per submitted file; one MiB per file analyzed by the built-in static scanner; up to 5,000 scanned files and 32 MiB total
   text scan input. Coverage identifies skipped files and exhausted scan budgets.
 - A 4,096-character per-line processing bound makes long-line omissions explicit.
   Unsupported lexical syntax and unexamined executable entries also lower coverage.

@@ -141,6 +141,20 @@
       "title": "Require Complete",
       "type": "boolean"
     },
+    "min_security_score": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Min Security Score"
+    },
     "allow_cloud": {
       "default": false,
       "title": "Allow Cloud",

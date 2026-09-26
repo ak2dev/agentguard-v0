@@ -51,12 +51,12 @@ export function importScannerReports(inputs = []) {
       return;
     }
     const finding = { ruleId: `EXTERNAL_${stableId(run.scanner, rule)}`, title: text(raw.title) || `${run.scanner}: ${rule}`, severity: severity(raw.severity),
-      category: raw.package ? 'dependencies' : 'external-scanner', source: 'external', confidence: 'medium', file, line,
+      category: raw.package ? 'dependencies' : 'external-scanner', source: 'external', confidence: ['high','medium','low'].includes(String(raw.confidence).toLowerCase())?String(raw.confidence).toLowerCase():'medium', file, line,
       evidence: `Imported ${run.scanner} result ${rule}; raw source and secret matches are withheld.`,
       description: text(raw.description) || 'An external scanner reported this issue. Verify its applicability and the scan target.',
       recommendation: text(raw.recommendation) || 'Review the original scanner result and validate its remediation against the current source.',
       provenance: { scanner: run.scanner, scannerVersion: run.scannerVersion, originalRuleId: rule, reportSha256: run.sha256, fingerprint, locationKey, verified: false },
-      ...(raw.package ? { package: { name: text(raw.package.name, 200), version: text(raw.package.version, 100) } } : {}) };
+      ...(raw.package ? { package: { name: text(raw.package.name, 200), version: text(raw.package.version, 100), ...(raw.package.ecosystem?{ecosystem:text(raw.package.ecosystem,40)}:{}) } } : {}) };
     seen.set(fingerprint, finding); findings.push(finding);
     run.findings++;
   };
@@ -128,12 +128,12 @@ export function importScannerReports(inputs = []) {
       } else if (Array.isArray(data?.results) && (data.metrics || data.results.some(item => item.test_id))) {
         run.scanner = 'Bandit'; run.format = 'bandit-json';
         if (data.errors?.length) { run.status = 'partial'; issues.push('Bandit reported errors.'); }
-        for (const item of data.results) add(run, { rule: item.test_id, file: item.filename, line: item.line_number, severity: item.issue_severity, title: item.issue_text });
+        for (const item of data.results) add(run, { rule: item.test_id, file: item.filename, line: item.line_number, severity: item.issue_severity, confidence:item.issue_confidence, title: item.issue_text });
       } else if (Array.isArray(data?.Results) && data.SchemaVersion) {
         run.scanner = 'Trivy'; run.format = 'trivy-json';
         for (const result of data.Results) {
           for (const item of result.Vulnerabilities || []) add(run, { rule: item.VulnerabilityID, file: result.Target, severity: item.Severity, title: item.Title || item.VulnerabilityID,
-            package: { name: item.PkgName, version: item.InstalledVersion }, recommendation: item.FixedVersion ? `Review upgrade to ${item.FixedVersion}.` : undefined });
+            confidence:'high', package: { name: item.PkgName, version: item.InstalledVersion, ecosystem:({npm:'npm',pip:'PyPI',python:'PyPI'})[result.Type] }, recommendation: item.FixedVersion ? `Review upgrade to ${item.FixedVersion}.` : undefined });
           for (const item of [...(result.Misconfigurations || []), ...(result.Secrets || [])]) add(run, { rule: item.ID || item.RuleID, file: result.Target, line: item.StartLine || item.CauseMetadata?.StartLine, severity: item.Severity, title: item.Title });
         }
       } else if (Array.isArray(data) && data.every(item => item && typeof item.RuleID === 'string')) {
@@ -147,6 +147,6 @@ export function importScannerReports(inputs = []) {
     coverage: { complete: !issues.length, omitted, issues: [...new Set(issues)].slice(0, 100) }, limitations: [
       'Imported reports are untrusted, analyst-supplied results. Their target, tool identity, completeness and freshness are not independently verified. Import success is not scanner execution success.',
       'SARIF 2.1.0 accepts tool-labelled reports including Cisco Skill Scanner and NVIDIA SkillSpector. Native JSON adapters cover Semgrep, Bandit, Trivy, Gitleaks and Snyk Agent Scan v0.5/v0.6; other native schemas are rejected.',
-      'Only exact findings within the same scanner/rule/location/package are deduplicated. Overlap between different scanners can contribute additional score.',
+      'The assurance engine correlates exact component/version/advisory aliases or precise scanner-owned location mechanisms. Unverified imports cannot establish completed coverage or demonstrated exploitation.',
       'Raw source snippets and secret-match fields are omitted. Absolute locations are labelled external; use repository-relative paths for graph links.' ] };
 }

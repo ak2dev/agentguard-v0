@@ -11,8 +11,7 @@ import { REPOSITORY_LIMITS, WEB_SCAN_LIMITS, WEB_UPLOAD_LIMITS } from './scan-li
 import { publicAiConfig } from './ai-review.js';
 import { loadLocalAiConfig } from './local-ai-config.js';
 
-// 32 MiB of base64 file bytes plus bounded paths and JSON escaping overhead.
-const MAX_BODY = 64 * 1024 * 1024;
+const MAX_BODY = WEB_UPLOAD_LIMITS.maxRequestBytes;
 const SESSION_TTL = 8 * 60 * 60 * 1000;
 const token = () => randomBytes(32).toString('hex');
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
@@ -26,14 +25,14 @@ function send(res, code, body, type = 'application/json; charset=utf-8', headers
 
 function readJson(req) {
   if (!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(req.headers['content-type'] || '')) throw fail(415, 'Send the scan request as application/json.');
-  if (Number(req.headers['content-length']) > MAX_BODY) throw fail(413, 'The request is too large. Uploads are limited to 32 MiB total and 1 MiB per file.');
+  if (Number(req.headers['content-length']) > MAX_BODY) throw fail(413, 'The request is too large. Uploads are limited to 256 MiB total and 32 MiB per file.');
   return new Promise((resolve, reject) => {
     let bytes = 0, chunks = [];
     const cleanup = () => { req.off('data', onData); req.off('end', onEnd); req.off('aborted', onAbort); req.off('error', onAbort); };
     const onAbort = () => { cleanup(); reject(fail(400, 'The upload was interrupted. Please try again.')); };
     const onData = chunk => {
       bytes += chunk.length;
-      if (bytes > MAX_BODY) { chunks = []; cleanup(); req.pause(); reject(fail(413, 'The request is too large. Uploads are limited to 32 MiB total and 1 MiB per file.')); }
+      if (bytes > MAX_BODY) { chunks = []; cleanup(); req.pause(); reject(fail(413, 'The request is too large. Uploads are limited to 256 MiB total and 32 MiB per file.')); }
       else chunks.push(chunk);
     };
     const onEnd = () => {
@@ -118,7 +117,7 @@ export async function startWebServer({ port = 43188, jobs: suppliedJobs, jobOpti
       if (route === '/api/scans' && req.method === 'POST') {
         session.requests = session.requests.filter(time => time > Date.now() - 60000);
         if (session.requests.length >= 10) { res.setHeader('Retry-After', '60'); throw fail(429, 'Limit reached: 10 scan submissions per minute. Please wait before trying again.'); }
-        if (activeBodies >= 4) throw fail(429, 'The scanner is receiving other uploads. Please try again shortly.');
+        if (activeBodies >= 1) throw fail(429, 'The scanner is receiving another upload. Please try again shortly.');
         session.requests.push(Date.now()); activeBodies++;
         let input;
         try { input = validateScanInput(await readJson(req)); } finally { activeBodies--; }
@@ -159,7 +158,7 @@ export async function startWebServer({ port = 43188, jobs: suppliedJobs, jobOpti
       else res.destroy();
     }
   });
-  server.requestTimeout = 15000; server.headersTimeout = 10000; server.keepAliveTimeout = 5000; server.maxConnections = 50;
+  server.requestTimeout = WEB_UPLOAD_LIMITS.timeoutMs; server.headersTimeout = 10000; server.keepAliveTimeout = 5000; server.maxConnections = 50;
   server.on('clientError', (_error, socket) => { socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'); });
   try { await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', resolve); }); }
   catch (error) { clearInterval(cleanupTimer); await jobs.close(); throw error; }

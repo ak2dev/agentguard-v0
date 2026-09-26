@@ -128,15 +128,24 @@ sanitized error code. Re-submit to create a new immutable attempt.
 | Live MCP | Explicit `inspection_enabled: true`, operator host allowlist, pinned protocol revision, discovery and catalog reads only; no tool execution |
 | ZIP | Portable file paths, no extraction links/devices, cumulative limits; no tar or arbitrary archive format guessing |
 
-Ingestion limits: compressed archive 32 MiB, expanded content 64 MiB, file 4 MiB,
-5,000 files, 5,000 directories, 32 path components, 512-character relative paths,
+Ingestion limits: compressed archive 256 MiB, expanded/local content 512 MiB,
+file 32 MiB, 25,000 files, 50,000 combined file/directory entries (including implicit
+parent folders), 25,000 traversed local directories, 32 path components, 512-character relative paths,
 200:1 per-file archive expansion. Absolute/traversal paths, case collisions,
 Windows device names, hard links, symlinks, reparse points and encrypted ZIP
 entries are rejected. File handles are checked before bytes are read; POSIX
-parent traversal uses directory descriptors with no-follow flags. The dashboard
-uses a lower 20 MiB upload limit to leave room for JSON/base64 transport.
+parent traversal uses directory descriptors with no-follow flags. File/folder
+uploads accept 256 MiB total. The dashboard reads its limits from authenticated
+`GET /api/upload-limits`; client validation, API models and ingestion agree.
+These are ingestion limits, not claims that all content was analyzed: individual
+static, dependency, composition and sandbox budgets still apply and report gaps.
 
-HTTP ingestion has a 32 MiB / 20-second request budget. Outbound acquisition uses
+HTTP scan ingestion allows 448 MiB JSON (including base64 and escaped path
+overhead), or 256 MiB raw ZIP, with a five-minute upload deadline. Other endpoints
+retain the 32 MiB / 20-second budget. One upload is admitted per API process at a
+time (429 with Retry-After when busy). Authentication and project upload permissions
+are checked before buffering an upload and again at submission. Content-Length is checked before reading;
+streamed bytes are counted even when that header is absent. Outbound acquisition uses
 HTTPS, a fixed host allowlist, public addresses only, DNS result validation and a
 pinned connection with the original TLS hostname. Redirects, proxy environment
 variables, URL credentials, query strings, fragments and alternative ports are
@@ -442,3 +451,22 @@ implementation references, not compliance certifications:
 - [Cisco Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner) and
   [Cisco MCP Scanner](https://github.com/cisco-ai-defense/mcp-scanner) inform the
   offline adapters and the benchmark workflow.
+
+
+## Security assurance scoring v2
+
+Workers call the same versioned assurance engine as the CLI. Reports include a
+0–100 score (higher is better), a 48-obligation ledger, mandatory coverage,
+qualified evidence strength, correlated risk ceilings, and replayable scoring
+input. Statistical confidence is explicitly unavailable. Historical reports
+without scoring remain unscored. JSON and SARIF retain the scoring evidence;
+CycloneDX retains methodology identity alongside its component inventory.
+
+Policies may specify `min_security_score: 75` in addition to `fail_severity` and
+`require_complete`. Missing scoring or a scoring failure cannot meet a minimum;
+a scoring-engine failure always denies CI. LLM advice cannot change deterministic
+gates. Differently versioned methods cannot produce numerical score deltas.
+
+The dashboard shows finding severity independently of security assurance. A
+clean static scan is insufficient for 100. Read [the complete scoring contract,
+signer configuration and qualification requirements](SCORING_MODEL.md).

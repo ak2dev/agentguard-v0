@@ -207,8 +207,8 @@ Static scans do not run fixtures, install dependencies, or deploy containers.
 ## Meaning of the metrics
 
 The evaluator performs **binary screening**, with `benign` as negative and both
-`suspicious` and `malicious-pattern` as positive. A score at or above the threshold
-is flagged. This is not three-class classification, and the score is not a
+`suspicious` and `malicious-pattern` as positive. V2 flags non-advisory medium-or-higher findings; it never classifies
+using the assurance score. Historical risk scores use the recorded threshold. This is not three-class classification, and the score is not a
 probability of maliciousness. `byLabel` retains counts for the original labels.
 
 | Metric | Formula |

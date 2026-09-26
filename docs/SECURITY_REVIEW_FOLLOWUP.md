@@ -1,5 +1,9 @@
 # Security review follow-up
 
+> Scoring note: numeric scores and floors in historical results below belong to the
+> recorded older method. Current scans use [assurance scoring v2](SCORING_MODEL.md),
+> with higher scores meaning stronger evidence. Do not compare the two numerically.
+
 This record applies to the active workspace root. The nested `agentguard/` directory is an archive. Historical reports retain their original scanner versions and conclusions.
 
 ## Implemented changes

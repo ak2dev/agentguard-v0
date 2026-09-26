@@ -4,6 +4,7 @@ import { scanTarget } from '../src/scan.js';
 import { importScannerReports } from '../src/scanner-import.js';
 import { runDynamic } from '../src/dynamic.js';
 import { getAiConfig } from '../src/ai-review.js';
+import { scoreCoreReport } from '../src/scoring-adapters.js';
 
 const chunks = []; let bytes = 0;
 for await (const chunk of process.stdin) {
@@ -13,7 +14,8 @@ for await (const chunk of process.stdin) {
 }
 const input = JSON.parse(Buffer.concat(chunks).toString('utf8'));
 let result;
-if (input.mode === 'import') result = importScannerReports([{ name: 'adapter.json', content: input.content }]);
+  if (input.mode === 'score') result = scoreCoreReport(input.report, input.assurance);
+else if (input.mode === 'import') result = importScannerReports([{ name: 'adapter.json', content: input.content }]);
 else if (input.mode === 'static') result = await scanTarget(input.root, { isolatedStatic: true, maxAnalysisMs: 60000 });
 else if (input.mode === 'inventory') {
   const report = await scanTarget(input.root, { isolatedStatic: true, maxAnalysisMs: 60000 });

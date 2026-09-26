@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:agentguard:scoring:2.0.0",
+  "title":"AgentGuard evidence-supported assurance assessment",
+  "description":"Completed v2 assessment; not a calibrated probability. Failed core scoring instead records status failed with score null.",
+  "type":"object",
+  "required":["status","score","scoreDirection","scoringVersion","methodology","inputHash","replay","calibration","scanCoverage","evidenceStrength","ledger","contributions","explanation","perfectScoreEligible"],
+  "properties":{
+    "status":{"const":"completed"},
+    "score":{"type":"integer","minimum":0,"maximum":100},
+    "scoreDirection":{"const":"higher-is-better"},
+    "scoringVersion":{"const":"2.0.0"},
+    "inputHash":{"$ref":"#/$defs/hash"},
+    "methodology":{"type":"object","required":["version","profileId","profileHash","implementationHash"],"properties":{"version":{"const":"2.0.0"},"profileId":{"const":"agentguard-assurance-2.0.0"},"profileHash":{"$ref":"#/$defs/hash"},"implementationHash":{"$ref":"#/$defs/hash"}}},
+    "calibration":{"type":"object","required":["status","assessmentConfidencePercent"],"properties":{"status":{"const":"not_empirically_calibrated"},"assessmentConfidencePercent":{"type":"null"}}},
+    "scanCoverage":{"type":"object","required":["percent","completed","required","requirements"],"properties":{"percent":{"$ref":"#/$defs/percent"},"completed":{"type":"integer","minimum":0},"required":{"type":"integer","minimum":19},"requirements":{"type":"array","minItems":19,"items":{"type":"object","required":["domain","alternatives","status","evidence"],"properties":{"status":{"enum":["completed","failed","partial","unsupported","not_executed","unverified"]}}}}}},
+    "evidenceStrength":{"type":"object","required":["percent","validatedDomains","requiredDomains"],"properties":{"percent":{"$ref":"#/$defs/percent"},"validatedDomains":{"type":"integer","minimum":0,"maximum":12},"requiredDomains":{"const":12}}},
+    "ledger":{"type":"array","minItems":48,"maxItems":48,"items":{"type":"object","required":["id","domain","layer","credited","status","reason","evidenceKind","evidenceRefs","blockingGroups","pointsNumerator","pointsDenominator"],"properties":{"credited":{"type":"boolean"},"layer":{"enum":["scope","analysis","controls","validation"]},"status":{"enum":["verified","contradicted","prerequisite_missing","unknown"]},"pointsNumerator":{"const":100},"pointsDenominator":{"const":48}}}},
+    "contributions":{"type":"array","items":{"type":"object","required":["id","members","ceiling","certainty","correlationBasis"],"properties":{"id":{"$ref":"#/$defs/hash"},"ceiling":{"$ref":"#/$defs/percent"},"certainty":{"enum":["demonstrated","substantiated","indicator","advisory"]}}}},
+    "explanation":{"type":"object","required":["verifiedObligations","withheldObligations","evidenceScore","riskCeiling","gateDeduction","roundingDeduction","administrativeGates","bindingGroups","formula"]},
+    "replay":{"type":"object","required":["findings","runs","keys","envelopes","languages"]},
+    "perfectScoreEligible":{"type":"boolean"}
+  },
+  "$defs":{"hash":{"type":"string","pattern":"^[a-f0-9]{64}$"},"percent":{"type":"integer","minimum":0,"maximum":100}}
+}

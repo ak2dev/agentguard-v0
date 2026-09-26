@@ -31,13 +31,13 @@ export function calculateMetrics(records, threshold = 30) {
   let excluded = 0;
   const assessmentStates = [];
   for (const record of records) {
-    const validIdentity = record && LABELS.has(record.label);
+    const validIdentity = record && LABELS.has(record.label) && (record.scoreDirection!=='higher-is-better' || typeof record.detected==='boolean');
     const status = !validIdentity ? 'invalid' : record.status === 'error' ? 'error'
       : record.status === 'partial' || record.coverageComplete === false ? 'partial'
         : validScore(record.score) && (!record.status || record.status === 'completed') ? 'completed' : 'invalid';
     assessmentStates.push({ status });
     if (status !== 'completed') { excluded++; continue; }
-    const positive = record.label !== 'benign', detected = record.score >= threshold;
+    const positive = record.label !== 'benign', detected = record.scoreDirection==='higher-is-better' ? record.detected === true : record.score >= threshold;
     if (positive && detected) tp++;
     else if (positive) fn++;
     else if (detected) fp++;
@@ -80,11 +80,12 @@ async function readManifest(manifestPath) {
 
 function reportRecord(report, sample, scanMs, requireRuntime = false) {
   if (!validScore(report?.summary?.score)) throw new Error('Scanner returned an invalid or missing risk score.');
+  if (report.summary.scoreDirection==='higher-is-better' && !Array.isArray(report.findings)) throw new Error('Assurance scores require explicit findings for screening evaluation.');
   const incompleteReasons = [];
   if (!reportCoverageComplete(report)) incompleteReasons.push('Scanner coverage was incomplete or unrecorded; result excluded from accuracy metrics.');
   if (requireRuntime && (report.dynamic?.status !== 'completed' || report.dynamic.analysisComplete === false)) incompleteReasons.push(`Runtime analysis did not complete (${report.dynamic?.status || 'unknown'}); result excluded from combined metrics.`);
   const complete = incompleteReasons.length === 0;
-  return { id: sample.id, label: sample.label, family: sample.family, split: sample.split, status: complete ? 'completed' : 'partial', score: report.summary.score, risk: report.summary.risk || null,
+  return { id: sample.id, label: sample.label, family: sample.family, split: sample.split, status: complete ? 'completed' : 'partial', score: report.summary.score, scoreDirection: report.summary.scoreDirection, scoringVersion: report.summary.scoringVersion, detected:(report.findings||[]).some(row=>row.source!=='ai'&&['medium','high','critical'].includes(row.severity)), risk: report.summary.risk || null,
     scanMs: Math.round(scanMs * 100) / 100, dynamicStatus: report.dynamic?.status || 'not_run', coverageComplete: complete, coverage: report.coverage || null, incompleteReasons,
     observations: (Array.isArray(report.findings) ? report.findings : []).map(({ ruleId, severity, file, line, endLine }) => ({ ruleId, severity, file, line, ...(endLine !== undefined ? { endLine } : {}) })) };
 }
@@ -139,7 +140,7 @@ export async function evaluateDataset(manifestPath, options = {}) {
   const staticMetrics = calculateMetrics(results, threshold);
   const metrics = options.dynamic ? calculateMetrics(combinedResults, threshold) : staticMetrics;
   const limitations = [
-    'These metrics describe binary screening at the stated threshold: suspicious and malicious-pattern labels are positive; benign is negative.',
+    'V2 screening flags non-advisory medium-or-higher findings; its assurance score is not a classifier. Legacy metrics use the stated risk threshold: suspicious and malicious-pattern labels are positive; benign is negative.',
     'Synthetic variants within a template family are correlated. Sample count is not the number of independent examples. This dataset cannot establish real-world security accuracy.',
     'Template families are held out across train/test. Scanner rules and generated fixtures were developed together, so a separate externally sourced benchmark is still required.',
     'Failed and incomplete scans are excluded from conditional accuracy metrics. Partial results retain observed scores, finding locations and coverage; they are abstentions, not completed clean or vulnerable classifications. Inspect assessmentCoverage and runtime coverage alongside precision and recall.',

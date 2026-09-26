@@ -32,7 +32,8 @@ Scan options:
   --format text|json|html|sarif  Standard output format (default text)
   --purpose <description>   Override purpose inferred from project metadata
   --ref <branch|commit>     GitHub archive reference (default HEAD)
-  --fail-on medium|high|critical|none  Risk level for exit code 1 (default none)
+  --fail-on medium|high|critical|none  Non-advisory finding severity for exit code 1
+  --min-security-score <0-100> Minimum evidence-supported assurance (higher is better)
   --fail-on-severity info|low|medium|high|critical|none  Finding severity for exit code 1
   --max-files <number>      Maximum in-scope files (default 5000)
   --max-file-bytes <number> Maximum individual file size (default 1048576)
@@ -88,12 +89,13 @@ export async function main(args = process.argv.slice(2)) {
   if (!command || command === 'help' || command === '--help' || command === '-h') { process.stdout.write(HELP); return 0; }
   if (command === '--version') { process.stdout.write('0.1.0\n'); return 0; }
   if (command === 'scan') {
-    const { options: o, positional } = parse(rest,['out','format','purpose','ref','fail-on','fail-on-severity','dynamic','entry','runtime','sandbox-isolation','timeout','image','stdin','max-files','max-file-bytes','max-total-bytes','ai-review','scan-timeout','dependency-review','composition-policy','import-report','baseline','mcp-probe'],['dynamic','ai-review','dependency-review','mcp-probe']);
+    const { options: o, positional } = parse(rest,['out','format','purpose','ref','fail-on','min-security-score','fail-on-severity','dynamic','entry','runtime','sandbox-isolation','timeout','image','stdin','max-files','max-file-bytes','max-total-bytes','ai-review','scan-timeout','dependency-review','composition-policy','import-report','baseline','mcp-probe'],['dynamic','ai-review','dependency-review','mcp-probe']);
     const target = oneTarget(positional,'Supply exactly one local folder, file, or public GitHub repository URL.');
     const format = o.format || 'text';
     if (!['text','json','html','sarif'].includes(format)) throw new Error('Invalid --format. Choose text, json, html, or sarif.');
     const failOn = o['fail-on'] || 'none';
     if (!['none','medium','high','critical'].includes(failOn)) throw new Error('Invalid --fail-on. Choose none, medium, high, or critical.');
+    const minScore = integer(o['min-security-score'],'--min-security-score',0,100,0);
     const failSeverity = o['fail-on-severity'] || 'none';
     const severities = ['info', 'low', 'medium', 'high', 'critical'];
     if (failSeverity !== 'none' && !severities.includes(failSeverity)) throw new Error('Invalid --fail-on-severity. Choose none, info, low, medium, high, or critical.');
@@ -125,9 +127,8 @@ export async function main(args = process.argv.slice(2)) {
       process.stderr.write('Reports saved:\n'+files.map(f=>'  '+f).join('\n')+'\n');
     }
     if (!report.summary.coverageComplete) return 2;
-    const threshold = {none:101,medium:30,high:60,critical:80}[failOn];
-    const severityMet = failSeverity !== 'none' && report.findings.some(finding => severities.indexOf(finding.severity) >= severities.indexOf(failSeverity));
-    return report.summary.score >= threshold || severityMet ? 1 : 0;
+    const severityMet = [failOn,failSeverity].some(threshold=>threshold !== 'none' && report.findings.some(finding => finding.source !== 'ai' && severities.indexOf(finding.severity) >= severities.indexOf(threshold)));
+    return report.summary.score < minScore || severityMet ? 1 : 0;
   }
   if (command === 'demo') {
     const {options:o,positional} = parse(rest,['out']);

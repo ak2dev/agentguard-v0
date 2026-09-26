@@ -4,7 +4,7 @@ import { parentPort, workerData } from 'node:worker_threads';
 import { scanTarget } from './scan.js';
 import { redact } from './static.js';
 import { acquisitionErrorCode } from './acquire-errors.js';
-import { WEB_SCAN_LIMITS } from './scan-limits.js';
+import { WEB_SCAN_LIMITS, WEB_UPLOAD_LIMITS } from './scan-limits.js';
 import { validateFileBundle } from './web-input.js';
 
 const { input, jobDir } = workerData;
@@ -36,7 +36,7 @@ try {
   else {
     // The HTTP layer validates uploads; this boundary independently rejects filesystem paths.
     if (!['text', 'file'].includes(input.kind) || typeof input.filename !== 'string' || !input.filename || input.filename !== path.basename(input.filename) || /[\\/:\x00-\x1f]/.test(input.filename) || /^[. ]+$/.test(input.filename) || /[. ]$/.test(input.filename) || /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(input.filename)) throw new Error('Invalid filename');
-    if (typeof input.content !== 'string' || Buffer.byteLength(input.content, 'utf8') > 1048576) throw new Error('Invalid content');
+    if (typeof input.content !== 'string' || Buffer.byteLength(input.content, 'utf8') > WEB_UPLOAD_LIMITS.maxFileBytes) throw new Error('Invalid content');
     target = path.join(jobDir, input.filename);
     await fs.writeFile(target, input.content, { encoding: 'utf8', flag: 'wx', mode: 0o600 });
   }

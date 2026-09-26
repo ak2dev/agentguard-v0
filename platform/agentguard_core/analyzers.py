@@ -46,7 +46,8 @@ def convert_findings(rows, context, name, version, rule_version, observed=False)
             remediation=redact(row.get("recommendation", "Review the evidence and restrict access.")),
             evidence_kind=EvidenceKind.observed if observed else EvidenceKind.inferred,
             analyzer=name, analyzer_version=version, rule_version=rule_version,
-            artifact_sha256=context.artifact.sha256, policy_version=context.policy_version))
+            artifact_sha256=context.artifact.sha256, policy_version=context.policy_version,
+            risk_context={"package": row.get("package"), "aliases": [row.get("advisoryId"), row.get("provenance", {}).get("originalRuleId")], "exposure": "unknown"}))
     return findings
 
 

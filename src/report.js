@@ -1,3 +1,4 @@
+import { scoringText } from './scoring-view.js';
 import { renderReportHtml } from './report-view.js';
 import path from 'node:path';
 import { writeArtifact } from './output.js';
@@ -40,7 +41,7 @@ function aiText(report) {
       `AI usage: ${aiNumber(ai.requests)} requests | ${aiNumber(ai.usage?.inputTokens)} input tokens | ${aiNumber(ai.usage?.outputTokens)} output tokens | ${aiNumber(ai.durationMs)} ms`,
       ...(aiDiagnostic(ai.errorCode) ? [`AI Review diagnostic: ${aiDiagnostic(ai.errorCode)}`] : ['failed', 'unavailable'].includes(ai.status) ? [`AI Review diagnostic: ${AI_DIAGNOSTIC_FALLBACK}`] : [])
     ] : []),
-    'AI verdicts are advisory and do not remove static findings or lower their score.',
+    'AI verdicts are advisory and do not change deterministic assurance scores or remove findings.',
     ...(Array.isArray(ai.staticReviews) ? ai.staticReviews : []).map(r => `  ${r.ruleId} | ${location(r)} | ${Object.hasOwn(verdicts, r.verdict) ? verdicts[r.verdict] : 'uncertain'}\n    ${r.reason}`),
     ...(Array.isArray(ai.limitations) ? ai.limitations : []).map(item => `AI limitation: ${item}`)
   ];
@@ -51,9 +52,10 @@ export function renderText(report) {
   return [
     `AgentGuard | ${report.metadata.name || 'Security assessment'}`,
     `Target: ${report.target}`,
-    `Risk: ${s.coverageComplete === false && s.score === 0 ? 'Unassessed (coverage incomplete)' : `${s.score}/100 ${s.risk}`} | ${s.recommendation}`,
+    `Finding risk: ${s.risk} | ${s.recommendation}`,
+    ...scoringText(s),
     `Highest finding severity: ${s.highestFindingSeverity || highestFindingSeverity(report.findings)} | Assessment coverage: ${s.coverageComplete ? 'complete within stated scope' : 'incomplete'}`,
-    `Scoring: ${RISK_BAND_EXPLANATION}`,
+    `Scoring: ${s.scoreDirection==='higher-is-better'?RISK_BAND_EXPLANATION:s.formula}`,
     `Source analysis coverage: ${(c.sourceAnalysisComplete ?? c.complete) === true ? 'complete' : 'incomplete'} (collection and supported lexical checks; excludes composition and other phases)`,
     ...(report.scope ? [
       `Implementation: ${report.scope.implementation.status} | ${report.scope.implementation.filesInspected} source files`,

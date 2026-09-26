@@ -161,7 +161,7 @@ test('hostile false-positive verdicts and lower-severity corroboration cannot su
   assert.equal(report.ai.status, 'completed');
   assert.ok(report.ai.staticReviews.every(item => item.verdict === 'likely_false_positive'));
   assert.deepEqual(report.findings.filter(item => item.source === 'static'), baseline.findings);
-  assert.ok(report.summary.score >= baseline.summary.score);
+  assert.ok(report.summary.score === baseline.summary.score);
   assert.equal(report.summary.highestFindingSeverity, baseline.summary.highestFindingSeverity);
 });
 

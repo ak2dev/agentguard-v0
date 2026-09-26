@@ -45,7 +45,7 @@ test('SARIF uses escaped relative file URIs and source evidence',()=>{
 });
 test('text report gives conclusions, action, and coverage',()=>{
   const text = renderText(fixture());
-  assert.match(text,/60\/100 High/);
+  assert.match(text,/Finding risk: High/);
   assert.match(text,/Action: Review/);
   assert.match(text,/Runtime: not_run/);
   assert.equal(escapeHtml('"\'<>&'),'&quot;&#39;&lt;&gt;&amp;');
@@ -186,24 +186,18 @@ test('no recognized MCP construct is reported as an explicit scope limit in curr
   }
 });
 
-test('text and visible HTML explain the unchanged Medium finding and aggregate risk thresholds', () => {
-  for (const [rules, score, risk] of [
-    [['ONE'], 12, 'Low'],
-    [['ONE', 'TWO'], 24, 'Low'],
-    [['ONE', 'TWO', 'THREE'], 36, 'Medium'],
-    [['ONE', 'ONE', 'ONE'], 12, 'Low']
-  ]) {
-    const report = fixture();
-    report.findings = rules.map(ruleId => ({...report.findings[0], ruleId, severity: 'medium'}));
-    report.summary = scoreFindings(report.findings);
-    report.staticSummary = report.summary;
-    assert.equal(report.summary.score, score);
-    assert.equal(report.summary.risk, risk);
-    const text = renderText(report);
-    const visibleHtml = renderHtml(report).split('<script type="application/json" id="report-data">')[0];
-    assert.ok(text.includes(RISK_BAND_EXPLANATION));
-    assert.ok(visibleHtml.includes(escapeHtml(RISK_BAND_EXPLANATION)));
-    assert.match(text, /Highest finding severity: medium/);
-    assert.ok(text.includes(`Risk: ${score}/100 ${risk}`));
+test('text and HTML distinguish evidence absence from finding severity', () => {
+  for (const rules of [['ONE'],['ONE','TWO'],['ONE','TWO','THREE'],['ONE','ONE','ONE']]) {
+    const report=fixture(); report.findings=rules.map(ruleId=>({...report.findings[0],ruleId,severity:'medium'}));
+    report.summary=scoreFindings(report.findings);report.staticSummary=report.summary;
+    assert.equal(report.summary.score,0);assert.equal(report.summary.risk,'Medium');
+    const text=renderText(report),html=renderHtml(report).split('<script type="application/json" id="report-data">')[0];
+    assert.ok(text.includes(RISK_BAND_EXPLANATION));assert.ok(html.includes(escapeHtml(RISK_BAND_EXPLANATION)));
+    assert.match(text,/Highest finding severity: medium/);assert.match(text,/Security assurance: 0\/100/);
+    assert.match(html,/Explain every point/);assert.match(html,/not empirically calibrated/);
   }
+});
+test('historical risk numbers retain their original meaning',()=>{
+  const report=fixture();report.summary={...report.summary,score:80,scoreDirection:undefined,scoringVersion:'1.3',rawScore:45,severityFloor:80,formula:'Old risk formula'};
+  assert.match(renderHtml(report),/Historical risk score/);assert.match(renderText(report),/80\/100 .*higher meant more risk/);
 });

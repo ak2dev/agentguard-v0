@@ -132,6 +132,11 @@
         "policy_version": {
           "title": "Policy Version",
           "type": "string"
+        },
+        "risk_context": {
+          "additionalProperties": true,
+          "title": "Risk Context",
+          "type": "object"
         }
       },
       "required": [
@@ -206,6 +211,21 @@
           },
           "title": "Analyzers",
           "type": "array"
+        },
+        "scoring_methodology": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scoring Methodology"
         },
         "scan_identity_sha256": {
           "pattern": "^[a-f0-9]{64}$",
@@ -317,6 +337,19 @@
       "additionalProperties": true,
       "title": "Ci Decision",
       "type": "object"
+    },
+    "scoring": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scoring"
     }
   },
   "required": [

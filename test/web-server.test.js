@@ -91,7 +91,7 @@ test('HTTP scans expose long-line omissions as unassessed and preserve per-scan 
   assert.equal(result.summary.risk, 'Unassessed');
   const html = await (await authenticated(app, owner, `/reports/${first.id}`)).text();
   assert.match(html, /Coverage is incomplete/);
-  assert.match(html, /<span class="score">—<\/span>/);
+  assert.match(html, /<span class="score">0<\/span>/);
   const second = await submit(app, owner, { kind: 'text', content: '# Local helper', dependencyReview: true });
   assert.equal(second.dependencyReview, true);
   const noPackages = await completed(app, owner, second.id);
@@ -234,7 +234,7 @@ test('uploaded skill scans produce private findings, readable reports, and worki
   const final = await completed(app, owner, job.id);
   assert.equal(final.stage, 'completed');
   assert.ok(final.summary.totalFindings > 0);
-  assert.ok(final.summary.score >= 60);
+  assert.ok(final.summary.score <= 75);
   const statusText = JSON.stringify(final);
   assert.doesNotMatch(statusText, /agentguard-web-|"owner"|"directory"|"content"/);
 
@@ -270,7 +270,7 @@ test('uploaded skill scans produce private findings, readable reports, and worki
     const body = await download.text();
     if (format === 'json') assert.equal(JSON.parse(body).summary.score, report.summary.score);
     if (format === 'sarif') assert.equal(JSON.parse(body).version, '2.1.0');
-    if (format === 'text') assert.match(body, /Risk: \d+\/100/);
+    if (format === 'text') assert.match(body, /Security assurance: \d+\/100/);
     if (format === 'html') { assert.match(body, /@font-face/); assert.doesNotMatch(body, /New scan/); }
   }
   assert.equal((await authenticated(app, owner, `/api/scans/${job.id}/report?format=xml`)).status, 400);

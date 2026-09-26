@@ -1,0 +1,35 @@
+{
+  "id": "agentguard-assurance-2.0.0",
+  "version": "2.0.0",
+  "maxEvidenceAgeHours": 24,
+  "qualification": { "confidence": 0.95, "minimumRecallLowerBound": 0.95, "maximumFalsePositiveUpperBound": 0.05 },
+  "layers": ["scope", "analysis", "controls", "validation"],
+  "domains": [
+    {"id":"secrets","title":"Secrets exposure","checks":[["agentguard"],["gitleaks"]],"control":"Credentials are scoped, protected and redacted.","references":["CWE-798","CWE-200"]},
+    {"id":"permissions","title":"Dangerous permissions","checks":[["agentguard"]],"control":"Least privilege is enforced for actual identities and resources.","references":["CWE-250","OWASP ASI03"]},
+    {"id":"dependencies","title":"Dependency vulnerabilities","checks":[["inventory"],["threat-db","trivy"]],"control":"Deployed dependency identities and mitigations are verified.","references":["CWE-1395","OWASP ASI04"]},
+    {"id":"code","title":"Static code security","checks":[["agentguard"],["semgrep"]],"control":"Relevant unsafe code paths are prevented or remediated.","references":["CWE"]},
+    {"id":"prompt","title":"Prompt injection","checks":[["agentguard"],["cisco-skill","cisco-mcp"]],"control":"Untrusted content cannot cross instruction or authority boundaries.","references":["CWE-1427","OWASP ASI01"]},
+    {"id":"network","title":"Network and data egress","checks":[["agentguard"]],"control":"Destinations and data release are constrained before side effects.","references":["CWE-918","CWE-319"]},
+    {"id":"mcp","title":"MCP configuration","checks":[["agentguard"],["cisco-mcp"]],"control":"Protocol, authentication and tool identity changes are enforced.","references":["CWE-287","OWASP ASI02"]},
+    {"id":"execution","title":"Tool and command execution","checks":[["agentguard"],["semgrep"]],"control":"Arguments and command scope are validated before execution.","references":["CWE-78","CWE-94","OWASP ASI05"]},
+    {"id":"purpose","title":"Purpose versus behavior","checks":[["agentguard"]],"control":"Observed capabilities stay within an approved purpose and grant.","references":["OWASP ASI01","OWASP ASI02"]},
+    {"id":"supply-chain","title":"Supply chain and repository","checks":[["agentguard"],["trivy"]],"control":"Artifact provenance and update/installation trust are verified.","references":["CWE-494","OWASP ASI04"]},
+    {"id":"isolation","title":"Runtime isolation","checks":[["sandbox"]],"control":"The actual host boundary denies unauthorized file, process and network access.","references":["CWE-269","OWASP ASI05"]},
+    {"id":"governance","title":"Authorization, audit and limits","checks":[["host-controls"]],"control":"Identity, approvals, audit integrity and resource limits are enforced.","references":["CWE-862","CWE-400","OWASP ASI08"]}
+  ],
+  "ceilings": {
+    "demonstrated":{"critical":25,"high":50,"medium":75,"low":99,"info":100},
+    "substantiated":{"critical":50,"high":75,"medium":99,"low":99,"info":100},
+    "indicator":{"critical":75,"high":99,"medium":99,"low":99,"info":100},
+    "advisory":{"critical":100,"high":100,"medium":100,"low":100,"info":100}
+  },
+  "bands":[
+    {"minimum":100,"label":"Fully evidenced posture within scope"},
+    {"minimum":90,"label":"Strong evaluated posture"},
+    {"minimum":75,"label":"Substantially verified posture"},
+    {"minimum":50,"label":"Partially verified posture"},
+    {"minimum":25,"label":"Basic assessed posture"},
+    {"minimum":0,"label":"Insufficient security evidence"}
+  ]
+}

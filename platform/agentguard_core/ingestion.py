@@ -13,11 +13,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from uuid import uuid4
 from .contracts import Artifact, canonical, digest
-
-MAX_ARCHIVE = 32 * 1024 * 1024
-MAX_TOTAL = 64 * 1024 * 1024
-MAX_FILE = 4 * 1024 * 1024
-MAX_FILES = 5000
+from .upload_limits import MAX_ARCHIVE, MAX_TOTAL, MAX_FILE, MAX_FILES, MAX_ENTRIES
 EXCLUDED = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 RESERVED = re.compile(r"^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)", re.I)
 
@@ -100,19 +96,23 @@ class ArtifactStore:
             raise ValueError("Invalid artifact hash")
         return self.root / sha256 / "input"
 
-    def ingest(self, entries, *, kind="archive", source="upload", commit=None, visibility=None):
+    def ingest(self, entries, *, kind="archive", source="upload", commit=None, visibility=None, max_total=MAX_TOTAL):
         with tempfile.TemporaryDirectory(prefix="ingest-", dir=self.root) as temp:
             stage = Path(temp) / "snapshot"
             target = stage / "input"
             target.mkdir(parents=True)
-            files, seen, total = [], set(), 0
+            files, seen, directories, total = [], set(), set(), 0
             for name, data, executable in entries:
                 name = safe_path(name)
                 if name.casefold() in seen:
                     raise ValueError("Duplicate or case-colliding artifact path")
                 seen.add(name.casefold())
+                parts = name.casefold().split("/")
+                directories.update("/".join(parts[:i]) for i in range(1, len(parts)))
+                if len(seen) + len(directories) > MAX_ENTRIES:
+                    raise ValueError("Artifact file and directory count limit exceeded")
                 total += len(data)
-                if len(files) >= MAX_FILES or len(data) > MAX_FILE or total > MAX_TOTAL:
+                if len(files) >= MAX_FILES or len(data) > MAX_FILE or total > min(max_total, MAX_TOTAL):
                     raise ValueError("Artifact size or file-count limit exceeded")
                 path = target / name
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -207,7 +207,7 @@ class ArtifactStore:
         def entries():
             with zipfile.ZipFile(io.BytesIO(data)) as archive:
                 infos = archive.infolist()
-                if len(infos) > MAX_FILES * 2:
+                if len(infos) > MAX_ENTRIES:
                     raise ValueError("Archive entry count limit")
                 declared = 0
                 roots = {item.filename.split("/")[0] for item in infos}

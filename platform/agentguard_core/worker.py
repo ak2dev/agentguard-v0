@@ -124,6 +124,13 @@ def build_report(scan, artifact, results, settings, policy):
             "A completed scan means selected checks ran; it does not certify safety.",
             "Configured policy grants are declarations until a gateway or host enforcement event records them.",
             "Possible composition paths are not demonstrated data flows. Remote implementations may be invisible."]}
+    from .scoring import score_report
+    try:
+        report["scoring"] = score_report(report, artifact, settings)
+        report["identity"]["scoring_methodology"] = report["scoring"]["methodology"]
+    except Exception as exc:
+        report["scoring"] = {"status": "failed", "score": None, "reason": "Scoring unavailable (" + type(exc).__name__ + "); no assurance credit claimed."}
+        report["limitations"].append("Security scoring failed; CI fails closed.")
     report["ci_decision"] = ci_decision(report, policy)
     report["identity"]["scan_identity_sha256"] = digest(report["identity"])
     return ScanReport.model_validate(redact(report)).model_dump(mode="json")

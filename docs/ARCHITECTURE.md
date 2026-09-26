@@ -13,7 +13,7 @@ flowchart TD
   E -->|Yes| F[Restricted Docker invocation]
   E -->|No| G[Runtime marked not run]
   F --> H[Bounded trace parsing and observations]
-  D --> I[Per-rule scoring and severity floors]
+  D --> I[Versioned assurance ledger and risk ceilings]
   H --> I
   G --> I
   I --> J[HTML / JSON / SARIF reports]
@@ -54,7 +54,7 @@ for the composition prediction. See [Outcome 6a](CROSS_TOOL_COMPOSITION.md).
 
 `runDynamic()` validates prerequisites and the analyst's entry point, stages source with safe traversal, invokes only the supplied Docker monitoring image, parses bounded output and cleans up. Absence of Docker or monitoring support yields an unavailable/failed state. The scanner still emits the static findings and requested-runtime failure state.
 
-`scanTarget()` coordinates acquisition, static analysis and optional runtime analysis; records elapsed time; merges findings; sanitizes output strings; and produces a versioned report. `scoreFindings()` retains per-rule contributions and separates raw sum from severity floors, so scores can be reconstructed from the report.
+`scanTarget()` coordinates acquisition, static analysis and optional runtime analysis; records elapsed time; merges findings; sanitizes output strings; and produces a versioned report. `assessSecurity()` evaluates a fixed evidence case with noncompensatory risk ceilings. The shared adapters retain the exact ledger, scoring input, methodology hash and risk groups for reproduction. See [the mathematical contract](SCORING_MODEL.md).
 
 `renderHtml()` creates a single offline report artifact. The browser only displays local report data. Its fixed script controls tabs, text/severity filters, evidence expansion, print and JSON export. Untrusted strings are HTML escaped and embedded JSON uses Unicode escapes for dangerous delimiter characters. The report does not fetch resources or run target content.
 
